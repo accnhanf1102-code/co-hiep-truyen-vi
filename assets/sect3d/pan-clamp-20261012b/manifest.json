@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "buildId": "pan-clamp-20261012b",
+  "bridgeProtocol": {
+    "min": 1,
+    "max": 1
+  },
+  "entry": "entry.mjs",
+  "css": [
+    "scene3d.css"
+  ],
+  "files": {
+    "chunks/DRACOLoader-CYkkE_hg.mjs": {
+      "bytes": 1770996,
+      "sha256": "44a2323e191994da7c263e93d6b8884e2baacb15f4e96ab52e60e1e3949b4417"
+    },
+    "chunks/GLTFLoader-DpM_B4sa.mjs": {
+      "bytes": 103517,
+      "sha256": "c96af696ae02311d518dd6774aefe9541c69b1debca561d4c8176fa1d2831075"
+    },
+    "chunks/OrbitControls-B62UhULX.mjs": {
+      "bytes": 36958,
+      "sha256": "e54895157e7eea2ce56fe469381728c7ce910fbd8a19ed9b1e7f99053f751f04"
+    },
+    "chunks/Pass-2joK0Utu.mjs": {
+      "bytes": 4197,
+      "sha256": "89789e85e4512f5d856a76cd5561f1e90e9124fe2eb8caa9cf483cfb3b82d731"
+    },
+    "chunks/atmosphere-DcOL5AbX.mjs": {
+      "bytes": 21623,
+      "sha256": "70b35976f61862cc9e6d5f8d0e80afb39a2c4e804f68015a90c4db918e2e1e59"
+    },
+    "chunks/cinematic-CCYpChE8.mjs": {
+      "bytes": 87886,
+      "sha256": "313f4193376e37091ef5f8636b8501c40e9512b6fc67194d0d527d240e242be3"
+    },
+    "chunks/environment-CzWESj8G.mjs": {
+      "bytes": 53964,
+      "sha256": "7fb82cb0d9ea23684e034229d79fb191a36109e3038d8f2477320861f2eb7b42"
+    },
+    "chunks/interior-scenes-Lg8DtedF.mjs": {
+      "bytes": 2578,
+      "sha256": "7a99e88e049cec0a64a57a2bdfb9d18cfebbefedd3b97ba8e4cea6eb82eeae33"
+    },
+    "chunks/npcs-CwSliwd8.mjs": {
+      "bytes": 54468,
+      "sha256": "9eb214a2f7f4b0a043139c7b2cce2972fb58bb95f5d1cc1b35cf8fe3415a8587"
+    },
+    "chunks/render-defaults-BmDJN6tp.mjs": {
+      "bytes": 920,
+      "sha256": "c4704be4afba5454e4bbb1e8c36a2972af1cdbe241719f3bc61e6f639ea016e0"
+    },
+    "chunks/three.module-DEUH6-St.mjs": {
+      "bytes": 1921470,
+      "sha256": "5383dd34985da6cd657a4523884a31bfa043f11510649f47708ecffa71cacad9"
+    },
+    "chunks/viewer-sky-Dg6PJ0QQ.mjs": {
+      "bytes": 8518,
+      "sha256": "3e92aa8f2e1afee1944efd84ae3094fa7f746d316310eac0ad65a55c70c566ed"
+    },
+    "draco/draco_decoder.wasm": {
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    "draco/draco_wasm_wrapper.js": {
+      "bytes": 58572,
+      "sha256": "f3ab54e2feabfe8bd37928b5f400bc10230dcc278c7e70bca5e025f63519d960"
+    },
+    "entry.mjs": {
+      "bytes": 86322,
+      "sha256": "c4e3d0760d33c5748541ddfa103f200b686765a23df5aaec1b39ae529d99ffa4"
+    },
+    "npc/generated/anmu-0.png": {
+      "bytes": 1755037,
+      "sha256": "9bfce9046986277196cfb25670f628a300a90593293288930da3c23708ceda48"
+    },
+    "npc/generated/dongting-0.png": {
+      "bytes": 2158013,
+      "sha256": "aab83797592b28ef0b18d6508034fec3df4da7446f4652b18ede47f655fc18a3"
+    },
+    "npc/generated/huyanxian-0.png": {
+      "bytes": 1765536,
+      "sha256": "082a39ea54fb7d8e726dbbfc78c01a8ec825e667dca1e4cad877ced802db7698"
+    },
+    "npc/generated/jisi-0.png": {
+      "bytes": 3046796,
+      "sha256": "c6487709b9dbaf0c25b1c188b6f7a94978aab3b94bd415e24bce0be8d2907230"
+    },
+    "npc/generated/jisi-1.png": {
+      "bytes": 326490,
+      "sha256": "f8b63c3ae6cee0ad361313cfebd31b18ee2d42082596bd40f38036f8ca30a7f7"
+    },
+    "npc/generated/lingxuefei-0.png": {
+      "bytes": 1763272,
+      "sha256": "27d57bc1c1264f9c41ab614cdb0bd3fc23f17e7cd8c2f93306316ef5ac5be411"
+    },
+    "npc/generated/luchunruo-0.png": {
+      "bytes": 2460684,
+      "sha256": "209a22d3e3f5cc2ab3a565ea5938a3041ecf3c90b6a7ea94bd29b0ee4e82ed60"
+    },
+    "npc/generated/luoqianyou-0.png": {
+      "bytes": 1756258,
+      "sha256": "eca18e883f93da7d2deab50d0f042c858912fba1472ddc20c0b27b98fda78a8f"
+    },
+    "npc/generated/manifest.json": {
+      "bytes": 22956,
+      "sha256": "07164aba46c2ca953e12cf8921870edea8447cfce876b6d46ea9472312a9b10d"
+    },
+    "npc/generated/pozhenzi-0.png": {
+      "bytes": 1788938,
+      "sha256": "a850596efd1f6c7f5acc81c5ed892e8ad7bfdeff93f0df09e8e10e6d5ddbcbf3"
+    },
+    "npc/generated/qiantang-0.png": {
+      "bytes": 1679066,
+      "sha256": "17b5548e85b1e93292298ce10baf14e75a8c3fb6faf4fee096d8d025b1f3f07b"
+    },
+    "npc/generated/qiantang-1.png": {
+      "bytes": 1459776,
+      "sha256": "01df29fa121e8d61be0813bf0f313568e981d02ac5b12960f28562f4e2a8ebeb"
+    },
+    "npc/generated/shenmizayi-0.png": {
+      "bytes": 1539918,
+      "sha256": "19580483f0706b2385704420434a955f0cd479326df6f5e1ade0a37dedcd44fd"
+    },
+    "npc/generated/shiyannian-0.png": {
+      "bytes": 2108311,
+      "sha256": "dc46cf55b1f864f5862647d3951b0d7f57fc802d72bb9552d0e637d08b8d599f"
+    },
+    "npc/generated/tangmuli-0.png": {
+      "bytes": 2700558,
+      "sha256": "1a2f82db9051554b27a267244d98bb71e6b753ed347d37f1340e910bfe8b6863"
+    },
+    "npc/generated/xiaobaihu-0.png": {
+      "bytes": 2599975,
+      "sha256": "829af8959f7e800cdacd3b34bb027a5a51b3152f8f237409213d1b615c84aa3c"
+    },
+    "npc/generated/xuantianqing-0.png": {
+      "bytes": 1502069,
+      "sha256": "f9c4373199e6a01e4ff6ebe85f410c97535913eca9f6fc1fc9c894950840d0f3"
+    },
+    "npc/generated/yuzhu-0.png": {
+      "bytes": 3682140,
+      "sha256": "a6bfcc7cfedc858839a6fb154123f5e1a8b6dd8832613c9f39d6b9c4fc32a165"
+    },
+    "scene3d.css": {
+      "bytes": 4708,
+      "sha256": "62f025cfd43b2777d93d345724e5eb5999e489d7aa8d1af7affab142072c7981"
+    },
+    "sect_diorama.glb": {
+      "bytes": 3768740,
+      "sha256": "c266c9458501e49124278e2e43cbab3a9025fad93dc1340b2f3dc34ca1e92011"
+    },
+    "sub_scene/alchemy_room.glb": {
+      "bytes": 9856392,
+      "sha256": "4d879d759f6bd7bf873a238488757660051f5c474720890d57a0f1828c672222"
+    },
+    "sub_scene/back_mountain.glb": {
+      "bytes": 8973464,
+      "sha256": "de6762ecc055d880fe0777a55d1ae96ef5d829cd64666c845a68a9fac233bcc7"
+    },
+    "sub_scene/blacksmith.glb": {
+      "bytes": 6895976,
+      "sha256": "b2542b441c026bd8a8c594cd19b493cd200b68cf47223e118f520fd4c86d58b0"
+    },
+    "sub_scene/council_hall.glb": {
+      "bytes": 5675776,
+      "sha256": "745317de7020bdbcd0b8844b15204ba43fefeb8f18daab551e8dfe93278a8b4d"
+    },
+    "sub_scene/female_quarters.glb": {
+      "bytes": 4820128,
+      "sha256": "388ac26f68ab6aac6acb13e99da5d06ff70ab4834d404bea85a276c5430481f3"
+    },
+    "sub_scene/fields.glb": {
+      "bytes": 16793236,
+      "sha256": "752febb8bcc94580d0dd80a48d02fd6aa13b4dbfe97d856aec749098e0bca6ba"
+    },
+    "sub_scene/gate.glb": {
+      "bytes": 6529888,
+      "sha256": "29ee309fa54fb7795e937e29884e8b3fe44734704343e96b45db5be2fcdee3c8"
+    },
+    "sub_scene/guest_quarters.glb": {
+      "bytes": 5230060,
+      "sha256": "e28fe13c3e9e690bacb9de9d279ff6313001817e9c58fc0981be6f9655c307f0"
+    },
+    "sub_scene/kitchen_room.glb": {
+      "bytes": 5870488,
+      "sha256": "02ef3619aa4d14a97e9f3fca2a0cd74bf6bfe5011fe61388144d7d4518c31206"
+    },
+    "sub_scene/library_interior.glb": {
+      "bytes": 4836296,
+      "sha256": "08c954baa1af4d8ecc4656b2101d53127cc68d48f62bb624c0dcbc128f2eb874"
+    },
+    "sub_scene/male_quarters.glb": {
+      "bytes": 3681704,
+      "sha256": "bab8b7646fe9314788dab2e696caf8a521a84b3d02b31c95802b2c8b699a271d"
+    },
+    "sub_scene/training.glb": {
+      "bytes": 10429056,
+      "sha256": "58f66a1f8c633390468054586287f4d6c492f3acda7ee8d9e2ea845b413b8ade"
+    }
+  },
+  "resources": {
+    "sect_diorama.glb": {
+      "kind": "model",
+      "required": true,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/library_interior.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/council_hall.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/alchemy_room.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/kitchen_room.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/male_quarters.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/female_quarters.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/guest_quarters.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": false,
+      "realm": "host"
+    },
+    "sub_scene/blacksmith.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/back_mountain.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/gate.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/training.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "sub_scene/fields.glb": {
+      "kind": "model",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/manifest.json": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/dongting-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/anmu-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/qiantang-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/huyanxian-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/jisi-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/jisi-1.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/lingxuefei-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/luchunruo-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/luoqianyou-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/pozhenzi-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/shenmizayi-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/shiyannian-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/tangmuli-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/xiaobaihu-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/xuantianqing-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "npc/generated/yuzhu-0.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    },
+    "draco/draco_wasm_wrapper.js": {
+      "kind": "decoder",
+      "required": false,
+      "businessReachable": true,
+      "realm": "worker"
+    },
+    "draco/draco_decoder.wasm": {
+      "kind": "decoder",
+      "required": false,
+      "businessReachable": true,
+      "realm": "worker"
+    },
+    "npc/generated/qiantang-1.png": {
+      "kind": "npc",
+      "required": false,
+      "businessReachable": true,
+      "realm": "host"
+    }
+  },
+  "rngAudit": {
+    "schemaVersion": 1,
+    "hostChunks": [
+      "chunks/DRACOLoader-CYkkE_hg.mjs",
+      "chunks/GLTFLoader-DpM_B4sa.mjs",
+      "chunks/OrbitControls-B62UhULX.mjs",
+      "chunks/Pass-2joK0Utu.mjs",
+      "chunks/atmosphere-DcOL5AbX.mjs",
+      "chunks/cinematic-CCYpChE8.mjs",
+      "chunks/environment-CzWESj8G.mjs",
+      "chunks/interior-scenes-Lg8DtedF.mjs",
+      "chunks/npcs-CwSliwd8.mjs",
+      "chunks/render-defaults-BmDJN6tp.mjs",
+      "chunks/three.module-DEUH6-St.mjs",
+      "chunks/viewer-sky-Dg6PJ0QQ.mjs",
+      "entry.mjs"
+    ],
+    "separatelyRegisteredWorkerFiles": [
+      "draco/draco_wasm_wrapper.js",
+      "draco/draco_decoder.wasm"
+    ],
+    "separatelyRegisteredWorkerFunctions": [
+      {
+        "source": "three/examples/jsm/loaders/DRACOLoader.js#DRACOWorker",
+        "realm": "worker",
+        "sha256": "b89b1a9b128b0153a1f937aca3052e6b04c9d3b0b4afbd53dc7b2a30a62b83b7",
+        "bytes": 6075
+      }
+    ],
+    "unisolatedHostReferences": 0
+  }
+}

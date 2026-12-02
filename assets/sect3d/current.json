@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "buildId": "pan-clamp-20261012b",
+  "bridgeProtocol": {
+    "min": 1,
+    "max": 1
+  },
+  "manifest": "pan-clamp-20261012b/manifest.json",
+  "manifestSha256": "ecbf24d991af18689ed0c9d784d57a8801411c7c458cee5598e44cbb060315af"
+}
