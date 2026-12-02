@@ -1,0 +1,37 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} rời khỏi Thiên Sơn Phái để hạ sơn du lịch.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn tạm rời Thiên Sơn Phái để đi tới điểm đến dưới chân núi.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Điểm đến: Điểm đến của chuyến du lịch lần này là <%- gameData.mapLocation %>.
+      - NPC đồng hành: Bạn đồng hành trong chuyến đi lần này là <%- gameData.companionNPC %>, hãy lồng ghép nhân vật này một cách tự nhiên vào cốt truyện và tạo tương tác hợp lý cùng {{user}}.
+
+  Đặc sắc cốt truyện:
+    Khái quát: Thông qua động cơ hạ sơn và những điều mắt thấy tai nghe trên đường đi để khắc họa quá trình {{user}} rời khỏi Thiên Sơn Phái, cuối cùng đặt chân tới <%- gameData.mapLocation %>.
+    Nội dung có thể miêu tả:
+      Động cơ hạ sơn:
+        - Nhiệm vụ môn phái (điều tra tình báo / hộ tống vật tư / thu mua tiếp tế / truyền tin mật / tìm kiếm đệ tử mất tích / v.v.)
+        - Việc gấp giang hồ (nhận thư cầu viện / ân nhân gặp nạn / kẻ thù lộ diện / manh mối tầm bảo / đại hội võ lâm / v.v.)
+        - Việc riêng cá nhân (tìm thân thích bằng hữu / du ngoạn mở rộng kiến văn / tra xét thân thế / mua vật phẩm đặc biệt / v.v.)
+        - Tình huống bất ngờ (ngẫu hứng nhất thời / dân tị nạn cầu cứu / thương đội bị tập kích báo tin / môn phái khác gửi thiếp mời / v.v.)
+      Phong cảnh & chuyện dọc đường (lược tả gọn gàng):
+        - Biến đổi địa hình (chuyển cảnh qua tuyết sơn, chân núi, sa mạc qua bích, ốc đảo, thành trấn, v.v.)
+        - Tương tác dọc đường (trò chuyện cùng bạn đồng hành / chia nhau lương khô / thay phiên canh đêm / ôn lại chuyện cũ / v.v.)
+        - Tình tiết nhỏ (bạn đồng hành lạc đường / giao thiệp khi gặp thương đội / trò tiêu khiển lúc nghỉ chân / v.v.)
+        - Phối hợp ăn ý (phân công khi gặp rắc rối nhỏ / nương tựa lẫn nhau / những chuyện thú vị nảy sinh từ khác biệt tính cách / v.v.)
+      Đặt chân tới điểm đến:
+        - Khắc họa địa điểm (quy mô thành trấn / phong cảnh tự nhiên / bầu không khí đặc trưng / v.v.)
+        - Phản ứng của cả nhóm (ấn tượng đầu tiên của bạn đồng hành về nơi này / bàn bạc phân công hành động tiếp theo / v.v.)
+        - Mở đường cho diễn biến sắp tới (ám chỉ việc chuẩn bị làm / đề xuất kế hoạch của bạn đồng hành / v.v.)
+
+  Lưu ý:
+    - Động cơ hạ sơn phải hợp lý và rõ ràng, tạo phương hướng mạch lạc cho cốt truyện về sau.
+    - Thông qua tương tác với bạn đồng hành để làm nổi bật tính cách nhân vật và mối quan hệ đôi bên.
+    - Miêu tả đường đi cần cô đọng nhưng không khô khan.
+    - Tùy theo từng điểm đến mà thể hiện sắc thái phong thổ đặc trưng của vùng đất đó.
+    - Phần cuối chính văn bắt buộc phải thể hiện rõ {{user}} và bạn đồng hành đã tới nơi.
+    - Đặt nền tảng tự nhiên cho các tình tiết tiếp theo tại điểm đến.
+    - Tránh dồn quá nhiều biến cố trong một lượt, trọng tâm là tiến trình "Khởi hành → Lộ trình → Tới nơi".

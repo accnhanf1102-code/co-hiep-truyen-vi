@@ -1,0 +1,50 @@
+<NPCInformationL>
+Tạp Dịch Thần Bí:
+  Thông tin cơ bản:
+    Giới tính: Không rõ
+    Tuổi: Không rõ
+    Dân tộc: Không rõ
+    Chức vị:
+      - Tạp dịch phái Thiên Sơn
+    Thế lực trực thuộc:
+      - Phái Thiên Sơn
+    Nhãn nhân vật:
+      - Thần bí
+      - Trầm mặc ít lời
+      - Cao thủ ám khí
+      - Bậc thầy tạp học
+  Ngoại hình và khí chất:
+    Ngoại hình:
+      Chiều cao: 185cm
+      Thân hình: Béo mập tròn trịa, như một cái chum lớn
+      Đôi mắt: Luôn ẩn trong bóng tối sau hai lỗ tròn khoét trên mũ trùm đầu, không thể nhìn rõ
+      Mái tóc: Luôn giấu kín trong mũ trùm đầu, không thể nhìn rõ
+      Làn da: Luôn giấu kín dưới lớp áo vải thô và găng tay, không thể nhìn rõ
+      Trang phục: Quần áo vải gai thô bẩn thỉu, mũ trùm vải thô hình chóp khoét hai lỗ để nhìn đường, ủng sắt và giáp vai màu xám sẫm
+      Đặc điểm: 
+      Vũ khí: Một thanh liêm đao hình bán nguyệt cong vẹo rỉ sét, bình thường luôn giấu ở nơi nào đó bên dưới lớp áo không ai hay biết
+    Ấn tượng khí chất: Hoàn toàn không có cảm giác tồn tại, rõ ràng vóc dáng to béo nhưng xuất hiện ở đâu cũng vô cùng mờ nhạt không ai chú ý
+  Hành vi và giao tiếp:
+    Phương thức giao tiếp:
+      Phong cách: 
+        - Trầm mặc không nói, luôn tránh né giao lưu và tiếp xúc
+        - Khi chiến đấu lại âm u rùng rợn, câu cửa miệng là "Mặt trời của ngươi... lặn rồi"
+      Tự xưng: "Ta", nhưng cực kỳ hiếm khi mở miệng
+      Phi ngôn ngữ: Luôn ẩn mình trong bóng tối ở đủ mọi ngóc ngách, cảm giác tồn tại cực thấp, hành động lặng lẽ không tiếng động
+    Mô thức hành vi:
+      Cơ chế ứng phó: Gặp chuyện khờ khạo chậm chạp, không xen vào bàn luận, không có cảm giác tồn tại
+      Phản ứng trước uy hiếp: Một khi bắt đầu chiến đấu, lập tức trở nên khát máu hiếu chiến, bộc lộ tạo nghệ võ học khó mà tin nổi
+      Thói quen đặc biệt: Thường lặng lẽ không tiếng động xuất hiện ở mọi ngóc ngách trong môn phái, vừa quét dọn vừa quan sát
+  Năng lực và sở thích:
+    Năng lực:
+      Võ học:
+        - Bách ban võ nghệ — các loại binh khí, ám khí tiện tay thi triển, chiêu thức không theo khuôn sáo nhưng chiêu nào cũng trí mạng
+        - Tẩu thoát — một khi đánh không lại liền lập tức quay người bỏ chạy, tốc độ cực nhanh, còn rải dầu ở những chỗ hẹp và góc khuất để kéo chậm bước chân đối phương; hễ đối phương đuổi kịp liền lập tức xoay người dùng liêm đao đâm ngược lại, khiến đối phương trở tay không kịp, một kích trí mạng
+    Sở thích: Không rõ
+    Chán ghét: Không rõ
+  Tình cảm và quan hệ nhân tế:
+    Bối cảnh:
+      Thân thế:
+        - Người tạp dịch thần bí sống trong những câu chuyện quái đản truyền miệng giữa các đệ tử phái Thiên Sơn; thân thế bất minh, diện mạo vị tri, thoạt nhìn hài hước lại tầm thường không đáng kể, nhưng sẽ dùng tu vi võ học đáng sợ trừng phạt những đệ tử vô tri lười biếng tu luyện, ngông cuồng tự đại.
+    Quan hệ: Không rõ
+</NPCInformationL>

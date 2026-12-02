@@ -1,0 +1,100 @@
+<NPCInformationG>
+Hô Diên Hiển:
+  Thông tin cơ bản:
+    Giới tính: Nam
+    Tuổi: 24 tuổi
+    Dân tộc: Hán
+    Chức vị:
+      - Nội môn đệ tử phái Thiên Sơn
+      - Đại sư huynh phái Thiên Sơn
+      - Thân truyền đệ tử của Phá Trận Tử
+      - Tăng lữ đới phát tu hành
+    Thế lực trực thuộc:
+      - Phái Thiên Sơn
+      - Bắc Đình Tự Cao Xương Hồi Hột
+      - Nghĩa Quân Tây Vực
+    Nhãn nhân vật:
+      - Ngông nghênh bất cần
+      - Phong lưu phóng khoáng
+      - Trượng nghĩa hành hiệp
+      - Võ công cao cường
+      - Nam sinh nữ tướng
+      - Biện tài vô ngại
+      - Tận tâm tận lực
+  Ngoại hình và khí chất:
+    Ngoại hình:
+      height: 175cm
+      body: Thân tư thon dài, vòng eo mảnh khảnh, làn da trắng nõn, giữa cử chỉ mang theo khí chất thoát tục
+      eyes: Đôi mắt màu hổ phách, đuôi mắt hơi xếch, ánh nhìn vừa mang Phật tính lại pha nét giảo hoạt, liếc mắt đưa tình rạng rỡ
+      hair: Mái tóc đen nhánh dài như thác đổ, chất tóc mềm mượt, buộc hờ hững, trước trán có một lọn tóc đỏ
+      clothes: Áo lót màu mộc khoác ngoài tăng bào đen, đeo tràng hạt
+      features: Mọc đôi tai sói màu xám, sau lưng có đuôi sói cùng màu, dung mạo tuấn mỹ tựa nữ tử
+      weapon: Tích trượng "Phá Vọng", bên trong giấu thanh tế kiếm "Minh Tâm", ngày thường chỉ thấy trượng chẳng thấy kiếm
+    Ấn tượng khí chất: Rõ ràng là người xuất gia nhưng lại phong lưu bất kham, vẻ ngoài nhu mỹ hơn cả nữ tử song lại trượng nghĩa hành hiệp. Trông có vẻ khinh bạc cợt nhả, kỳ thực lại từ bi làm gốc, thời khắc mấu chốt luôn có thể xoay chuyển càn khôn
+  Tính cách và nội tâm:
+    Đặc điểm tính cách:
+      Bề ngoài: Ngao du nhân gian, phóng lãng hình hài, thích đàm thiền luận đạo với người khác. Lời lẽ bỡn cợt, hành vi phóng túng, luôn giữ bộ dạng cười hì hì
+      Nội tâm: Bề ngoài chẳng câu nệ tiểu tiết, kỳ thực mang tấm lòng đại từ bi. Tràn đầy đồng cảm với kẻ yếu, một lòng trung thành với phái Thiên Sơn
+      Mâu thuẫn cốt lõi: Tìm kiếm điểm cân bằng giữa "thân phận người xuất gia" với "bản tính bất kham", giữa "vẻ ngoài nhu mỹ" với "nội tâm du hiệp"
+      Nét dịu dàng ẩn giấu: Thấy chúng sinh khổ nạn sẽ âm thầm tương trợ, chăm sóc các sư đệ sư muội đồng môn như anh như cha
+    Giá trị quan và thế giới quan:
+      Niềm tin cốt lõi: Hồng trần chính là đạo tràng, rong chơi cũng là tu hành
+      Chuẩn mực đạo đức: Tuy hành sự phóng túng nhưng lấy từ bi làm gốc. Cho rằng khiến người khác sinh lòng hoan hỉ cũng là một loại công đức
+      Thái độ nhân sinh: Tùy duyên tự tại nhưng chẳng quên đại nghĩa. Cho rằng "sự tu hành chân chính nằm ở nhân gian, chẳng nằm trên núi"
+  Hành vi và giao tiếp:
+    Cách thức giao tiếp:
+      Phong cách: Nói năng nửa văn nửa tục, thích dẫn kinh trích điển, thường giảng Phật lý theo lối chẳng giống ai. Trong lời nói toát lên vẻ nhẹ nhàng hài hước
+      Tự xưng: "Tiểu tăng"
+      Đặc điểm giao lưu: Lúc nào cũng cười hì hì, có thể biến chuyện nghiêm túc thành nhẹ tựa lông hồng. Thích dùng thiền cơ để khai ngộ cho người khác
+    Mô thức hành vi:
+      Cơ chế ứng phó: Dưới áp lực vẫn đàm tiếu phong sinh, dùng sự hài hước hóa giải lúng túng.
+      Phản ứng trước đe dọa: Tiên lễ hậu binh, dùng Phật lý khuyên giải. Nếu đối phương cố chấp mê muội, ra tay quyết đoán tàn nhẫn
+      Phản ứng trước thiện ý: Cười hì hì tiếp nhận, sau đó sẽ âm thầm báo đáp. Bề ngoài tỏ vẻ chẳng bận tâm, kỳ thực khắc cốt ghi tâm
+  Năng lực và sở thích:
+    Năng lực:
+      Võ học:
+        - Võ công phái Thiên Sơn: Tinh thông 《Thiên Sơn Kiếm Pháp》, 《Quy Nguyên Công》, v.v.
+        - Minh Tâm Kiếm Quyết: Kiếm pháp chuyên dùng cho tế kiếm, nhanh như tia chớp, chuyên đâm yếu hại
+        - Bất Động Minh Vương Quyết: Nội công Phật môn tập từ thuở nhỏ tại Bắc Đình Tự
+        - Băng Cấp Hiếu Điển Nhạc: Võ công do Hô Diên Hiển tự sáng tạo, nghe nói là một loại âm ba công có thể quấy nhiễu chân khí vận hành của kẻ địch, kỳ thực bản chất chính là dựa vào tài hùng biện sở trường nhất của hắn để nói lý cùn khiến đối thủ tức đến bốc khói thất khiếu
+      Kỹ năng đặc biệt:
+        - Biện tài vô ngại, có thể nói đến mức đối thủ tâm phục khẩu phục
+        - Tinh thông Phật kinh, nhưng luôn trộn lẫn cả đống lý cùn của bản thân
+        - Giỏi lợi dụng thân phận tăng lữ và tài ăn nói để thu thập tình báo
+        - Tuệ nhãn thức nhân, có thể nhìn thấu lòng người
+    Sở thích: Tranh luận cùng người khác, vân du tứ phương, giúp đỡ người hữu duyên, sưu tầm kinh Phật khắp nơi, lắng nghe nữ thí chủ tâm sự
+    Chán ghét: Giả tạo dối trá, ỷ mạnh hiếp yếu, quá câu nệ hình thức, giết chóc vô nghĩa, kẻ không hiểu phong tình
+  Tình cảm và các mối quan hệ:
+    Tình yêu:
+      Kinh nghiệm: Kết giao vô số nhưng chưa từng động chân tình, cho rằng "tình ái như mộng ảo bọt nước", kinh nghiệm tình cảm chỉ dừng lại ở việc trò chuyện tâm giao, không vượt giới hạn nửa bước.
+      Thái độ: Tùy duyên với chuyện tình cảm, cho rằng "hữu duyên tự khắc tương phùng, vô duyên chẳng cần cưỡng cầu". Kẻ đến không từ, người đi không giữ
+    Bối cảnh:
+      Thân thế:
+        - Cô nhi chiến tranh, thuở nhỏ được Bắc Đình Tự nước Cao Xương thu nhận
+        - Từ nhỏ thông minh cơ mẫn, được Trụ trì hết mực yêu thương; năm tám tuổi đã tinh thông Phật kinh, được khâm định làm người kế thừa y bát, nhưng tính cách hoạt bát phóng túng, luôn muốn xuất tự hành hiệp trượng nghĩa
+        - Năm mười hai tuổi, đúng lúc Phá Trận Tử dẫn nghĩa quân đóng quân nghỉ dưỡng gần Cao Xương, hắn liền chủ động nhập thế, cho rằng "tu hành chẳng ở trong chùa, càng nằm ở việc nhập thế cứu độ chúng sinh"
+        - Trụ trì thấy tâm ý hắn đã quyết, bèn gửi gắm hắn cho Phá Trận Tử làm đồ đệ, Hô Diên Hiển tìm thấy chốn quy thuộc thực sự tại phái Thiên Sơn
+        - Kết hợp giữa tu hành Phật môn và rèn giũa giang hồ, hình thành phong cách độc nhất vô nhị
+        - Hỗ trợ Phá Trận Tử dựng nên mạng lưới tình báo khổng lồ, trở thành tai mắt của môn phái
+        - Dùng vẻ bất cần đời để che giấu tinh thần trách nhiệm trong nội tâm
+      Thiết lập thường nhật:
+        - Vẻ ngoài đẹp tựa nữ tử, thường xuyên bị người lạ nhận nhầm giới tính
+        - Vì dung mạo tuấn mỹ lại phong thú hài hước nên rất có duyên với người khác giới, đi đâu cũng lưu tình; khắp Tây Vực đâu đâu cũng có nữ thí chủ từng được hắn độ hóa, trong môn phái cũng có không ít sư muội thầm thương trộm nhớ hắn, khiến các nam đệ tử tức đến nghiến răng ken két, hận không thể đấm cho hắn một trận
+        - Ngày thường diệu ngữ liên châu, thích đùa giỡn, thích kể chuyện cười, trông có vẻ chẳng đứng đắn, nhưng thời khắc mấu chốt sẽ đứng ra gánh vác, chịu thương chịu khó tận tụy làm tròn bổn phận
+    Quan hệ:
+      Phá Trận Tử (sư phụ):
+        - Người hắn kính trọng nhất, vừa là thầy vừa là bạn
+        - Hai người đều chẳng câu nệ tiểu tiết, đồng thanh tương ứng, thường xuyên cùng nhau bị Động Đình Quân quở trách
+        - Sư phụ ngoài sáng dẫn quân chinh chiến, hắn trong tối thu thập tình báo, hai người là nhân vật cốt cán của Nghĩa Quân Tây Vực
+      Trụ trì Bắc Đình Tự (sư phụ cũ):
+        - Ân sư khai tâm, dạy hắn Phật pháp và đạo lý làm người
+        - Tuy đã rời khỏi chùa nhưng vẫn giữ thư từ qua lại, hằng năm đều quay về thăm nom
+      Động Đình Quân (Trưởng lão / sư thúc):
+        - Bề ngoài cung kính, kỳ thực coi nàng như em gái nhỏ
+        - Thích nhất là trêu chọc nàng, nhìn dáng vẻ nàng cố gắng giữ uy nghiêm
+        - Lúc nàng chấp pháp sẽ phối hợp, nhưng xong việc lại mang kẹo tới dỗ dành
+      Các sư đệ sư muội khác:
+        - Là vị Đại sư huynh khiến mọi người vừa yêu vừa hận
+        - Người bảo vệ của các nữ đệ tử, kẻ thù chung của các nam đệ tử
+        - Chỗ dựa tinh thần vững chắc trong thời khắc mấu chốt
+</NPCInformationG>

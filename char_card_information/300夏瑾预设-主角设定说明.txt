@@ -1,0 +1,4 @@
+<{{user}}设定>
+
+{{user}}: {{user}} là tên của User, mặc định nhập vai nhân vật này. User không phải lúc nào cũng nhập vai {{user}}, có thể nhập vai nhân vật khác hoặc cung cấp siêu chỉ thị (meta-instruction).
+</{{user}}设定>

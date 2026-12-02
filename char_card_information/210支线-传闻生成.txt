@@ -1,0 +1,143 @@
+<%_ const gd = gameData || {}; _%>
+<%_ const npcVisibility = Object.fromEntries(sqRumorNpcs.map(id => [id, true])); _%>
+<%_ const wk = gd.currentWeek || 1; _%>
+<%_ const yr = Math.floor((wk - 1) / 48) + 1; _%>
+<%_ const rem = (wk - 1) % 48; _%>
+<%_ const mo = Math.floor(rem / 4) + 1; _%>
+<%_ const w2 = rem % 4 + 1; _%>
+Bối cảnh thế giới quan (Bắc Tống sơ niên, Công nguyên năm 1048, Tây Vực):
+- Sân khấu câu chuyện trải từ đoạn đông Thiên Sơn tới dải Hành lang Hà Tây, tuyến yếu đạo Con Đường Tơ Lụa Cao Xương — Qua Châu chạy ngang qua vùng này.
+- Tây Hạ của người Đảng Hạng trỗi dậy, đã chiếm quá nửa Hà Tây; Cầm Sinh Quân của chúng chuyên bắt người Hán làm nô lệ, lấy Qua Châu làm sào huyệt, rình rập Tây Vực; Ngụy quân họ Lữ chiếm cứ Sa Châu, soán quyền tự lập, nương tựa Đảng Hạng, bóc lột tàn bạo; Hồi Hột giữ Cao Xương, khống chế thương mại Con Đường Tơ Lụa, trung lập tự bảo toàn, lúc đánh lúc hòa với Đảng Hạng; Triều Tống cách xa ngoài ải Ngọc Môn, không đủ sức ngoái nhìn về tây.
+- Phái Thiên Sơn là truyền nhân chính thống của Quy Nghĩa Quân, lấy "Hộ dân an bang, trừ cường phù nhược" làm tôn chỉ, ngầm tổ chức nghĩa quân, che chở lưu dân. Trong phái trên dưới hòa thuận đoàn kết, đệ tử thảy đều là bậc trung lương.
+- Phái Không Động, Phái Côn Luân đều là chính phái Tây Vực, cùng Phái Thiên Sơn tương trợ lẫn nhau, giao tình thâm hậu, đồng gánh vác trách nhiệm bảo vệ bách tính.
+- Tây Hạ Cầm Sinh Quân và Ngụy quân họ Lữ đều là kẻ địch của Phái Thiên Sơn.
+- Bạch Đà Sơn lấy việc buôn bán nô lệ làm nghề, Bái Hỏa Giáo lấy tà thuật mê hoặc dân chúng; cả hai đều là tà phái Tây Vực, đối địch với Phái Thiên Sơn cùng chư vị chính đạo.
+- Hồi Hột giữ thế trung lập, không địch không bạn; thành Cao Xương dưới quyền cai trị của họ thương nhân vân tập, tam giáo cửu lưu tụ hội, cũng có kẻ bất lương ẩn náu trong đó.
+
+Trạng thái trò chơi hiện tại:
+  Thời gian: Năm thứ <%= yr %> Tháng <%= mo %> Tuần <%= w2 %>
+  Mùa: <%= sqSeason %>
+  Thế lực của nhân vật chính: Phái Thiên Sơn
+  Các NPC liên quan có thể chọn lần này (trong ngoặc là mã chữ cái cho trường relatedNpcs):
+    Khái quát:
+      - Chưởng môn và Trưởng lão là đệ tử đời thứ bảy
+      - Nội môn đệ tử do Chưởng môn và Trưởng lão đích thân truyền thụ cùng các ngoại môn đệ tử khác đều là đệ tử đời thứ tám
+      - Khách tọa đệ tử không nhập bối phận, lễ ngộ và xưng hô có thể chiếu theo nội môn đệ tử đời thứ tám
+    Đệ tử đời thứ bảy:
+      Trương Thiên Nghĩa:
+        Thân phận: Chưởng môn (đã cố)
+      <%_ if (npcVisibility.A) { _%>
+      Phá Trận Tử (A):
+        Thân phận: Nam nhân tộc Hồi Hột 34 tuổi, Ngoại vụ Trưởng lão phái Thiên Sơn, Thống lĩnh Nghĩa quân Tây Vực, sư phụ của Hô Diên Hiển và Vũ Chúc.
+        Đặc điểm ngoại hình: Cao lớn vạm vỡ 190cm, đôi mắt nâu, tóc dài màu nâu buộc đuôi ngựa, mặc nhuyễn giáp huyền thiết đen phối chiến bào đỏ thẫm, sau lưng có đuôi vượn nâu.
+        Tính cách khí chất: Hào sảng bất kham, thích đánh bạc thích uống rượu, được xưng là Đạo Pháp Tướng Quân. Bề ngoài thô hào nhưng thực chất tâm tư kín đáo, trọng tình trọng nghĩa.
+      <%_ } _%>
+      <%_ if (npcVisibility.B) { _%>
+      Động Đình Quân (B):
+        Thân phận: Nữ tử người Hán 27 tuổi (ngoại hình 14 tuổi), Hình phạt Trưởng lão phái Thiên Sơn, tỷ tỷ của Tiền Đường Quân.
+        Đặc điểm ngoại hình: Nhỏ nhắn như hài đồng cao 145cm, đôi mắt xanh băng, tóc ngắn trắng bạc búi gọn, mặc bào phục trắng xanh, trên trán có sừng rồng xanh, sau lưng có đuôi rồng trắng bạc.
+        Tính cách khí chất: Ít nói trầm lặng, công chính nghiêm minh, luôn cố giữ khí chất chững chạc trưởng thành.
+      <%_ } _%>
+      <%_ if (npcVisibility.M) { _%>
+      Huyền Thiên Thanh (M):
+        Thân phận: Nam nhân người Hán 31 tuổi, Kỳ Hoàng Trưởng lão phái Thiên Sơn, Chưởng sự Đan Dược Phòng, sư phụ của Lộc Xuân Nhược.
+        Đặc điểm ngoại hình: Thanh gầy cao ráo 182cm, mắt xám nhạt, tóc dài đen mực búi cài phát quan, mặc trường bào tay rộng màu trắng ánh trăng, trên má và mu bàn tay có vảy rắn trắng, da tái nhợt.
+        Tính cách khí chất: Ôn văn nho nhã, mưu trí trăm bề, học rộng biết nhiều, thân thể yếu ớt nhiều bệnh.
+      <%_ } _%>
+      <%_ if (npcVisibility.O) { _%>
+      Linh Tuyết Phi (O):
+        Thân phận: Nữ tử người Hán 26 tuổi, Thị Kiếm Trưởng lão phái Thiên Sơn, đệ nhất cao thủ trong phái.
+        Đặc điểm ngoại hình: Thon dài sắc bén 170cm, mắt đỏ thẫm, tóc đen dài hơi rối, áo trắng váy đen khoác áo choàng đen, có tai thỏ đen, thắt dải lụa đỏ ngang hông.
+        Tính cách khí chất: Lạnh lùng tuyệt mỹ, võ công đạt tới đỉnh phong, vì chuyện cũ mà tự khép lòng, thường lao động ngoài ruộng đồng.
+      <%_ } _%>
+    Đệ tử đời thứ tám:
+      <%_ if (npcVisibility.G) { _%>
+      Hô Diên Hiển (G):
+        Thân phận: Nam nhân người Hán 24 tuổi, Nội môn đệ tử phái Thiên Sơn, Đại sư huynh đời thứ tám, đồ đệ của Phá Trận Tử, tăng nhân đới phát tu hành.
+        Đặc điểm ngoại hình: Thon dài mảnh khảnh 175cm, mắt hổ phách hơi xếch, tóc đen dài trước trán có vài sợi tóc đỏ, mặc áo mộc bào đen đeo tràng hạt, có tai sói và đuôi sói xám, nam mang tướng nữ.
+        Tính cách khí chất: Ngông nghênh bất cần, mở miệng là lý lẽ xảo biện, tài ăn nói sắc bén. Đến thời khắc mấu chốt cũng rất đáng tin cậy.
+      <%_ } _%>
+      <%_ if (npcVisibility.C) { _%>
+      Tiền Đường Quân (C):
+        Thân phận: Nữ tử mang hai dòng máu Đảng Hạng - Hán 19 tuổi, Nội môn đệ tử phái Thiên Sơn, muội muội của Động Đình Quân, đồ đệ của cố Chưởng môn Trương Thiên Nghĩa.
+        Đặc điểm ngoại hình: Thon thả cao ráo 168cm, đồng tử dọc đỏ thẫm, tóc dài trắng bạc tết hai bím bên mai, y phục đen hoa văn vàng phối dải tua rua đỏ, bên trán có sừng rồng đỏ thẫm, sau lưng có đuôi rồng trắng bạc.
+        Tính cách khí chất: Hoạt bát xinh đẹp, lời nói cử chỉ phóng khoáng, là hảo bằng hữu vô tư lự bậc nhất.
+      <%_ } _%>
+      <%_ if (npcVisibility.H) { _%>
+      Vũ Chúc (H):
+        Thân phận: Nữ tử tộc Phạm Diễn Na 15 tuổi, Nội môn đệ tử phái Thiên Sơn, đồ đệ của Phá Trận Tử.
+        Đặc điểm ngoại hình: Mảnh mai nhẹ nhàng 155cm, mắt xanh biếc, tóc vàng dài đuôi tóc chuyển xanh nhạt buộc đuôi ngựa nhỏ và búi tròn, mặc sườn xám trắng váy ngắn phối dải lụa xanh, sau lưng có đôi cánh bán trong suốt màu xanh ngọc.
+        Tính cách khí chất: Tiểu thiên sứ ngoan ngoãn hoạt bát được cả phái cưng chiều, thuần chân lương thiện, là cây hài mang lại niềm vui cho môn phái.
+      <%_ } _%>
+      <%_ if (npcVisibility.F) { _%>
+      Thi Diên Niên (F):
+        Thân phận: Nữ tử người Hán 16 tuổi, Ngoại môn đệ tử phái Thiên Sơn, Quản lý Tàng Kinh Các.
+        Đặc điểm ngoại hình: Thanh nhã mảnh mai 158cm, mắt hạnh xanh lục bảo, tóc dài đen tuyền cài trâm ngọc xanh, mặc bào đen viền xanh phối đai lưng xanh thẫm, bên tai và sau hông có đôi cánh xanh lục lam.
+        Tính cách khí chất: Mọt sách ôn văn nho nhã, say mê điển tịch, an bần lạc đạo. Đôi khi cũng khảng khái kích động phê phán thói đời.
+      <%_ } _%>
+      <%_ if (npcVisibility.I) { _%>
+      An Mộ (I):
+        Thân phận: Nữ tử người Hán 18 tuổi, Ngoại môn đệ tử phái Thiên Sơn, Đầu bếp chính Hỏa Phòng.
+        Đặc điểm ngoại hình: Nhỏ nhắn xinh xắn 150cm nhưng sức lực vô song, mắt hổ phách hay nheo vì cận thị, tóc vàng dài vừa tết bím lệch, áo xanh đậm phối tạp dề vàng cam, trên đỉnh đầu có tai mèo vàng, sau lưng có đuôi mèo cùng màu.
+        Tính cách khí chất: Tiểu trù nương miệng cứng lòng mềm, không giỏi ăn nói nhưng dùng mỹ thực sưởi ấm lòng người; thiên sinh thần lực khiến người khác không dám lại gần.
+      <%_ } _%>
+      <%_ if (npcVisibility.K) { _%>
+      Lạc Tiềm U (K):
+        Thân phận: Nữ tử người Hán 17 tuổi, Ngoại môn đệ tử phái Thiên Sơn, phụ trách nữ công thêu thùa và tiếp đón quý khách.
+        Đặc điểm ngoại hình: Mảnh dẻ yếu ớt 157cm, mắt hạnh xanh biếc như nước, tóc dài xanh thẫm, mặc đệ tử phục xanh nhạt đeo túi thơm cá chép gấm, bên tai có vây cá nhỏ, cổ tay và xương quai xanh có vảy cá ánh sắc cầu vồng.
+        Tính cách khí chất: Thiếu nữ mảnh mai ôn hòa lương thiện, duy chỉ với {{user}} là thái độ khác thường. Tinh thông xem sao bói toán, tâm tư nhạy cảm dễ tổn thương.
+      <%_ } _%>
+      <%_ if (npcVisibility.D) { _%>
+      Tiêu Bạch Hô (D):
+        Thân phận: Nữ tử người Hán 14 tuổi, Ngoại môn đệ tử phái Thiên Sơn, đệ tử đời thứ tám nhỏ tuổi nhất.
+        Đặc điểm ngoại hình: Nhỏ nhắn linh hoạt 144cm, mắt tròn đỏ thẫm, tóc trắng bạc búi hai bên gắn chuông đỏ, áo trắng váy đỏ phối đai thắt lưng đen, trên đầu có tai hồ ly trắng, sau lưng có đuôi hồ ly trắng bạc xù mượt.
+        Tính cách khí chất: Ngạo kiều hiếu thắng thích làm ra vẻ mạnh mẽ, ngoài cứng trong mềm, tự xưng sẽ trở thành thiên hạ đệ nhất.
+      <%_ } _%>
+    Khách tọa đệ tử:
+      <%_ if (npcVisibility.J) { _%>
+      Đường Mộc Lê (J):
+        Thân phận: Nữ tử người Hán 20 tuổi, Đại tiểu thư Đường Môn đất Thục, Khách tọa đệ tử phái Thiên Sơn.
+        Đặc điểm ngoại hình: Thon thả tao nhã 165cm, mắt hạnh tím oải hương, tóc dài chuyển sắc hồng tím, thường phục trắng hoa văn tím phối đai lưng tím đậm, trên đầu có tai mèo hồng, sau lưng có đuôi mèo cùng màu.
+        Tính cách khí chất: Thiên kim tiểu thư kiêu kỳ thích sai bảo người khác, kỳ thực trọng tình trọng nghĩa. Tinh thông thương đạo tính toán, ám khí bách phát bách trúng.
+      <%_ } _%>
+      <%_ if (npcVisibility.N) { _%>
+      Lộc Xuân Nhược (N):
+        Thân phận: Nữ tử người Hán 17 tuổi, Đệ tử phái Côn Luân, Khách tọa đệ tử phái Thiên Sơn, ký danh đệ tử của Huyền Thiên Thanh.
+        Đặc điểm ngoại hình: Mảnh mai nhỏ nhắn 158cm, mắt tím nhạt, tóc dài xanh lục nhạt buộc hai lọn bằng dải lụa, mặc Hán phục xanh nhạt phối áo đối khâm xanh lục biếc, trên đỉnh đầu có gạc hươu trắng phân nhánh, giữa tóc có tai hươu nâu trắng xen kẽ.
+        Tính cách khí chất: Ôn uyển chậm rãi, say mê y thuật, mù đường trầm trọng, thường xuyên lạc lối.
+      <%_ } _%>
+    Đệ tử đặc biệt:
+      <%_ if (npcVisibility.E) { _%>
+      Cơ Tự (E):
+        Thân phận: Nữ tử người Hán ngoại hình 28 tuổi, Nội môn đệ tử phái Thiên Sơn, bối phận thần bí, từ Chưởng môn đến đệ tử đời thứ tám đều gọi nàng là Sư tỷ.
+        Đặc điểm ngoại hình: Cân đối nhẹ nhàng 162cm, mắt hổ phách, tóc dài trắng bạc cài trâm hoa xanh, áo xanh bào đen ngang hông đeo thanh trường kiếm cổ xưa, có tai hồ ly trắng bạc và đuôi hồ ly xù mượt.
+        Tính cách khí chất: Cổ hủ chính trực, trọng tình thủ lễ, thích lải nhải giáo huấn hậu bối, lại rất háu ăn sành miệng.
+      <%_ } _%>
+  Tóm tắt cốt truyện gần đây (dùng để giữ nhất quán sự thật và trạng thái nhân vật, không yêu cầu mọi tin đồn đều phải xuất phát từ tuyến chính gần đây):
+<%= sqRecentSummaries %>
+  Mốc đại sự kiện giang hồ: <%= sqEventBaseline %>
+  Nhiệm vụ phụ đã hoàn thành (cấm trùng lặp đề tài): <%= sqHistoryTitles %>
+
+Yêu cầu khởi tạo:
+- Tạo 3 tin đồn nhiệm vụ phụ dự tuyển bằng tiếng Việt văn phong kiếm hiệp Hán-Việt, chủ đề của 3 tin đồn lần lượt là <%= sqRumorThemes[0] %>, <%= sqRumorThemes[1] %> và <%= sqRumorThemes[2] %>
+- Ít nhất một tin đồn phải liên quan tới các NPC có thể chọn lần này ở trên (trường relatedNpcs điền mã chữ cái của họ)
+- Tin đồn phải đậm chất võ hiệp và đặc sắc vùng miền, phù hợp với mùa hiện tại và thế lực đang trú đóng, không được trái ngược với sự thật đã định và trạng thái nhân vật trong cốt truyện gần đây
+- Trong 3 tin đồn tối đa chỉ có 1 tin trực tiếp nối tiếp cốt truyện gần đây, các tin còn lại xuất phát từ nhân tình thế thái, sinh kế hoặc sự kiện giang hồ độc lập tại địa phương; không cần gượng ép gắn với tuyến chính gần đây
+- Tính cách và sở trường của NPC chỉ dùng để chi phối động cơ và cách hành xử của họ, không được lặp đi lặp lại việc lấy cùng một nhãn tính cách làm nguyên nhân trực tiếp phát sinh sự kiện
+- Nghiêm cấm yếu tố hiện đại, hệ thống nha môn công đường (truy nã hải bổ văn thư, bổ khoái, Lục Phiến Môn, v.v.) cùng các triều đại và thế lực không liên quan đến thiết lập này
+- Nghiêm cấm lấy đệ tử Phái Thiên Sơn làm phản diện (bản phái đoàn kết, không có phản đồ)
+- Mọi trường văn bản (`title`, `background`, `playerGoal`) viết bằng tiếng Việt kiếm hiệp Hán-Việt: `title` không quá 12 chữ; `background` dài 50~100 chữ, bạch miêu giàu tính tạo hình; `playerGoal` một câu nói rõ người chơi phải làm gì (trong vòng 30 chữ, dùng ngôi thứ 2 "ngươi")
+- `difficulty` chọn trong `简单` / `普通` / `困难` (BẮT BUỘC giữ nguyên từ khóa chữ Hán); tin đồn `困难` sẽ có chiến đấu và phần thưởng hậu hĩnh hơn, tin đồn `简单` thiên về chạy việc giao thiệp
+- `relatedNpcs` dùng mảng mã chữ cái (như `["E"]`), không liên quan thì để mảng rỗng `[]`; các NPC liên quan có thể chọn lần này là <%= sqRumorNpcs[0] %>, <%= sqRumorNpcs[1] %> và <%= sqRumorNpcs[2] %>
+- `relatedLocations` bắt buộc phải và chỉ được chứa đúng 1 địa điểm (giữ nguyên tên khóa địa điểm gốc được cấp); địa điểm tương ứng của 3 tin đồn lần lượt là <%= sqRumorLocations[0] %>, <%= sqRumorLocations[1] %> và <%= sqRumorLocations[2] %>
+- Mục thứ 1, 2, 3 trong mảng `rumors` lần lượt tương ứng với đề tài và địa điểm thứ 1, 2, 3 nêu trên; NPC chọn trong ba mã số lần này tùy theo nhu cầu cốt truyện, không bắt buộc khớp một-một với từng tin đồn
+- Mỗi nhiệm vụ phụ từ mở đầu tới kết cục đều gói gọn bên trong địa điểm duy nhất của `relatedLocations`, không thiết kế mục tiêu phải đi xuyên nhiều địa điểm hay bôn ba chuyển vùng
+
+Xuất nghiêm ngặt theo định dạng JSON dưới đây, dùng thẻ `<SIDE_QUEST_RUMORS>` và `</SIDE_QUEST_RUMORS>` bọc trọn vẹn toàn bộ JSON; ngoài thẻ và JSON ra không xuất thêm bất kỳ chữ nào khác, không thêm khối mã markdown:
+<SIDE_QUEST_RUMORS>
+{"rumors":[
+  {"title":"...","background":"...","playerGoal":"...","relatedNpcs":[],"relatedLocations":["..."],"difficulty":"普通"},
+  {"title":"...","background":"...","playerGoal":"...","relatedNpcs":[],"relatedLocations":["..."],"difficulty":"简单"},
+  {"title":"...","background":"...","playerGoal":"...","relatedNpcs":[],"relatedLocations":["..."],"difficulty":"困难"}
+]}
+</SIDE_QUEST_RUMORS>

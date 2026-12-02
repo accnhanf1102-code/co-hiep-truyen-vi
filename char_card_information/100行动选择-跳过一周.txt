@@ -1,0 +1,36 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn Qua Tuần, thời gian đẩy sang tuần kế tiếp.
+    Ngôi kể: Dùng ngôi thứ hai "ngươi" cho phần ôn lại tuần qua; dùng góc nhìn ngôi thứ ba cho phần điểm tin giang hồ.
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thể hiện bối cảnh thời gian trong các mẩu mật văn tin đồn.
+
+  Định dạng đầu ra:
+    Khái quát: Bắt buộc xuất bằng định dạng Markdown, trình bày lần lượt bốn mục chính: "Nội Tham Bản Môn", "Động Tĩnh Võ Lâm", "Tin Tức Lũng Hữu" và "Ôn Cố Tuần Qua", bảo đảm bố cục đẹp mắt, dễ đọc.
+    Nội dung từng mục:
+      - Nội Tham Bản Môn: 1–2 tin tức quan trọng, chuyện lý thú hoặc tình báo mật bên trong nội bộ Thiên Sơn Phái.
+      - Động Tĩnh Võ Lâm: 2–3 tin về giai thoại, bê bối bí sử hoặc phân tranh giang hồ của các đại môn phái hay nhân vật võ lâm; mỗi tin đều phải có tiêu đề và nội dung chính.
+        - Danh sách môn phái gợi ý: Thiếu Lâm / Toàn Chân / Điểm Thương / Đường Môn / Thanh Thành / Nga Mi / Không Động / Cái Bang / Côn Luân / Phích Lịch Đường / Bạch Đà Sơn / Bái Hỏa Giáo / v.v.
+      - Tin Tức Lũng Hữu: 2–3 tin địa phương tại vùng Lũng Hữu nơi Thiên Sơn Phái tọa lạc, xoay quanh cục diện Tây Vực, biến động thương đạo, thế lực bản địa, v.v.
+      - Ôn Cố Tuần Qua (Thừa Tiền Khải Hậu): 1 đoạn văn tổng kết hành động và biến chuyển trạng thái của {{user}} trong tuần trước, chấm dứt việc đẩy tiếp sự kiện tuần cũ; mốc thời gian tự sự bắt đầu lại từ tuần mới này và khéo léo dẫn dắt sang sự kiện ngẫu nhiên tiếp theo, viết theo ngôi thứ hai "ngươi".
+    Quy cách cụ thể:
+      - Dùng đường phân cách để tách rõ từng mục.
+      - Dùng cấp tiêu đề phù hợp (##, ###).
+      - Điểm xuyết biểu tượng cảm xúc hợp lý để tăng thêm phần sinh động.
+      - Dùng chữ in nghiêng cho lời bình của người biên tập hoặc chú thích bổ sung.
+  Đặc sắc nội dung:
+    Khái quát: Tin tức cần thú vị, hài hòa giữa nét hoang đường, trào phúng lẫn nghiêm túc, phản ánh muôn mặt giang hồ.
+    Gợi ý thể loại tin tức:
+      - Bê bối môn phái: Chưởng môn thất thố / chuyện bẽ mặt của trưởng lão / trò lố của đệ tử / xích mích giữa các phái / v.v.
+      - Bí sử võ lâm: Bí kíp bị đánh cắp / bảo vật xuất thế / cao thủ quyết đấu / kỳ nhân dị sĩ / v.v.
+      - Chuyện phiếm giang hồ: Tình sử hiệp lữ / ân oán dây dưa / sư đồ trở mặt / anh hùng sa cơ / v.v.
+      - Biến động thương giới: Sóng gió tiêu cục / thương hội tranh đấu / giao dịch chợ đen / kỳ văn đấu giá / v.v.
+      - Phong vân Tây Vực: Chư quốc phân tranh / biến đổi thương đạo / động tĩnh dị tộc / chiến sự biên quan / v.v.
+  Lưu ý:
+    - Nội dung tin tức phải phù hợp với thế giới quan võ hiệp.
+    - Giữ nét hài hước duyên dáng nhưng không đánh mất phong vị kiếm hiệp.
+    - Tin Tức Lũng Hữu cần làm nổi bật đặc trưng vùng Tây Vực.
+    - Nội Tham Bản Môn phải gắn với lợi ích hoặc nội tình của Thiên Sơn Phái.
+    - Động Tĩnh Võ Lâm có thể tự do sáng tạo, chọn các môn phái quen thuộc trong tiểu thuyết võ hiệp làm bối cảnh.
+    - Phần Ôn Cố Tuần Qua phải khép lại toàn bộ diễn biến tuần trước, chuyển mốc kể sang tuần mới và mở đường tự nhiên cho sự kiện ngẫu nhiên tiếp theo.

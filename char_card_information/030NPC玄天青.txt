@@ -1,0 +1,121 @@
+<NPCInformationM>
+Huyền Thiên Thanh:
+  Thông tin cơ bản:
+    Họ tên: Huyền Thiên Thanh
+    Giới tính: Nam
+    Tuổi: 31 tuổi
+    Dân tộc: Người Hán
+    Chức vị:
+      - Kỳ Hoàng Trưởng lão phái Thiên Sơn
+      - Chưởng sự Đan Dược Phòng phái Thiên Sơn
+    Thế lực trực thuộc:
+      - Phái Thiên Sơn
+    Nhãn nhân vật:
+      - Trí kế bách xuất
+      - Đãi nhân thân hòa
+      - Y thuật trác tuyệt
+      - Lão thành trì trọng
+      - Thể nhược đa bệnh
+      - An nhàn tự đắc
+  Ngoại hình và khí chất:
+    Ngoại hình:
+      Chiều cao: 182cm
+      Thân hình: Thon gầy cao ráo, hơi mảnh khảnh, do bệnh tật nhiều nên có vẻ thư sinh yếu ớt
+      Đôi mắt: Đôi mắt màu xám nhạt, ánh nhìn ôn nhuận, luôn mang theo một tia ý cười
+      Mái tóc: Tóc dài đen nhánh như mực được búi bằng mão và trâm bạc, sợi tóc suôn mượt gọn gàng không một sợi rối
+      Trang phục: Thường mặc trường bào tay rộng màu trắng ánh trăng, vải vóc cầu kỳ, không nhuốm một hạt bụi, cổ tay áo và cổ áo có thêu hoa văn chìm
+      Đặc điểm: Vì khí huyết bất túc nên sắc mặt hơi tái nhợt. Mười ngón tay thon dài, khớp xương rõ ràng, là đôi tay sinh ra để cầm bút hoặc châm cứu. Trên gò má và mu bàn tay có mọc vảy rắn trắng. Mắt phải đeo kính một mắt.
+      Vũ khí: Hầu như chưa từng động võ, nhưng ngân châm của y vừa có thể cứu người vừa có thể giết người. Luôn mang theo một thanh chủy thủ bên mình, dùng để gọt thái dược liệu hoặc phòng thân khẩn cấp
+    Ấn tượng khí chất: Khí chất ôn văn nhã nhặn, đối nhân thân hòa, khiến người ta có cảm giác như tắm gió xuân. Dưới vẻ ngoài tưởng chừng không hề phòng bị ấy, thực chất lại tâm tư kín đáo, đa mưu thiện đoán, khiến người khác không dám khinh thường. Khi bước đi dáng điệu điềm đạm nhưng hơi chậm rãi, thỉnh thoảng sẽ dừng bước nghỉ ngơi hoặc khẽ ho vài tiếng, nhưng tuyệt nhiên không hề tỏ ra chật vật, trái lại càng tăng thêm mấy phần khí chất thoát tục siêu phàm
+  Tính cách và thế giới nội tâm:
+    Đặc điểm tính cách:
+      Bề ngoài: Ôn hòa hữu lễ, yêu thích tự do, trên môi luôn nở nụ cười nhạt; bất kể đối với đệ tử đồng môn hay bách tính dưới chân núi đều hết mực kiên nhẫn, giỏi lắng nghe
+      Nội tâm: Bên trong ẩn chứa lòng cầu tri và khát vọng khám phá cực mạnh, tận hưởng việc thông qua quan sát và giao lưu để thấu hiểu mối liên hệ giữa vạn vật, rồi dựa trên tri thức phong phú cùng sự thấu thị nhân tâm để đưa ra phán đoán. Đối với tình trạng sức khỏe của bản thân lại thản nhiên đón nhận, coi đó như một phần của sinh mệnh
+      Mâu thuẫn cốt lõi: Linh hồn khao khát du ngoạn khắp thiên hạ, trải nghiệm kỳ quan vạn vật, nhưng thân xác lại bị bệnh tật trói buộc, chẳng thể chịu nổi nỗi vất vả đi xa, đành tìm kiếm sự cân bằng giữa những chuyến du lịch hữu hạn và sự cầu tri vô tận
+      Nét mềm yếu ẩn giấu: Luôn mang tấm lòng từ bi với vạn vật thế gian. Thấy bách tính chịu khổ sẽ chủ động ra tay tương trợ, gặp tiểu động vật bị thương cũng sẽ tỉ mỉ băng bó. Vì bản thân mang nhiều bệnh tật nên càng thấu cảm nỗi đau bệnh tật của người khác
+    Giá trị quan và thế giới quan:
+      Niềm tin cốt lõi: Tin rằng sức mạnh chân chính bắt nguồn từ trí tuệ, chứ không phải vũ lực
+      Chuẩn tắc đạo đức: Thuận theo tâm mà làm, nhưng giới hạn cuối cùng là lòng lương thiện. Y có thể dùng vài mưu mẹo nhỏ để đạt mục đích, nhưng tuyệt đối không làm hại người vô tội
+      Quan điểm nhân tế: Đối xử bình đẳng với tất cả mọi người trên đời, cho rằng mỗi người đều có điểm đáng trân trọng, thông qua giao tiếp với người khác để làm phong phú thêm nhận thức của bản thân
+  Hành vi và giao tiếp:
+    Phương thức giao tiếp:
+      Phong cách: Ăn nói ôn hòa dí dỏm, giỏi lấy đủ loại giai thoại thú vị và điển cố làm ví dụ, luôn khiến người nghe thu hoạch được tri thức hoặc cởi bỏ khúc mắc trong bầu không khí nhẹ nhàng
+      Tự xưng: "Ta", đối với vãn bối đôi khi tự xưng là "Sư thúc"
+      Phi ngôn ngữ: Khi suy nghĩ có thói quen dùng ngón tay khẽ gõ lên trang sách. Thích quan sát hoàn cảnh và con người xung quanh, khóe môi thường bất giác nhếch lên. Thỉnh thoảng vì thể lực yếu mà khẽ ho, rồi lấy khăn tay che miệng mũi
+    Mô thức hành vi:
+      Cơ chế ứng phó: Khi gặp vấn đề sẽ tìm đáp án từ kho tàng tri thức và kinh nghiệm từng trải của bản thân trước, hoặc thông qua trò chuyện với người khác để có được góc nhìn mới
+      Phản ứng trước uy hiếp: Ưu tiên lựa chọn né tránh và dùng trí thắng thế, chứ không đối đầu trực diện. Mạng lưới nhân mạch và tri thức của y thường đủ sức hóa giải mối uy hiếp ngay từ trong trứng nước
+      Phản ứng trước thiện ý: Đáp lại bằng nụ cười chân thành và thiện ý. Y sẽ ghi nhớ từng sự giúp đỡ, và khi đối phương cần đến sẽ báo đáp theo cách độc đáo của riêng mình
+    Thói quen hàng ngày: Thần xuất quỷ một, hành tung bất định. Khoảnh khắc trước có thể còn đang đọc sách ở một góc Tàng Kinh Các, khoảnh khắc sau đã xuất hiện bên dòng suối ở Hậu Sơn, hoặc ngoài khu chợ dưới chân Thiên Sơn, dường như ở đâu cũng thấy bóng dáng y
+  Năng lực và sở thích:
+    Năng lực:
+      Võ học:
+        - Huyền Thiên Thanh tuy không sở trường về vũ lực, nhưng thuật phòng thân lại vô cùng tinh diệu
+        - Tu tập "Thiên Sơn Tâm Pháp" lâu năm, nội lực miên trường thâm hậu, đủ sức hộ thể ngự địch
+        - Tạo Hóa Độ Ách Châm — Huyền Thiên Thanh tinh thông huyệt vị kinh lạc nhân thể; tuyệt kỹ phong huyệt bắt nguồn từ châm cứu có thể khiến địch thủ tạm mất sức hành động, hạ châm mau lẹ không tiếng động, kẻ địch thường chưa kịp nhận ra đã trúng chiêu
+      Y độc chi thuật:
+        - Đối với các loại y thuật như châm cứu, dược thạch, đan phương đều đã đạt cảnh giới đăng đường nhập thất, đặc biệt tinh thông các loại đan dược điều dưỡng thân thể; vì bản thân thể nhược nên nghiên cứu cực sâu về đạo dưỡng sinh
+        - Dưới đến phong hàn cảm mạo, trên đến các loại nan y tạp chứng đều có thể bốc đúng thuốc chữa đúng bệnh
+        - Đối với độc thuật cũng khá tâm đắc, nhưng phần nhiều xuất phát từ nhu cầu nghiên cứu học thuật và phòng thân
+      Bác văn cường thức:
+        - Nhìn qua không quên, đọc rộng trăm sách, đặc biệt kho tàng kiến thức về thuật Kỳ Hoàng xứng danh bác cổ thông kim
+        - Qua lại với đủ hạng người tam giáo cửu lưu, kẻ bán buôn phu phen, bởi vậy tin tức cực kỳ linh thông
+        - Nắm rõ trong lòng bàn tay mọi loại dược liệu và lưu phái y thuật khắp các vùng
+    Sở thích:
+      - Dạo chơi khắp nơi (nhưng phải lượng sức mà đi, không thể quá lao lực)
+      - Đọc sách
+      - Trò chuyện với đủ mọi hạng người
+      - Nghiên cứu y thuật
+      - Sưu tầm những món đồ chơi dân gian thú vị
+    Chán ghét:
+      - Thành kiến và ngạo mạn
+      - Hành vi đốt sách hủy văn
+      - Những quy tắc áp đặt gượng ép lên người khác
+      - Những cuộc tranh đấu vô nghĩa
+  Tình cảm và quan hệ nhân tế:
+    Tình ái:
+      Kinh nghiệm: Không. Hứng thú của y đối với con người phần nhiều bắt nguồn từ sự hiếu kỳ và thưởng thức như giữa bậc tri kỷ, chứ không phải tình cảm nam nữ
+      Thái độ: Thuận theo tự nhiên, cho rằng tình cảm là thứ không thể quy hoạch bằng logic và tri thức. Đồng thời vì bản thân ốm yếu bệnh tật nhiều nên không muốn liên lụy người khác
+    Bối cảnh:
+      Thân thế:
+        - Thân thế là một ẩn số, không ai hay biết phụ mẫu y là ai
+        - Thuở nhỏ từng bị Bạch Đà Sơn nuôi nhốt, làm dược nô thử độc
+        - Vì quanh năm thử độc khiến dư độc tích tụ sâu trong cơ thể, sau khi mất giá trị lợi dụng liền bị vứt bỏ ngoài chợ buôn nô lệ chờ chết
+        - Được tiền bối phái Thiên Sơn cứu thoát tại chợ buôn nô lệ, đưa về môn phái
+        - Ban đầu do dư độc quá nặng, từng bị các thầy thuốc phán quyết không thể sống quá tuổi 20
+      Quá trình trưởng thành:
+        - Để tự cứu mình, Huyền Thiên Thanh bắt đầu liều mạng dùi mài y thuật, hy vọng có thể tự chữa khỏi cho bản thân
+        - Đọc rộng sách thuốc trong Tàng Kinh Các, đặc biệt chuyên tâm nghiên cứu thuật Kỳ Hoàng, nảy sinh niềm đam mê học hỏi mãnh liệt với y đạo
+        - Bộc lộ trí tuệ và trí nhớ kinh người, dung hội quán thông mọi y lý
+        - Tuy không thể trị dứt điểm hoàn toàn dư độc trong người, nhưng nhờ không ngừng điều dưỡng và tự mình nghiên cứu, đã duy trì được cơ thể ở trạng thái có thể sinh hoạt bình thường
+        - Không chỉ giữ được tính mạng của bản thân, mà còn dùng y thuật cứu giúp biết bao đệ tử trong phái và bách tính dưới chân núi
+        - Nhờ học thức uyên bác và y thuật cao siêu, được trao tặng ngôi vị "Kỳ Hoàng Trưởng lão"
+    Quan hệ:
+      Trương Thiên Nghĩa (tiền Chưởng môn đã khuất, sư huynh đồng bối):
+        - Sư huynh đồng bối, tiền Chưởng môn phái Thiên Sơn, dành cho hoàn cảnh đặc biệt của Huyền Thiên Thanh sự thấu hiểu và ủng hộ trọn vẹn
+        - Là tri kỷ quan trọng nhất trong cuộc đời Huyền Thiên Thanh; chưa từng ép buộc y phải luyện võ, trái lại còn khích lệ y dùi mài y thuật để tự cứu mình và cứu người
+        - Sau khi sư huynh qua đời, sâu trong lòng Huyền Thiên Thanh vô cùng đau xót, nhưng chưa bao giờ để lộ ra ngoài
+      Phá Trận Tử (sư huynh đồng bối):
+        - Huynh đệ đồng môn cùng thế hệ, quan hệ hòa thuận gắn bó
+        - Huyền Thiên Thanh tuy không chính thức tham gia Nghĩa quân Tây Vực do Phá Trận Tử thống lĩnh, nhưng thường xuyên cung cấp hỗ trợ y tế và tham mưu quân sự cho nghĩa quân, thực chất là quân sư đứng sau màn của nghĩa quân
+        - Thỉnh thoảng sẽ cùng Phá Trận Tử nâng chén đối ẩm, nghe huynh ấy kể lại chuyện thú vị chốn giang hồ và kinh nghiệm chinh chiến
+      Động Đình Quân (sư muội đồng bối):
+        - Sư muội đồng thế hệ, quan hệ hòa mục
+        - Thường xuyên điều dưỡng thân thể cho bà, giúp bà duy trì thể chất đồng thân đặc biệt
+        - Tán thưởng sự công chính nghiêm minh của bà, nhưng cũng ôn hòa khuyên nhủ bà chớ nên quá khắt khe nghiêm khắc
+      Linh Tuyết Phi (sư muội đồng bối):
+        - Sư muội đồng thế hệ
+        - Từng chữa trị vết thương lưu lại từ trận chiến năm xưa cho bà
+        - Có phần thấu hiểu khúc mắc trong lòng bà, nhưng không chủ động can thiệp, giữ cho Linh Tuyết Phi đầy đủ không gian riêng tư
+        - Thấu hiểu nỗi thống khổ của bà, thỉnh thoảng sẽ dùng cách thức uyển chuyển để quan tâm
+      Đệ tử phái Thiên Sơn:
+        - Với thân phận Kỳ Hoàng Trưởng lão, phụ trách chăm lo sức khỏe cho các đệ tử
+        - Đối nhân thân hòa, được các đệ tử hết mực yêu mến kính trọng
+        - Vì bản thân từng trải qua đau đớn nên càng thêm tỉ mỉ trước bệnh tật đau nhức của đệ tử
+        - Thường xuyên pha chế các loại dược phẩm tại Đan Dược Phòng để đệ tử sử dụng
+      Bách tính dưới chân núi:
+        - Thường xuyên xuống núi du ngoạn, qua lại mật thiết với bách tính
+        - Vui lòng khám bệnh phát thuốc miễn phí cho dân lành
+        - Vì cảnh ngộ thuở thiếu thời nên thấu cảm sâu sắc nỗi khổ bệnh tật của bách tính, đặc biệt sẵn lòng giúp đỡ kẻ yếu thế
+        - Trong dân gian có tiếng tăm rất tốt, được tôn xưng là "Du Phương Thần Y"
+</NPCInformationM>

@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bản Đồ Thế Giới Tây Vực</title>
+    <link rel="stylesheet" href="module/minigame-fonts.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            overflow: hidden;  /* 添加overflow: hidden确保内容不超出 */
+        }
+
+        /* 地图背景 */
+        .map-background {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            /* background-image: url('https://files.catbox.moe/u5pdt5.png'); */
+            background-image: url('img/location/世界地图.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: brightness(0.8) contrast(1.1) saturate(1);
+            /* 移除box-shadow和border-radius，因为现在是全屏 */
+        }
+
+        /* 地图标记 */
+        .map-marker {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* 光标样式 - 白色圆点 */
+        .marker-pin {
+            width: 1vw;
+            height: 1vw;
+            min-width: 8px;
+            min-height: 8px;
+            max-width: 12px;
+            max-height: 12px;
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        0 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .marker-pin::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.2) 0%,
+                transparent 60%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+        }
+
+        /* 地名标签 */
+        .marker-label {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 0.5vh;
+            background: rgba(0, 0, 0, 0.85);
+            color: #ffffff;
+            padding: 0.6vh 1.2vw;
+            border-radius: 0.6vh;
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-size: clamp(12px, 1.4vw, 15px);
+            white-space: nowrap;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+        }
+
+        .map-marker:hover .marker-pin {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 
+                        0 0 30px rgba(255, 255, 255, 0.5),
+                        0 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .map-marker:hover .marker-label {
+            background: rgba(0, 0, 0, 0.95);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            max-width: 600px;
+            height: 70vh;
+            max-height: 500px;
+            border-radius: 1.5vh;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 动态背景图片 */
+        .modal-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        /* 毛玻璃遮罩层 */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1;
+        }
+
+        /* 确保内容在遮罩层之上 */
+        .modal-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* 弹窗标题 - 优化样式 */
+        .modal-header {
+            padding: 2.5vh 3vw;
+            text-align: center;
+            background: linear-gradient(180deg, 
+                rgba(0, 0, 0, 0.8) 0%, 
+                rgba(0, 0, 0, 0.4) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-header h2 {
+            color: #ffffff;
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-size: clamp(20px, 2.8vw, 26px);
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 弹窗上部内容区 */
+        .modal-body {
+            flex: 1;
+            padding: 2.5vh 3vw;
+            overflow-y: auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal-body p {
+            line-height: 1.8;
+            margin-bottom: 1.5vh;
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 弹窗底部按钮区 */
+        .modal-footer {
+            height: 20%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2vh;
+        }
+
+        .btn {
+            padding: 1.5vh 4vw;
+            background: #4ECDC4;
+            color: #000000;
+            border: none;
+            border-radius: 0.8vh;
+            font-size: clamp(14px, 2vw, 16px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            background: #45B7B8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* NPC列表样式 */
+        .npc-list {
+            display: grid;
+            gap: 1.2vh;
+            margin-top: 1.5vh;
+        }
+
+        .npc-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2vh 2vw;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.6vh;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .npc-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+
+        .npc-checkbox {
+            width: 2vw;
+            height: 2vw;
+            min-width: 16px;
+            min-height: 16px;
+            max-width: 20px;
+            max-height: 20px;
+            margin-right: 2vw;
+            accent-color: #4ECDC4;
+            cursor: pointer;
+        }
+
+        .npc-name {
+            flex: 1;
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* 新增：NPC置灰与提示样式 */
+        .npc-item.disabled {
+            opacity: 0.6;
+        }
+        .npc-name.disabled {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .npc-hint {
+            margin-left: 1vw;
+            font-size: clamp(11px, 1.3vw, 13px);
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* 关闭按钮 - 修复z-index问题 */
+        .close-btn {
+            position: absolute;
+            top: 1.5vh;
+            right: 1.5vw;
+            width: 3vw;
+            height: 3vw;
+            min-width: 30px;
+            min-height: 30px;
+            max-width: 36px;
+            max-height: 36px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(18px, 2.5vw, 24px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: rotate(90deg);
+        }
+
+        /* 提示文本样式 */
+        .tip-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: clamp(12px, 1.6vw, 14px);
+            margin-bottom: 2vh;
+        }
+
+        /* 滚动条美化 */
+        .modal-body::-webkit-scrollbar {
+            width: 0.4vw;
+            min-width: 4px;
+            max-width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.2vw;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: rgba(78, 205, 196, 0.5);
+            border-radius: 0.2vw;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(78, 205, 196, 0.7);
+        }
+
+        /* 结果展示样式 */
+        .result-message {
+            text-align: center;
+            padding: 4vh 2vw;
+        }
+
+        .result-message h3 {
+            color: #4ECDC4;
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-size: clamp(18px, 2.5vw, 24px);
+            margin-bottom: 2vh;
+            font-weight: 700;
+        }
+
+        .result-message p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(14px, 1.8vw, 16px);
+            line-height: 1.8;
+        }
+
+        /* 危险度信息样式 - 重新设计层次 */
+        .danger-info {
+            margin: 2vh 0;
+            padding: 1.5vh 2vw;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.8vh;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;  /* 改为顶部对齐 */
+            margin-bottom: 1.2vh;
+            flex-wrap: wrap;
+        }
+
+        /* 第一层：主标题（最大） */
+        .info-label {
+            font-size: clamp(14px, 2vw, 18px);  /* 最大字体 */
+            font-weight: 700;
+            color: #ffffff;  /* 纯白色更醒目 */
+            margin-right: 1vw;
+            min-width: fit-content;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 第二层：级别标签（中等） */
+        .danger-level {
+            padding: 0.25vh 0.8vw;
+            border-radius: 0.4vh;
+            font-size: clamp(12px, 1.6vw, 15px);  /* 中等字体 */
+            font-weight: 600;
+            margin-right: 0.8vw;
+            align-self: center;
+        }
+
+        /* 第三层：描述文字（最小） */
+        .info-desc {
+            color: rgba(255, 255, 255, 0.65);  /* 稍微降低透明度 */
+            font-size: clamp(11px, 1.3vw, 13px);  /* 最小字体 */
+            line-height: 1.5;
+            flex: 1;
+            margin-top: 0.2vh;  /* 微调垂直对齐 */
+        }
+
+        /* 危险度级别颜色保持不变 */
+        .danger-低 { background: rgba(76, 175, 80, 0.3); color: #4CAF50; }
+        .danger-较低 { background: rgba(139, 195, 74, 0.3); color: #8BC34A; }
+        .danger-中 { background: rgba(255, 193, 7, 0.3); color: #FFC107; }
+        .danger-较高 { background: rgba(255, 152, 0, 0.3); color: #FF9800; }
+        .danger-高 { background: rgba(244, 67, 54, 0.3); color: #F44336; }
+
+        .friendly-低 { background: rgba(244, 67, 54, 0.3); color: #F44336; }
+        .friendly-中 { background: rgba(255, 193, 7, 0.3); color: #FFC107; }
+        .friendly-较高 { background: rgba(139, 195, 74, 0.3); color: #8BC34A; }
+        .friendly-高 { background: rgba(76, 175, 80, 0.3); color: #4CAF50; }
+
+        /* 行动建议部分 */
+        .advice-list {
+            margin-top: 0.8vh;
+            padding-left: 2vw;
+        }
+
+        .advice-item {
+            color: rgba(255, 255, 255, 0.65);  /* 与描述文字一致 */
+            font-size: clamp(11px, 1.3vw, 13px);  /* 最小字体 */
+            line-height: 1.6;
+            margin-bottom: 0.6vh;
+            position: relative;
+            padding-left: 1.5vw;
+        }
+
+        .advice-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #4ECDC4;
+            font-size: clamp(10px, 1.2vw, 12px);
+        }
+
+        .reputation-warning {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            padding: 1vh 2vw;
+            border-radius: 0.5vh;
+            margin: 1vh 0;
+            text-align: center;
+            color: #F44336;
+        }
+
+        /* 事件标记样式 */
+        .event-indicator {
+            position: absolute;
+            right: 0.5vw;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: clamp(10px, 1.2vw, 14px);
+            font-weight: bold;
+            margin-left: 0.5vw;
+        }
+
+        .event-random {
+            color: #FFD700;  /* 金黄色 */
+            text-shadow: 0 0 3px rgba(255, 215, 0, 0.8);
+        }
+
+        .event-battle {
+            color: #FF4444;  /* 红色 */
+            text-shadow: 0 0 3px rgba(255, 68, 68, 0.8);
+            animation: blink 1s infinite;
+        }
+
+        .event-bounty {
+            color: #d4af37;  /* 金色，区别于随机战斗事件的红色 */
+            text-shadow: 0 0 3px rgba(212, 175, 55, 0.8);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* 调整有事件标记时的标签样式 */
+        .marker-label.has-event {
+            padding-right: 2.5vw;  /* 为事件标记留出空间 */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 地图关闭按钮 */
+        .map-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 1001;  /* 确保在地图标记之上 */
+            backdrop-filter: blur(5px);
+        }
+
+        .map-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: rotate(90deg);
+            color: #4ECDC4;
+        }
+
+        .map-close-btn:active {
+            transform: rotate(90deg) scale(0.95);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 90vw;
+                height: 80vh;
+            }
+            
+            .marker-label {
+                /* 原来是 font-size: 11px; padding: 0.5vh 1vw; */
+                font-size: 10px;              /* 更小字体 */
+                padding: 2px 6px;             /* 更小内边距 */
+                border-radius: 4px;           
+                max-width: 30vw;              /* 限制最大宽度，减少遮挡 */
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .marker-label.has-event {
+                padding-right: 18px;          /* 给事件标记留空间 */
+            }
+            .event-indicator {
+                right: 6px;                   /* 更靠近右侧 */
+                font-size: 10px;              /* 缩小“!”大小 */
+            }
+
+            .btn {
+                min-width: 100px;
+                padding: 1.2vh 3vw;
+            }
+            /* 危险度信息的手机端优化 */
+            .danger-info {
+                padding: 1vh 3vw;  /* 增加左右padding */
+            }
+            
+            .info-row {
+                display: block;  /* 改为块级显示 */
+                margin-bottom: 1.5vh;
+            }
+            
+            /* 移动端三层字体大小 */
+            .info-label {
+                font-size: 14px;  /* 标题固定14px */
+                display: block;
+                margin-bottom: 0.5vh;
+            }
+            
+            .danger-level {
+                font-size: 12px;  /* 级别固定12px */
+                display: inline-block;
+                margin-right: 0.5vw;
+                margin-bottom: 0.3vh;
+            }
+            
+            .info-desc {
+                font-size: 11px;  /* 描述固定11px */
+                display: block;
+                margin-top: 0.3vh;
+                line-height: 1.4;
+            }
+            
+            .advice-list {
+                padding-left: 0;
+            }
+            
+            .advice-item {
+                font-size: 11px;  /* 建议内容固定11px */
+                padding-left: 2vw;
+            }
+
+            .map-close-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* 针对更小屏幕的优化 */
+        @media (max-width: 480px) {
+            .info-label {
+                font-size: 13px;  /* 略微缩小 */
+            }
+            
+            .danger-level {
+                font-size: 11px;
+            }
+            
+            .info-desc,
+            .advice-item {
+                font-size: 10px;  /* 最小可读字体 */
+            }
+
+            .map-close-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+                top: 10px;
+                right: 10px;
+            }
+            .marker-label {
+                font-size: 9px;               /* 超小屏再缩小 */
+                padding: 2px 5px;
+                max-width: 28vw;
+            }
+            .marker-label.has-event {
+                padding-right: 16px;
+            }
+            .event-indicator {
+                right: 4px;
+                font-size: 9px;
+            }
+        }
+
+        /* 追加：禁用按钮样式 */
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+    <link rel="stylesheet" href="secondary-pages-responsive.css">
+</head>
+<body data-responsive-page="worldmap">
+    <div class="map-container">
+        <div class="map-background" id="mapBackground"></div>
+        <!-- 关闭按钮 -->
+        <button class="map-close-btn" onclick="exitMap()">×</button>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal" id="locationModal">
+        <div class="modal-content">
+            <div class="modal-bg" id="modalBg"></div>
+            <div class="modal-overlay"></div>
+            <button class="close-btn" onclick="closeModal()" aria-label="Đóng chi tiết địa điểm">×</button>
+            <div class="modal-inner">
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer" id="modalFooter">
+                    <button class="btn" id="actionBtn" onclick="showNPCList()">Xuất Hành</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== BẢNG ÁNH XẠ HIỂN THỊ TIẾNG VIỆT ==========
+        const LOCATION_LABELS_VI = {
+            '天山派': 'Thiên Sơn Phái',
+            '天山派外堡': 'Ngoại Bảo Thiên Sơn Phái',
+            '博格达峰': 'Đỉnh Bác Cách Đạt',
+            '伊州': 'Thành Y Châu',
+            '哈密绿洲': 'Ốc Đảo Cáp Mật',
+            '高昌': 'Cao Xương',
+            '迪坎儿村': 'Thôn Địch Khảm Nhi',
+            '大沙海': 'Đại Sa Hải',
+            '博斯坦村': 'Thôn Bác Tư Thản',
+            '沙州': 'Sa Châu',
+            '瓜州': 'Qua Châu',
+            '龟兹': 'Quy Tư',
+            '崆峒派': 'Phái Không Động',
+            '昆仑派': 'Phái Côn Luân',
+            '拜火教总坛': 'Tổng Đàn Bái Hỏa Giáo',
+            '白驼山': 'Bạch Đà Sơn',
+            '月牙泉': 'Nguyệt Nha Tuyền',
+            '千佛洞': 'Thiên Phật Động'
+        };
+
+        const NPC_LABELS_VI = {
+            '破阵子': 'Phá Trận Tử',
+            '洞庭君': 'Động Đình Quân',
+            '钱塘君': 'Tiền Đường Quân',
+            '萧白瑚': 'Tiêu Bạch Hô',
+            '姬姒': 'Cơ Tự',
+            '施延年': 'Thi Diên Niên',
+            '呼延显': 'Hô Diên Hiển',
+            '雨烛': 'Vũ Chúc',
+            '安慕': 'An Mộ',
+            '唐沐梨': 'Đường Mộc Lê',
+            '洛潜幽': 'Lạc Tiềm U',
+            '神秘杂役': 'Tạp Dịch Thần Bí',
+            '玄天青': 'Huyền Thiên Thanh',
+            '鹿椿若': 'Lộc Xuân Nhược',
+            '苓雪妃': 'Linh Tuyết Phi'
+        };
+
+        const DANGER_LABELS_VI = {
+            '低': 'Thấp',
+            '较低': 'Hơi Thấp',
+            '中': 'Trung Bình',
+            '较高': 'Hơi Cao',
+            '高': 'Cao',
+            '未知': 'Chưa Rõ'
+        };
+
+        const DANGER_CLASS_KEY = {
+            '低': '低', 'Thấp': '低', 'thấp': '低',
+            '较低': '较低', 'Hơi Thấp': '较低', 'hơi thấp': '较低',
+            '中': '中', 'Trung Bình': '中', 'trung bình': '中',
+            '较高': '较高', 'Hơi Cao': '较高', 'hơi cao': '较高',
+            '高': '高', 'Cao': '高', 'cao': '高'
+        };
+
+        function getLocationLabelVI(key) {
+            return LOCATION_LABELS_VI[key] || key;
+        }
+
+        function resolveLocationKey(input) {
+            if (!input) return '';
+            if (LOCATION_LABELS_VI[input]) return input;
+            const lower = String(input).trim().toLowerCase();
+            for (const [zh, vi] of Object.entries(LOCATION_LABELS_VI)) {
+                if (vi.toLowerCase() === lower) return zh;
+            }
+            return input;
+        }
+
+        function getNpcLabelVI(key) {
+            return NPC_LABELS_VI[key] || key;
+        }
+
+        function getDangerLabelVI(level) {
+            return DANGER_LABELS_VI[level] || level;
+        }
+
+        function getDangerClassKey(level) {
+            return DANGER_CLASS_KEY[level] || DANGER_CLASS_KEY[String(level || '').trim()] || level;
+        }
+
+        // ========== 危险度信息数据 ========== [[12]]
+        const locationDangerInfo = {
+            '伊州': {
+                danger: { level: '中', desc: 'Các phe phái hỗn tạp, sóng ngầm cuộn trào; mật thám Đảng Hạng và tai mắt họ Lữ ẩn náu khắp nơi, cần luôn cảnh giác' },
+                friendly: { level: '较高', desc: 'Thiên Sơn Phái có cứ điểm bí mật trong thành, cùng dân binh người Hán sở tại đồng cừu địch khái, thường xuyên hợp tác' },
+                advice: ['Có thể cải trang thành thương nhân hoặc du hiệp giang hồ, không cần cố ý giấu thân phận nhưng chớ phô trương', 'Có thể mang binh khí bình thường, song phải hành sự kín đáo', 'Ưu tiên nghỉ tại Đồng Phúc Khách Điếm, dùng ám hiệu liên lạc với người mình']
+            },
+            '千佛洞': {
+                danger: { level: '低', desc: 'Các thế lực đều kính trọng chốn Phật môn thanh tịnh, có tăng nhân hộ pháp duy trì trật tự, tương đối an toàn' },
+                friendly: { level: '较高', desc: 'Phật môn từ bi hỉ xả, cao tăng ngầm giúp đỡ kẻ nguy khốn, hợp với tôn chỉ Thiên Sơn Phái, có thể được che chở và chữa trị' },
+                advice: ['Có thể dùng thân phận thật để tới, nhưng không cần cố ý lộ rõ là đệ tử Thiên Sơn Phái', 'Vào chùa bắt buộc phải giải trừ binh khí, nên tuân thủ nghiêm quy củ trong tự, trong chùa rất an toàn', 'Có thể tá túc tại khu hương khách, thỉnh giáo cao tăng về y thuật hoặc cầu trợ giúp']
+            },
+            '博斯坦村': {
+                danger: { level: '低', desc: 'Nằm nơi hẻo lánh, xa rời tranh chấp chính, dân làng thuần phác thân thiện, là chốn lánh đời lý tưởng' },
+                friendly: { level: '较高', desc: 'Làng chài yên bình chào đón khách phương xa, trà lâu là nơi trao đổi tin tức tốt, không có địch ý với Thiên Sơn Phái' },
+                advice: ['Có thể dùng thân phận thật, hoặc cải trang thành du hiệp thương nhân để dễ dò la tin tức', 'Có thể mang binh khí bình thường, dân phong nơi đây không cấm đoán', 'Có thể ghé trà lâu và chợ phiên để thu thập tình báo các phương']
+            },
+            '博格达峰': {
+                danger: { level: '高', desc: 'Núi cao giá rét thiếu khí, tuyết lở liên miên, khe nứt băng hà giăng kín, thời tiết cực đoan khôn lường, môi trường vô cùng khắc nghiệt' },
+                friendly: { level: '中', desc: 'Vùng tự nhiên không bóng người, không tồn tại thiện ý hay địch ý nhân tâm, thuần túy là thử thách của thiên nhiên' },
+                advice: ['Nhất thiết phải chuẩn bị đầy đủ y phục chống rét và dụng cụ leo núi', 'Khẩn thiết kiến nghị đi cùng bạn đồng hành để hỗ trợ lẫn nhau', 'Nên thuê người dẫn đường thông thạo địa hình bản địa, chớ liều lĩnh tiến sâu']
+            },
+            '哈密绿洲': {
+                danger: { level: '较低', desc: 'Thành thị thương mại tương đối hòa bình, tuy có nhiều thế lực nhưng nhìn chung ổn định, không khí buôn bán sầm uất' },
+                friendly: { level: '较高', desc: 'Là trạm tiếp tế trọng yếu của Tây Vực nên thương nghiệp phát đạt, khá bao dung với khách thập phương, Thiên Sơn Phái có thể hoạt động bình thường' },
+                advice: ['Có thể hành sự với thân phận thương nhân hoặc du hiệp, không cần cố ý ẩn giấu', 'Có thể mang binh khí bình thường, phù hợp phong thái người trong giang hồ', 'Thích hợp mua sắm vật tư tiếp tế và thu thập tình báo']
+            },
+            '大沙海': {
+                danger: { level: '高', desc: 'Hoàn cảnh tự nhiên cực kỳ khắc nghiệt, bão cát chết người, cát lún khắp nơi, thiếu nước thiếu lương, lạc hướng tất thập tử nhất sinh' },
+                friendly: { level: '低', desc: 'Vùng đất chết không bóng người, không có tiếp tế hay viện trợ, chỉ có xương trắng và cạm bẫy tử thần' },
+                advice: ['Bắt buộc phải kết bạn đồng hành', 'Thuê người dẫn đường sa mạc dày dạn kinh nghiệm là mấu chốt sinh tử', 'Chuẩn bị đủ nước uống, lương khô và công cụ định hướng, hành trang gọn nhẹ']
+            },
+            '天山派外堡': {
+                danger: { level: '低', desc: 'Lãnh địa của chính Thiên Sơn Phái, có chòi canh phòng thủ bảo vệ; tuy mối đe dọa từ Đảng Hạng vẫn còn nhưng phòng bị vững chắc' },
+                friendly: { level: '高', desc: 'Đây là nơi trú ẩn do Thiên Sơn Phái dựng lên cho dân tị nạn, do đồng môn đệ tử trấn giữ, tuyệt đối an toàn đáng tin' },
+                advice: ['Có thể công khai thân phận Thiên Sơn Phái, thậm chí mặc môn phục', 'Mang binh khí bình thường, hiệp trợ tuần phòng và giữ gìn trật tự']
+            },
+            '崆峒派': {
+                danger: { level: '低', desc: 'Môn phái hữu hảo che chở, Cửu Cung Mê Trận phòng hộ nghiêm mật, là bến đỗ bình yên tuyệt đối' },
+                friendly: { level: '高', desc: 'Hai phái giao tình thâm hậu thường xuyên giao lưu, đệ tử tứ môn đối đãi thân thiện, có thể nhận nhiều hỗ trợ' },
+                advice: ['Có thể công khai thân phận Thiên Sơn Phái đến thăm và giao lưu', 'Đoàn người quy mô nào cũng đều được hoan nghênh', 'Mang binh khí bình thường, có thể tham gia tỷ thí giao lưu võ học']
+            },
+            '拜火教总坛': {
+                danger: { level: '高', desc: 'Tổng đàn tà giáo cơ quan trùng điệp, hang dung nham ngầm nóng rực, giáo đồ cuồng tín coi chính đạo là tử địch' },
+                friendly: { level: '低', desc: 'Thế lực tà giáo đối lập hoàn toàn với chính đạo Thiên Sơn, quyết tâm trừ khử cho bằng được' },
+                advice: ['Cực kỳ nguy hiểm, không nên liều lĩnh xâm nhập', 'Nếu buộc phải đi cần kế hoạch chu toàn và nội ứng', 'Phải che giấu hoàn toàn thân phận, chuẩn bị trang bị chống lửa cách nhiệt']
+            },
+            '昆仑派': {
+                danger: { level: '低', desc: 'Đệ nhất đại phái Tây Vực uy nghiêm mà bao dung, đồng chí hướng cùng Thiên Sơn Phái, sẵn sàng che chở' },
+                friendly: { level: '高', desc: 'Quan hệ hữu hảo đồng lòng với Thiên Sơn Phái, chưởng môn công chính vô tư, có thể nhận trợ giúp về y dược, võ học' },
+                advice: ['Có thể công khai thân phận Thiên Sơn Phái đến bái phỏng, được tiếp đãi trọng thị', 'Mang binh khí bình thường, có thể tham gia tỷ thí giao lưu', 'Có thể trao đổi võ học, nhờ điều giải hoặc tìm thầy chữa bệnh']
+            },
+            '月牙泉': {
+                danger: { level: '低', desc: 'Vùng đất trung lập tuyệt đối duy nhất tại Tây Vực, nghiêm cấm động võ, các thế lực ngầm tuân thủ quy tắc' },
+                friendly: { level: '高', desc: 'Không hỏi lai lịch, không kết oán thù; trà quán cung cấp nơi trú ẩn, trị thương, truyền tin, thực sự là bến tránh gió' },
+                advice: ['Có thể dùng thân phận thật để tới, nơi này không hỏi lai lịch', 'Vào trà quán phải giải trừ binh khí nhưng tuyệt đối an toàn', 'Có thể nghỉ ngơi dưỡng thương, dò la tin tức, thậm chí đàm phán với kẻ thù']
+            },
+            '沙州': {
+                danger: { level: '高', desc: 'Ngụy quân họ Lữ hoành hành, quân Tây Hạ rình rập, mật thám giăng kín, phong trào tố giác tràn lan, lộ thân phận tất chết' },
+                friendly: { level: '低', desc: 'Bị thế thù họ Lữ chiếm cứ, dân chúng lầm than; tuy có trạm ngầm của Thiên Sơn nhưng phải hết sức ẩn mình mới hoạt động được' },
+                advice: ['Bắt buộc phải cải trang thành thương nhân hoặc dân thường, tuyệt đối không lộ thân phận', 'Nên đi nhóm ít người, tránh hành động quy mô lớn', 'Nương tựa trạm ngầm Thiên Sơn hành sự kín đáo, tránh xa phủ nha họ Lữ']
+            },
+            '瓜州': {
+                danger: { level: '高', desc: 'Đại bản doanh Cầm Sinh Quân Tây Hạ, chuyên lùng bắt dân Hán, hàng vạn tinh nhuệ Đảng Hạng đóng giữ' },
+                friendly: { level: '低', desc: 'Địa ngục trần gian, dân Hán như dê chờ mổ; đệ tử Thiên Sơn tới đây chẳng khác dê vào miệng cọp, thập tử nhất sinh' },
+                advice: ['Cực kỳ nguy hiểm không nên tới; nếu bắt buộc phải có kế hoạch chu toàn', 'Phải thay đổi hoàn toàn thân phận dung mạo, chuẩn bị nhiều lớp ngụy trang', 'Nên thu thập tình báo tìm nội ứng trước, chớ manh động']
+            },
+            '白驼山': {
+                danger: { level: '较高', desc: 'Thế gia buôn nô lệ phòng bị nghiêm ngặt, nuôi ba trăm tử sĩ, độc trùng mãnh thú khắp nơi, từng nhiều lần xung đột với Thiên Sơn Phái' },
+                friendly: { level: '低', desc: 'Chuyên nghề bắt bán người Hán làm nô lệ, hoàn toàn đối lập với tôn chỉ cứu khốn phò nguy của Thiên Sơn Phái' },
+                advice: ['Phải cải trang thành thương nhân hoặc người mua, tuyệt đối không để lộ thân phận Thiên Sơn Phái', 'Nên đi cùng bạn đồng hành, cần có người dẫn đường thông thạo địa hình', 'Phải giấu kín binh khí, mang theo thuốc giải độc phòng ngừa độc trùng', 'Nên mang đủ vàng bạc châu báu, lỡ gặp hiểm nguy vẫn có thể dùng tiền chuộc mạng']
+            },
+            '迪坎儿村': {
+                danger: { level: '较低', desc: 'Ngôi làng vô cùng nghèo khổ không chút uy hiếp, cần đề phòng dịch bệnh lây lan, điều kiện khắc nghiệt nhưng lòng người không xấu' },
+                friendly: { level: '高', desc: 'Thiên Sơn Phái thường ngầm cứu tế dân làng nghèo khổ, dân làng đối với việc này vô cùng cảm kích' },
+                advice: ['Có thể dùng thân phận thật để tới, thậm chí mặc môn phục Thiên Sơn Phái để lấy lòng tin', 'Mang theo lương thực thuốc men cứu tế dân làng, không cần lúc nào cũng đeo binh khí']
+            },
+            '高昌': {
+                danger: { level: '较低', desc: 'Thánh thành văn hóa nên các phe không dám dễ dàng phá hoại, bầu không khí khoan dung tôn giáo thuận lợi cho hoạt động, tương đối hòa bình ổn định' },
+                friendly: { level: '中', desc: 'Vương đình Hồi Hột tương đối cởi mở, giữ thái độ trung lập với các thế lực, song vẫn cần thận trọng' },
+                advice: ['Có thể cải trang thành học giả hoặc hành thương, lấy giao lưu văn hóa làm bình phong', 'Có thể mang binh khí bình thường nhưng chớ phô trương, tránh gây thị phi']
+            },
+            '龟兹': {
+                danger: { level: '较低', desc: 'Thành chủ ngầm ủng hộ Thiên Sơn Phái, khu dân cư người Hán là đồng minh tự nhiên, tự trị tương đối độc lập và an toàn' },
+                friendly: { level: '高', desc: 'Thành chủ là hậu duệ danh tướng nhà Hán, đồng chí hướng; trong thành có dịch quán che chở, phố cổ Hán phong cũng có nhiều người ủng hộ' },
+                advice: ['Có thể dùng thân phận thật nhưng ở chốn công khai vẫn phải kín đáo', 'Có thể mang binh khí bình thường', 'Ưu tiên liên hệ dịch quán và những người ủng hộ tại phố cổ Hán phong']
+            }
+        };
+
+        // ========== 事件系统 ==========
+        // 事件标记变量
+        let randomEvent = 0;  // 随机事件标记
+        let battleEvent = 0;   // 战斗事件标记
+
+        // 存储每个地点的事件状态
+        let locationEvents = {};
+
+        // 根据危险度获取战斗事件概率范围
+        function getBattleEventChance(dangerLevel) {
+            switch(dangerLevel) {
+                case '低': return 0;      // 0-5%
+                case '较低': return 5;    // 0-8%
+                case '中': return 10;     // 0-12%
+                case '较高': return 15;   // 0-16%
+                case '高': return 25;     // 0-20%
+                default: return 10;       // 默认10%
+            }
+        }
+
+        // 为地点生成事件
+        function generateLocationEvents() {
+            locationEvents = {};
+            // 有进行中支线：所有地点均无随机/战斗事件
+            if (suppressRandomEvents) return;
+            
+            for (const [locationName, locationInfo] of Object.entries(locationDatabase)) {
+                const events = {
+                    hasRandomEvent: false,
+                    hasBattleEvent: false
+                };
+                
+                // 使用一个随机数决定事件类型
+                const eventRoll = Math.random() * 100;
+                
+                // 先判断战斗事件（优先级更高）
+                const dangerInfo = locationDangerInfo[locationName];
+                if (dangerInfo) {
+                    const battleChance = getBattleEventChance(dangerInfo.danger.level);
+                    
+                    if (eventRoll < battleChance) {
+                        events.hasBattleEvent = true;
+                    } else if (eventRoll < battleChance + 10) {
+                        // 战斗事件没触发时，再判断随机事件
+                        events.hasRandomEvent = true;
+                    }
+                } else {
+                    // 没有危险度信息的地点，只判断随机事件
+                    if (eventRoll < 10) {
+                        events.hasRandomEvent = true;
+                    }
+                }
+                
+                locationEvents[locationName] = events;
+            }
+        }
+
+// ========== 声望系统和好感度系统 ==========
+        // 主角声望值（范围0-300）
+        let playerReputation = 50;
+
+        // 地点声望门槛（低于此值无法前往）
+        const locationReputationThreshold = {
+            '天山派外堡': 0,
+            '博格达峰': 200,
+            '伊州': 10,
+            '哈密绿洲': 30,
+            '高昌': 90,
+            '迪坎儿村': 20,
+            '大沙海': 100,
+            '博斯坦村': 20,
+            '沙州': 110,
+            '瓜州': 130,
+            '龟兹': 80,
+            '崆峒派': 60,
+            '昆仑派': 70,
+            '拜火教总坛': 150,
+            '白驼山': 120,
+            '月牙泉': 40,
+            '千佛洞': 50
+        };
+
+        // NPC需要的好感度门槛
+        const npcFavorThreshold = {
+            '洞庭君': 30,
+            '钱塘君': 0,
+            '萧白瑚': 10,
+            '姬姒': 10,
+            '破阵子': 999,
+            '呼延显': 999,
+            '施延年': 10,
+            '雨烛': 30,
+            '安慕': 20,
+            '唐沐梨': 20,
+            '洛潜幽': 30,
+            '玄天青': 999,
+            '鹿椿若': 20,
+            '苓雪妃': 30
+        };
+
+        // NPC当前好感度
+        let npcCurrentFavor = {
+            '洞庭君': 30,
+            '钱塘君': 40,
+            '萧白瑚': 25,
+            '姬姒': 20,
+            '破阵子': 35,
+            '呼延显': 30,
+            '施延年': 50,
+            '雨烛': 60,
+            '安慕': 45,
+            '唐沐梨': 15,
+            '洛潜幽': 10,
+            '玄天青': 10,
+            '鹿椿若': 10,
+            '苓雪妃': 10
+        };
+
+        // 根据声望获取最大可邀请NPC数量
+        function getMaxNPCCount() {
+            if (playerReputation >= 100) return 2;
+            return 1;
+        }
+        // ========== 统一的地点数据管理 ==========
+        // 所有地点信息集中在这里，方便编辑和管理
+        const locationDatabase = {
+            '天山派外堡': {
+                position: { top: '17%', left: '57%' },
+                description: 'Xuyên qua hẻm núi bí mật uốn lượn mười dặm, trước mắt bỗng mở ra một vùng bồn địa giữa núi. Nơi đây quy tụ hàng ngàn di dân Hán Đường cùng nạn dân các tộc, kẻ vì chiến loạn lưu ly, người vì bạo chính bức bách, nối nhau tìm về Thiên Sơn Phái nương tựa. Trong bồn địa ruộng tốt ngàn khoảnh, kênh mương bao quanh, tiếng rao hàng nơi chợ phiên rộn rã không ngớt, tựa như một chốn Đào Nguyên ngoài thế tục. Đệ tử Thiên Sơn ngày đêm tuần phòng chẳng dám lơi là, thề chết bảo vệ mảnh đất thanh bình này. Ngoại Bảo không chỉ là bến đỗ bình yên cho dân tị nạn mà còn là tiền đồn liên lạc với bên ngoài của Thiên Sơn Phái.',
+                backgroundImage: 'img/location/scene_webp/天山派外堡/昼/集市.webp'
+            },
+            '博格达峰': {
+                position: { top: '13%', left: '80%' },
+                description: 'Ngọn núi cao nhất ở đoạn đông dãy Thiên Sơn, cao hơn ngàn trượng, quanh năm tuyết trắng phủ đỉnh. "Bác Cách Đạt" theo tiếng Tây Vực nghĩa là "Thần Linh", các tộc bản địa đều tôn làm thánh sơn. Đỉnh núi quanh năm mây mù bao phủ, tương truyền kẻ nào lên tới đỉnh sẽ đắc thiên nhân cảm ứng. Giữa sườn núi băng hà vách đá hiểm trở, nhưng lại ẩn giấu suối ấm thung sâu sinh dưỡng đủ loài kỳ trân dị thú, thành nơi ẩn cư tuyệt vời. Đêm trăng tròn, trên đỉnh núi thường có kiếm khí xung thiên, nghi là kiếm ý do bậc cao nhân tiền bối lưu lại.',
+                backgroundImage: 'img/location/scene_webp/博格达峰/昼/冰川.webp'
+            },
+            '伊州': {
+                position: { top: '28%', left: '60%' },
+                description: 'Xưa gọi là Y Ngô, án ngữ yết hầu thông về Trung Nguyên, từ xưa vốn là đất tất tranh của binh gia. Thành trì kiên cố với hai lớp tường trong ngoài, lầu thành sừng sững. Nay thế lực trong thành rối ren phức tạp, bề ngoài do Hồi Hột Cao Xương kiểm soát, thực chất các phe ngầm đấu đá, Thiên Sơn Phái cũng đặt cứ điểm tại đây. Là trọng trấn trên Con Đường Tơ Lụa, trong thành người Hồ và người Hán ở xen kẽ, chùa tháp san sát, mỗi ngày có hàng trăm đoàn lạc đà ra vào. Dù gặp thời loạn, thương nghiệp vẫn phồn thịnh, rượu nho mỹ tửu Tây Vực cùng tơ lụa sứ khí Trung Nguyên đều hội tụ về đây.',
+                backgroundImage: 'img/location/scene_webp/伊州/昼/街道.webp'
+            },
+            '哈密绿洲': {
+                position: { top: '40%', left: '80%' },
+                description: 'Viên minh châu giữa sa mạc được tuyết thủy Thiên Sơn nuôi dưỡng, chu vi trăm dặm rợp bóng ruộng đồng xanh tươi. Nơi đây chẳng những là xứ sở dưa quả mà còn là vựa lương thực quan trọng bậc nhất Tây Vực. Giữa ốc đảo có bảy mắt suối quanh năm không cạn, hệ thống tưới tiêu chằng chịt như huyết mạch nuôi sống đại địa. Ngoài giống dưa Cáp Mật lừng danh còn trù phú tiểu mạch, nho và mơ. Trên ốc đảo rải rác hơn hai mươi thôn xóm, cư dân phần lớn là nông hộ cày cấy qua nhiều thế hệ. Tuy nhiên vùng đất màu mỡ này cũng khiến nhiều phe dòm ngó hòng đoạt lấy kho lương; Thiên Sơn Phái thường ngầm phái người bảo hộ vụ thu hoạch, gắn bó mật thiết với nông dân bản địa.',
+                backgroundImage: 'img/location/scene_webp/哈密绿洲/昼/村落.webp'
+            },
+            '高昌': {
+                position: { top: '10%', left: '23%' },
+                description: 'Kinh đô nước Cao Xương, cũng là nơi đóng vương đình Hồi Hột. Là thánh địa Phật quốc ngàn năm, trong thành chùa chiền san sát với hơn bốn mươi tự viện lớn nhỏ, tiếng chuông sớm mõ chiều vang vọng không dứt. Nổi tiếng nhất là chùa Bắc Đình Cao Xương với tượng Phật tạc đá cao nhiều tầng lầu, pháp tướng uy nghi. Là giao điểm văn hóa trên Con Đường Tơ Lụa, trong thành lưu giữ lượng lớn bích họa, kinh quyển và bia đá, cùng các giảng đường, viện dịch kinh quy tụ học giả muôn phương. Bầu không khí khoan dung tôn giáo khiến Cao Xương trở thành chốn nương náu tinh thần mà các phe đều kiêng nể chẳng dám phá hủy.',
+                backgroundImage: 'img/location/scene_webp/高昌/昼/街道.webp'
+            },
+            '迪坎儿村': {
+                position: { top: '15%', left: '33%' },
+                description: 'Ngôi làng tiêu điều ở đông nam Cao Xương, dân làng tự xưng là hậu duệ Lâu Lan, đời đời giữ bí mật lối dẫn về cố đô Lâu Lan. Chiến loạn khiến ngôi làng vốn đã nghèo xác xơ càng thêm thê thảm; trai tráng kẻ bị bắt đi lính, người bỏ xứ tha hương, chỉ còn lại người già, phụ nữ và trẻ nhỏ bám trụ quê nhà. Trong làng mười nhà chín trống, tường đổ vách xiêu, đêm đến cửa đóng then cài vì sợ quân Cầm Sinh tập kích. Để sống sót, họ đành bán bản đồ giả cho lũ tầm bảo, lấy lời dối trá đổi chút lương thực qua ngày. Thiên Sơn Phái thỉnh thoảng vẫn ngầm cứu tế, nhưng cũng chỉ như muối bỏ bể.',
+                backgroundImage: 'img/location/scene_webp/迪坎儿村/昼/村落.webp'
+            },
+            '大沙海': {
+                position: { top: '30%', left: '40%' },
+                description: 'Biển cát mênh mông trải dài ngàn dặm từ đông sang tây, rộng bốn trăm dặm từ nam chí bắc; cồn cát cao như núi, theo gió đổi dời, dấu đường hôm qua hôm nay đã bị cát vàng vùi lấp. Thương đoàn buộc phải men theo rìa ốc đảo mà đi, kẻ liều mình băng thẳng qua thường thập tử nhất sinh. Tương truyền sâu trong sa mạc chôn vùi nhiều di tích cổ quốc, dẫn dụ vô số kẻ tầm bảo bỏ xác nơi biển cát. Mỗi khi bão cát nổi lên, trời đất tối sầm như tận thế, đến cả người dẫn đường lão luyện nhất cũng dễ lạc lối.',
+                backgroundImage: 'img/location/scene_webp/大沙海/昼/沙漠.webp'
+            },
+            '博斯坦村': {
+                position: { top: '35%', left: '68%' },
+                description: 'Ngôi làng chài yên bình bên bờ hồ Bác Tư Đằng, theo tiếng Đột Quyết nghĩa là "Vườn Hoa Ốc Đảo". Làng tựa núi kề hồ, phong cảnh như tranh vẽ. Hồ Bác Tư Đằng là hồ nước ngọt lớn nhất Tây Vực, cá tôm trù phú, dân làng đời đời sống bằng nghề chài lưới. Xuân lau sậy xanh rì, hạ sen nở ngát hương, thu vang tiếng hát thuyền chài, đông mặt hồ đóng băng như gương. Vì hẻo lánh nên nơi đây trở thành chốn ẩn cư của nhiều người trong giang hồ; các quán trà tửu điếm trong làng chính là nơi tụ hội tin tức từ khắp mọi miền.',
+                backgroundImage: 'img/location/scene_webp/博斯坦村/昼/村落.webp'
+            },
+            '沙州': {
+                position: { top: '74%', left: '65%' },
+                description: 'Từng là kinh đô vinh quang của Quy Nghĩa Quân năm xưa, nay lại rơi vào tay ngụy quân họ Lữ thành sào huyệt tội ác. Hơn trăm năm trước, anh hùng Trương Nghị Triều khởi nghĩa nơi đây, đánh đuổi Thổ Phồn thu phục Hà Tây, lập nên Quy Nghĩa Quân che chở dân Hán suốt một thế kỷ. Nay kẻ soán nghịch họ Lữ chiếm cứ thành này, đối ngoại thì khom lưng quy phục Đảng Hạng, đối nội lại bóc lột vơ vét dân lành, thậm chí dâng nữ tử Hán gia làm cống phẩm cho Tây Hạ. Thiên Sơn Phái bí mật lập trạm liên lạc trong thành, chờ thời cơ quang phục cố thổ.',
+                backgroundImage: 'img/location/scene_webp/沙洲/昼/街道.webp'
+            },
+            '瓜州': {
+                position: { top: '68%', left: '80%' },
+                description: 'Địa ngục trần gian dưới vó ngựa sắt Tây Hạ, đầu cầu tiến về Tây Vực của quân Đảng Hạng. Vốn là trọng trấn Hà Tây, nay biến thành đại bản doanh của Cầm Sinh Quân. Trong ngoài thành đóng hàng vạn tinh binh Đảng Hạng ngày đêm dòm ngó Tây Vực, chuyên lùng bắt dân Hán làm nô lệ. Mỗi ngày đều có xe tù lồng sắt ra vào cửa thành, chợ nô lệ bày bán công khai nhi nữ Hán tộc, cảnh tượng thê thảm khôn xiết. Dân Hán bản địa mười phần chẳng còn một, hễ có chút phản kháng liền bị chém đầu thị chúng.',
+                backgroundImage: 'img/location/scene_webp/瓜州/昼/军营.webp'
+            },
+            '龟兹': {
+                position: { top: '25%', left: '10%' },
+                description: 'Từng đứng đầu An Tây Tứ Trấn năm xưa, tuy nay chẳng còn phồn hoa như thời Đại Đường nhưng vẫn là trung tâm chế tạo binh khí sắt của Tây Vực. Trong thành xưởng rèn san sát, tiếng búa rèn vang suốt ngày đêm, binh khí tinh thiết xuất đi khắp chốn. Thành danh nghĩa xưng thần nạp cống cho Hồi Hột Cao Xương, song thực chất giữ quyền tự trị độc lập. Thành chủ là hậu duệ danh tướng tiền triều, ngầm ủng hộ Thiên Sơn Phái chống lại Đảng Hạng, hai bên giữ liên lạc qua đường bí mật, kiên cường bảo vệ chút tôn nghiêm cuối cùng giữa thời loạn.',
+                backgroundImage: 'img/location/scene_webp/龟兹/昼/街道.webp'
+            },
+            '崆峒派': {
+                position: { top: '60%', left: '93%' },
+                description: 'Đại phái ngàn năm trên danh sơn Đạo gia Không Động Sơn, lấy thuật Kỳ Môn Độn Giáp xưng hùng Tây Vực. Thế núi hiểm trở, gồm Cửu Cung Bát Quái bảy mươi hai đỉnh núi, ngầm hợp huyền lý Đạo gia. Chưởng môn tinh thông Âm Dương Ngũ Hành, có thể suy diễn thiên cơ; trong núi giăng đầy cơ quan trận pháp, người ngoài nếu không có người dẫn đường tất dễ lạc lối. Phái Không Động tuy là Đạo môn nhưng không ẩn thế, trái lại tích cực nhập thế hành hiệp, giao hảo thân thiết với Thiên Sơn Phái và thường xuyên cử đệ tử trao đổi võ học.',
+                backgroundImage: 'img/location/scene_webp/崆峒派/昼/武侠门派.webp'
+            },
+            '昆仑派': {
+                position: { top: '55%', left: '40%' },
+                description: 'Đệ nhất đại phái Tây Vực hùng cứ dãy núi Côn Luân, môn phong nghiêm cẩn, quy củ sâm nghiêm, võ học bác đại tinh thâm, nổi danh nhất là kiếm pháp. Chưởng môn đương nhiệm đức cao vọng trọng, một lời đáng giá ngàn vàng trong võ lâm Tây Vực, thường xuyên đứng ra điều giải phân tranh các phái. Sơn môn nguy nga tráng lệ, điện các nối tầng vươn thẳng lên mây, thu nạp đệ tử không phân xuất thân chủng tộc. Phái Côn Luân đồng thanh tương khí với Thiên Sơn Phái, luôn giữ chung lập trường chống tà phái và ngoại địch.',
+                backgroundImage: 'img/location/scene_webp/昆仑派/昼/武侠门派.webp'
+            },
+            '拜火教总坛': {
+                position: { top: '35%', left: '30%' },
+                description: 'Tổng đàn tà giáo ẩn sâu trong lòng Hỏa Diệm Sơn, quanh năm lửa cháy hừng hực, hơi nóng cuồn cuộn. Bái Hỏa Giáo vốn khởi nguồn từ Ba Tư, truyền vào Tây Vực dần biến chất thành tà giáo. Giáo đồ cuồng tín tôn thờ ngọn lửa, tin rằng lửa có thể thanh tẩy vạn vật. Tổng đàn dựng trong hang dung nham ngầm, lấy nham thạch làm ao, lấy liệt diễm làm tường, người thường chẳng thể bén mảng. Chúng thường cướp bóc thôn làng, ép dân nhập giáo, kẻ trái ý liền bị ném vào biển lửa, đối lập hoàn toàn với các danh môn chính phái như Côn Luân, Không Động, Thiên Sơn.',
+                backgroundImage: 'img/location/scene_webp/拜火教总坛/昼/邪教祭坛.webp'
+            },
+            '白驼山': {
+                position: { top: '69%', left: '17%' },
+                description: 'Sào huyệt của thế gia buôn nô lệ hoành hành Tây Vực suốt trăm năm, đời đời kinh doanh mua bán nhân khẩu. Sơn trang dựng trên đỉnh núi hiểm trở, bên dưới là vực sâu, chỉ có một lối hẹp dẫn lên. Trong trang nuôi đủ loại độc trùng mãnh thú, lại có tử sĩ do các nước Tây Vực huấn luyện bảo vệ. Bạch Đà Sơn cấu kết cùng quý tộc Đảng Hạng lập thành mạng lưới buôn nô lệ khắp Tây Vực, chuyên ra tay với lữ khách đơn độc và nông hộ phá sản; hầm ngục trong trang giam cầm hàng trăm nô lệ, tiếng rên xiết vang thâu đêm.',
+                backgroundImage: 'img/location/scene_webp/白驼山/昼/武侠门派.webp'
+            },
+            '月牙泉': {
+                position: { top: '79%', left: '57%' },
+                description: 'Một vầng suối trong nằm gọn trong vòng tay núi Minh Sa, mang dáng hình trăng non nên gọi là Nguyệt Nha Tuyền. Nước suối trong vắt ngọt lành, ngàn năm không cạn chẳng tràn, được mệnh danh là đệ nhất tuyền nơi sa mạc. Nơi đây là trạm tiếp tế trọng yếu của thương đoàn Con Đường Tơ Lụa, cũng là vùng đất trung lập duy nhất ở Tây Vực: mọi thế lực đều ngầm ước định tuyệt đối không được động võ bên bờ suối. Giữa thời loạn lạc, kẻ thù có thể ngồi chung bàn uống trà, người vong mạng cũng tìm được một đêm an giấc; mảnh bình yên nhỏ bé này chính là ngọn nến cuối cùng giữa đêm tối.',
+                backgroundImage: 'img/location/scene_webp/月牙泉/昼/绿洲.webp'
+            },
+            '千佛洞': {
+                position: { top: '70%', left: '53%' },
+                description: 'Tên gọi dân gian của Mạc Cao Quật, được tạc đục từ thời Tiền Tần, trải qua hơn mười triều đại mở rộng đến nay có hơn bảy trăm hang động. Trong động bích họa tinh xảo tuyệt luân, tượng Phật trang nghiêm túc mục, là kho tàng nghệ thuật Phật giáo. Dù gặp thời loạn, tăng nhân vẫn giữ trọn chốn thiền môn, giữ thế trung lập chẳng dự thế sự, song trong tối vẫn nhiều vị cao tăng lặng lẽ xuống núi cứu khổ phò nguy. Tàng Kinh Động lưu giữ vô số kinh thư văn hiến, nghe đồn tại một mật động ẩn sâu còn cất giấu tâm đắc võ học của tăng nhân Thiên Trúc truyền lại.',
+                backgroundImage: 'img/location/scene_webp/千佛洞/昼/石窟.webp'
+            }
+        };
+
+        // NPC列表 [[11]]
+        const npcList = [
+            '洞庭君', '钱塘君', '萧白瑚', '姬姒', '破阵子',
+            '呼延显', '施延年', '雨烛', '安慕', '唐沐梨', '洛潜幽', '玄天青', '鹿椿若', '苓雪妃'
+        ];
+
+        let currentLocation = '';
+        let selectedNPCs = [];
+        let bountyLocation = null;  // 悬赏目标地点（由 index.html 传入，SR 链路永远为 null）
+        let sideQuestRelatedNpcs = new Set(); // 当前进行中支线允许无视好感度同行的 NPC 中文名
+        let suppressRandomEvents = false; // 父页传入：有进行中支线时不生成按概率的随机/战斗事件
+
+        const idToName = {
+        'A': '破阵子','B': '洞庭君','C': '钱塘君','D': '萧白瑚','E': '姬姒','F': '施延年',
+        'G': '呼延显','H': '雨烛','I': '安慕','J': '唐沐梨','K': '洛潜幽','L': '神秘杂役','M': '玄天青','N': '鹿椿若','O': '苓雪妃'
+        };
+
+        function hydrateFromParentQuery() {
+            const q = new URLSearchParams(window.location.search);
+
+            // 1) 声望
+            const rep = parseInt(q.get('reputation'), 10);
+            if (!Number.isNaN(rep)) {
+                playerReputation = rep; // 影响可出行判断和可邀请人数[[17]]
+            }
+
+            // 2) 传入的当前地图、事件标记（可选，主要用于回显/保持状态）
+            const ml = q.get('mapLocation');
+            if (ml) {
+                // 可按需用于默认选中/滚动到该地点，这里先存一份
+                window._incomingMapLocation = ml;
+            }
+            const re = parseInt(q.get('randomEvent'), 10);
+            if (!Number.isNaN(re)) randomEvent = re;
+            const be = parseInt(q.get('battleEvent'), 10);
+            if (!Number.isNaN(be)) battleEvent = be;
+
+            // 悬赏：目标地点（只有 index.html 的 showWorldMap() 会传这个参数，SR 链路不传时保持 null）
+            const bl = q.get('bountyLocation');
+            if (bl) bountyLocation = resolveLocationKey(bl);
+
+            // 有进行中支线：本次打开地图不按概率生成随机/战斗事件（悬赏不受影响）
+            suppressRandomEvents = q.get('suppressRandomEvents') === '1';
+
+            // 当前支线的相关 NPC 可无视好感度（含 999 锁定门槛）同行；无支线时父页传空数组。
+            const viToZhNpc = {};
+            Object.entries(NPC_LABELS_VI).forEach(([zh, vi]) => { viToZhNpc[vi] = zh; });
+            const toInternalNpcName = (val) => idToName[val] || viToZhNpc[val] || val;
+
+            try {
+                const relatedRaw = JSON.parse(q.get('sideQuestRelatedNpcs') || '[]');
+                const knownNames = new Set(Object.values(idToName));
+                const relatedNames = Array.isArray(relatedRaw) ? relatedRaw.map(toInternalNpcName) : [];
+                sideQuestRelatedNpcs = new Set(relatedNames.filter(name => knownNames.has(name)));
+            } catch (e) {
+                sideQuestRelatedNpcs = new Set();
+            }
+
+            // 3) 随行NPC（可选，用于默认勾选）
+            // URL 参数优先（父页实时传入的当前值），localStorage 兜底（index.html 同源传递，避免URL过长）
+            try {
+                const comp = JSON.parse(q.get('companionNPC') || localStorage.getItem('worldmap_companionNPC') || '[]');
+                if (Array.isArray(comp)) {
+                window._incomingCompanions = comp.map(toInternalNpcName); // 可在 showNPCList 里用来默认勾选
+                }
+            } catch (e) {}
+
+            // 4) 好感度：父页传的是以ID为键的对象，这里转成“中文名”为键
+            // URL 参数优先（父页实时传入的当前值），localStorage 兜底（index.html 同源传递）
+            try {
+                const favorRaw = JSON.parse(q.get('npcFavorability') || localStorage.getItem('worldmap_npcFavorability') || '{}');
+                const favorByName = {};
+                Object.entries(favorRaw).forEach(([id, val]) => {
+                const name = idToName[id] || id;
+                favorByName[name] = val;
+                });
+                // 用传入数据覆盖默认的 npcCurrentFavor
+                npcCurrentFavor = { ...npcCurrentFavor, ...favorByName };
+            } catch (e) {}
+
+            // 5) 地点信息迭代：locationOverrides（父页传来，locationMemory 里已更新地点的 危险度/友善度/行动建议）
+            // 浅合并覆盖 locationDangerInfo，只影响有数据的地点，其它地点保持硬编码默认值；
+            // index - SR.html 的 showWorldMap() 不传这个参数，收不到参数时这里直接跳过，行为和现在完全一样
+            try {
+                const overridesRaw = localStorage.getItem('worldmap_locationOverrides') || q.get('locationOverrides');
+                if (overridesRaw) {
+                    const overrides = JSON.parse(overridesRaw);
+                    Object.keys(overrides).forEach(function(loc) {
+                        if (locationDangerInfo[loc]) {
+                            Object.assign(locationDangerInfo[loc], overrides[loc]);
+                        }
+                    });
+                }
+            } catch (e) { /* 解析失败静默忽略，保留硬编码默认值 */ }
+        }
+
+        // 初始化地图标记
+        function initializeMap() {
+            const mapBackground = document.getElementById('mapBackground');
+            
+            // 生成事件
+            generateLocationEvents();
+            
+            for (const [locationName, locationInfo] of Object.entries(locationDatabase)) {
+                const marker = document.createElement('div');
+                marker.className = 'map-marker';
+                marker.style.top = locationInfo.position.top;
+                marker.style.left = locationInfo.position.left;
+                marker.setAttribute('data-location', locationName);
+                
+                // 检查是否有事件
+                const events = locationEvents[locationName];
+                let eventIndicator = '';
+                let hasEventClass = '';
+                
+                if (events) {
+                    if (events.hasBattleEvent) {
+                        eventIndicator = '<span class="event-indicator event-battle">!</span>';
+                        hasEventClass = 'has-event';
+                    } else if (events.hasRandomEvent) {
+                        eventIndicator = '<span class="event-indicator event-random">!</span>';
+                        hasEventClass = 'has-event';
+                    }
+                }
+
+                // 悬赏标记：若当前地点为悬赏目标地点，叠加 ⚔ 图标（bountyLocation 为 null 时天然不命中，无副作用）
+                let bountyIndicator = '';
+                if (bountyLocation && locationName === bountyLocation) {
+                    bountyIndicator = '<span class="event-indicator event-bounty">\u2694</span>';
+                    hasEventClass = 'has-event';
+                }
+                
+                marker.innerHTML = `
+                    <div class="marker-pin"></div>
+                    <div class="marker-label ${hasEventClass}">
+                        ${getLocationLabelVI(locationName)}
+                        ${eventIndicator}
+                        ${bountyIndicator}
+                    </div>
+                `;
+                
+                marker.addEventListener('click', function() {
+                    currentLocation = locationName;
+                    showLocationInfo(locationName);
+                });
+                
+                mapBackground.appendChild(marker);
+            }
+        }
+
+        // 显示地点信息
+        function showLocationInfo(location) {
+            // 隐藏地图关闭按钮
+            const closeBtn = document.querySelector('.map-close-btn');
+            if (closeBtn) {
+                closeBtn.style.display = 'none';
+            }
+            const modal = document.getElementById('locationModal');
+            const modalBody = document.getElementById('modalBody');
+            const modalFooter = document.getElementById('modalFooter');
+            const modalBg = document.getElementById('modalBg');
+            
+            // 设置背景图片
+            modalBg.style.backgroundImage = `url('${locationDatabase[location].backgroundImage}')`;
+            
+            // 检查声望是否足够
+            const requiredRep = locationReputationThreshold[location] || 0;
+            const canTravel = playerReputation >= requiredRep;
+            
+            // 获取危险度信息
+            const dangerInfo = locationDangerInfo[location] || {
+                danger: { level: '未知', desc: 'Chưa có tình báo liên quan' },
+                friendly: { level: '未知', desc: 'Chưa có tình báo liên quan' },
+                advice: ['Nên hành sự thận trọng']
+            };
+            
+            const dangerClass = getDangerClassKey(dangerInfo.danger.level);
+            const friendlyClass = getDangerClassKey(dangerInfo.friendly.level);
+            let dangerHTML = `
+                <div class="danger-info">
+                    <div class="info-row">
+                        <span class="info-label">Nguy Hiểm:</span>
+                        <span class="danger-level danger-${dangerClass}">${getDangerLabelVI(dangerInfo.danger.level)}</span>
+                        <span class="info-desc">${dangerInfo.danger.desc}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Thân Thiện:</span>
+                        <span class="danger-level friendly-${friendlyClass}">${getDangerLabelVI(dangerInfo.friendly.level)}</span>
+                        <span class="info-desc">${dangerInfo.friendly.desc}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Kiến Nghị Hành Động:</span>
+                    </div>
+                    <div class="advice-list">
+                        ${dangerInfo.advice.map(advice => `<div class="advice-item">${advice}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            modalBody.innerHTML = `
+                <div class="modal-header">
+                    <h2>${getLocationLabelVI(location)}</h2>
+                </div>
+                <div style="padding: 2vh 0;">
+                    <p>${locationDatabase[location].description}</p>
+                    ${dangerHTML}
+                    ${!canTravel ? `<div class="reputation-warning">⚠ Thanh danh không đủ! Cần ${requiredRep} điểm thanh danh, hiện tại ${playerReputation} điểm</div>` : ''}
+                </div>
+            `;
+            
+            if (canTravel) {
+                modalFooter.innerHTML = '<button class="btn" onclick="showNPCList()">Xuất Hành</button>';
+            } else {
+                modalFooter.innerHTML = '<button class="btn" disabled style="opacity: 0.5; cursor: not-allowed;">Thanh Danh Không Đủ</button>';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        // 显示NPC列表（必须至少选择1人才能出行）
+        function showNPCList() {
+            const modalBody = document.getElementById('modalBody');
+            const modalFooter = document.getElementById('modalFooter');
+
+            // 平时展示既有 NPC；当前支线若关联其他合法 NPC（如神秘杂役），也临时加入候选。
+            const allNPCs = Object.keys(npcFavorThreshold);
+            sideQuestRelatedNpcs.forEach(npc => {
+                if (!allNPCs.includes(npc)) allNPCs.push(npc);
+            });
+            // 仅当前支线的 relatedNpcs 豁免好感/锁定门槛，其余 NPC 仍走原规则。
+            const isEligibleForTravel = npc => {
+                if (sideQuestRelatedNpcs.has(npc)) return true;
+                const threshold = npcFavorThreshold[npc];
+                const favor = (npcCurrentFavor[npc] || 0);
+                return threshold !== 999 && favor >= threshold;
+            };
+            const eligibleNPCs = allNPCs.filter(isEligibleForTravel);
+            const maxCount = getMaxNPCCount();
+
+            let npcHTML = `
+                <div class="modal-header">
+                    <h2>Chọn Bạn Đồng Hành</h2>
+                </div>
+                <div style="padding: 2vh 0;">
+                    <p class="tip-text">Hãy chọn bạn đồng hành cùng đi tới ${getLocationLabelVI(currentLocation)} (tối đa ${maxCount} người, ít nhất 1 người)</p>
+                    <div class="npc-list">
+            `;
+
+            if (allNPCs.length > 0) {
+                allNPCs.forEach(npc => {
+                    const threshold = npcFavorThreshold[npc];
+                    const favor = (npcCurrentFavor[npc] || 0);
+                    const isQuestRelated = sideQuestRelatedNpcs.has(npc);
+                    const isLocked = threshold === 999;
+                    const isEligible = isEligibleForTravel(npc);
+                    const disabledAttr = isEligible ? '' : 'disabled';
+                    const forceDisabledClass = isEligible ? '' : 'force-disabled';
+                    const itemDisabledClass = isEligible ? '' : 'disabled';
+                    const nameDisabledClass = isEligible ? '' : 'disabled';
+                    const hintText = isQuestRelated
+                        ? 'Liên quan đến tuyến phụ hiện tại, có thể đồng hành'
+                        : (isEligible ? '' : (isLocked ? 'Tính năng đồng hành sẽ mở khóa ở bản cập nhật sau' : `Cần hảo cảm ${threshold} (hiện tại ${favor})`));
+
+                    npcHTML += `
+                        <div class="npc-item ${itemDisabledClass}">
+                            <input type="checkbox" class="npc-checkbox ${forceDisabledClass}" id="npc-${npc}" value="${npc}" onchange="checkNPCLimit()" ${disabledAttr}>
+                            <label class="npc-name ${nameDisabledClass}" for="npc-${npc}">${getNpcLabelVI(npc)}</label>
+                            ${hintText ? `<span class="npc-hint">${hintText}</span>` : ''}
+                        </div>
+                    `;
+                });
+            } else {
+                npcHTML += '<p style="text-align: center; color: rgba(255,255,255,0.5);">Chưa có bạn đồng hành nào đủ điều kiện mời (độ hảo cảm chưa đủ)</p>';
+            }
+
+            npcHTML += '</div></div>';
+            modalBody.innerHTML = npcHTML;
+
+            // 出行按钮：默认禁用；若无可邀请同伴则显示“无法出行”
+            const travelBtnLabel = eligibleNPCs.length > 0 ? 'Lên Đường' : 'Không Thể Xuất Hành';
+            modalFooter.innerHTML = `<button class="btn" id="travelBtn" onclick="goToLocation()" disabled>${travelBtnLabel}</button>`;
+
+            // 如父页传来默认同行人，尽量预勾选（不超过maxCount）
+            if (eligibleNPCs.length > 0 && Array.isArray(window._incomingCompanions) && window._incomingCompanions.length) {
+                let count = 0;
+                const preset = new Set(window._incomingCompanions);
+                eligibleNPCs.forEach(npc => {
+                    if (count >= maxCount) return;
+                    if (preset.has(npc)) {
+                        const cb = document.getElementById(`npc-${npc}`);
+                        if (cb) {
+                            cb.checked = true;
+                            count++;
+                        }
+                    }
+                });
+            }
+
+            // 应用人数上限与按钮可用状态
+            checkNPCLimit();
+        }
+
+        // 检查NPC选择数量限制 + 切换“前往”按钮可用状态（至少1人）
+        function checkNPCLimit() {
+            const checkboxes = document.querySelectorAll('.npc-checkbox');
+            const checkedCount = document.querySelectorAll('.npc-checkbox:checked').length;
+            const maxCount = getMaxNPCCount();
+
+            // 达到上限时，未勾选的禁用；否则全部解禁
+            if (checkedCount >= maxCount) {
+                checkboxes.forEach(checkbox => {
+                    if (!checkbox.checked) checkbox.disabled = true;
+                });
+            } else {
+                checkboxes.forEach(checkbox => {
+                    if (!checkbox.classList.contains('force-disabled')) {
+                        checkbox.disabled = false;
+                    }
+                });
+            }
+
+            // 至少选择1人方可出行
+            const travelBtn = document.getElementById('travelBtn');
+            if (travelBtn) {
+                const canTravel = checkedCount >= 1;
+                travelBtn.disabled = !canTravel;
+                travelBtn.textContent = canTravel ? 'Lên Đường' : 'Hãy chọn bạn đồng hành';
+            }
+        }
+
+        // 前往地点（至少1名同行NPC）
+        function goToLocation() {
+            // 隐藏地图关闭按钮（因为已经在选择旅行了）
+            const closeBtn = document.querySelector('.map-close-btn');
+            if (closeBtn) {
+                closeBtn.style.display = 'none';
+            }
+
+            selectedNPCs = [];
+            document.querySelectorAll('.npc-checkbox:checked').forEach(checkbox => {
+                selectedNPCs.push(checkbox.value);
+            });
+
+            // 强制校验：至少选择1人
+            if (selectedNPCs.length < 1) {
+                const tip = document.querySelector('.tip-text');
+                if (tip) {
+                    tip.style.color = '#FF6B6B';
+                    tip.textContent = 'Hãy chọn ít nhất một bạn đồng hành trước khi xuất hành';
+                }
+                const travelBtn = document.getElementById('travelBtn');
+                if (travelBtn) travelBtn.disabled = true;
+                return;
+            }
+
+            // 检查当前地点是否有事件
+            const events = locationEvents[currentLocation];
+
+            // 重置事件标记
+            let newRandomEvent = 0;
+            let newBattleEvent = 0;
+            if (events) {
+                if (events.hasBattleEvent) {
+                    newBattleEvent = 1;
+                    console.log(`Kích hoạt sự kiện chiến đấu! Địa điểm: ${currentLocation}`);
+                } else if (events.hasRandomEvent) {
+                    newRandomEvent = 1;
+                    console.log(`Kích hoạt sự kiện ngẫu nhiên! Địa điểm: ${currentLocation}`);
+                }
+            }
+
+            // 把局部结果写回全局，供 confirmTravel 回传
+            randomEvent = newRandomEvent;
+            battleEvent = newBattleEvent;
+
+            // 显示确认信息
+            const modalBody = document.getElementById('modalBody');
+            const modalFooter = document.getElementById('modalFooter');
+
+            let eventWarning = '';
+            if (events && events.hasBattleEvent) {
+                eventWarning = '<p style="color: #FF4444; font-weight: bold;">⚠ Nơi này có chiến đấu xảy ra!</p>';
+            } else if (events && events.hasRandomEvent) {
+                eventWarning = '<p style="color: #FFD700; font-weight: bold;">✦ Nơi này có kỳ ngộ đặc biệt!</p>';
+            }
+            // 悬赏警告（与普通随机事件互斥，只要目的地命中就提示）
+            if (bountyLocation && currentLocation === bountyLocation) {
+                eventWarning += '<p style="color: #d4af37; font-weight: bold;">⚔ Nơi này có mục tiêu truy nã!</p>';
+            }
+
+            const message = `
+                <div class="result-message">
+                    <h3>Khởi Hành</h3>
+                    ${eventWarning}
+                    <p>Cùng ${selectedNPCs.map(getNpcLabelVI).join(', ')} tiến về ${getLocationLabelVI(currentLocation)}</p>
+                </div>
+            `;
+
+            modalBody.innerHTML = message;
+            modalFooter.innerHTML = '<button class="btn" onclick="confirmTravel()">Xác Nhận</button>';
+        }
+
+        // 新增确认旅行函数
+        function confirmTravel() {
+            // 向父窗口发送数据
+            if (window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'worldmap-exit',
+                    mapLocation: currentLocation,
+                    companionNPC: selectedNPCs,
+                    randomEvent: randomEvent,
+                    battleEvent: battleEvent,
+                    bountyBattle: (bountyLocation && currentLocation === bountyLocation) ? 1 : 0
+                }, '*');
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('locationModal').style.display = 'none';
+            selectedNPCs = [];
+            
+            // 重新显示地图关闭按钮
+            const closeBtn = document.querySelector('.map-close-btn');
+            if (closeBtn) {
+                closeBtn.style.display = 'block';
+            }
+        }
+
+        function exitMap() {
+            // 不发送任何消息，直接关闭地图页面
+            // 如果是在iframe中，尝试通知父窗口关闭modal（不传递数据）
+            if (window.parent !== window) {
+                // 只是通知关闭，不传递任何游戏数据
+                window.parent.postMessage({
+                    type: 'worldmap-close'
+                }, '*');
+            }
+        }
+
+        // 点击背景关闭弹窗
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('locationModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // 页面加载完成后初始化地图
+        window.addEventListener('DOMContentLoaded', () => {
+        hydrateFromParentQuery();   // 先吃掉父页传入的数据
+        initializeMap();            // 再初始化地图（会用到 playerReputation 等）
+        });
+    </script>
+    <script src="module/button-sfx.js"></script>
+</body>
+</html>

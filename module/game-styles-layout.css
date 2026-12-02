@@ -1,0 +1,683 @@
+/**
+ * game-styles-layout.css - 界面布局迭代层
+ *
+ * 仅承载「布局/位置/尺寸比例」相关的新增规则，不重定义古风/扁平两套皮肤的外观：
+ *   1) 视窗 HUD：右下角齿轮按钮 + 向左展开的属性查看/系统设置/历史管理/跳过一周（返回门派）
+ *      —— 四枚主按钮永远从左到右单排，每枚宽高比 ≈3.5:1，整行约占视窗宽度 90%，
+ *         并随视窗尺寸等比缩放；向上弹出的二级下拉按钮同宽同逻辑等比缩放。
+ *   2) 自由行动输入栏位于文本区最下方：第一行 = 输入框(60%) + 发送/重生成(各约20%，3:1)，
+ *      第二行 = 展开全文/收起按钮（正常文档流，文本区最底部）。
+ *   3) 横屏模式（body.layout-landscape）：视窗在左占 60% 宽、文本区在右占 40% 宽，
+ *      视窗按 1.46 保持宽高比并贴紧文本区（无空隙）；文本区贴边、翻页箭头贴边。
+ *
+ * 本文件在 index.html 中最后加载（晚于 game-styles.css / theme / beautify），
+ * 因此同特异度规则以本文件为准；需要压过带 !important 的旧规则时同写 !important。
+ */
+
+/* ============================================================
+ * 1. 视窗 HUD（视窗右下角控制面板）
+ * ============================================================ */
+
+/* 承载层：铺满视窗，只做定位/层级/容器查询，本身不吃鼠标事件 */
+.viewport-dock-layer {
+    position: absolute;
+    inset: 0;
+    /* 层级：高于 SLG 场景/NPC 图层(1~10)、NPC 选框层(50)、流式遮罩(900)；
+       低于难度/设置/背包等弹窗(2000+)与小游戏弹窗(3000)。
+       因此 GameMode=1 时不会被 CG/场景/NPC 图层遮住，弹窗打开时仍在其下方。 */
+    z-index: 950;
+    /* 用视窗自身尺寸作为容器查询单位（cqw/cqh 以视窗宽高为准） */
+    container-type: size;
+    pointer-events: none;
+}
+
+.viewport-dock {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.2cqw, 10px);
+    pointer-events: none;
+}
+
+/* 展开区：四枚按钮在齿轮左侧，始终单排（不换行），整行约占视窗宽度 90%。
+    90cqw 在足够宽时成立；窄视窗下让开齿轮占位（calc(100% - 34px)），
+    保证按钮行永不压住齿轮、也永不换行。 */
+#viewport-dock-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 1cqw, 10px);
+    flex: 0 1 auto;
+    min-width: 0;
+    width: min(90cqw, calc(100% - 34px));
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(14px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+    pointer-events: none;
+}
+
+.viewport-dock.open #viewport-dock-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+
+.viewport-dock.open #viewport-dock-menu > * {
+    pointer-events: auto;
+}
+
+/* 四枚按钮等宽平分展开区；min-width:0 让 .control-btn 的 overflow:hidden 允许自由收窄 */
+#viewport-dock-menu > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* 四枚主按钮统一 ≈3.5:1 宽高比，随视窗等比缩放。
+    用 ID+class 压过古风 .be-seal 的 min-height（44px / 3.1em）与旧 padding 固定值。 */
+#viewport-dock-menu .control-btn {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3.5 / 1;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5em;
+    font-size: clamp(11px, 2.4cqw, 16px);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 「跳过一周 / 返回门派」包一层 wrapper，与下拉按钮同构：
+   让带 aspect-ratio 的印章按钮以「width:100% + 定高由比例推出」的方式排版。 */
+.dock-btn-wrap > .control-btn {
+    width: 100%;
+}
+
+/* 下拉菜单：与触发按钮等宽、向上展开；按视窗高度限高，超高时菜单内部滚动。
+   覆盖扁平皮肤的 max-content/居中/260px 封顶，保证二级按钮与主按钮同宽等比。 */
+.viewport-dock .dropdown-menu {
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    translate: none;
+    box-sizing: border-box;
+    max-height: 58cqh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body.ui-style-flat .viewport-dock .dropdown-menu,
+body.ui-style-ancient .viewport-dock .dropdown-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    translate: none;
+}
+
+/* 小屏（主按钮窄于二级文字所需宽度，约 ≤430px）：菜单至少与主按钮同宽，
+   文字放不下时按内容撑宽、以主按钮为中心向两侧展开，保证「角色属性」等四字标题完整显示。
+   宽屏下内容本就窄于主按钮，min-width:100% 使其仍与主按钮同宽，视觉不变。 */
+.viewport-dock .dropdown-menu,
+body.ui-style-flat .viewport-dock .dropdown-menu,
+body.ui-style-ancient .viewport-dock .dropdown-menu {
+    left: 50%;
+    right: auto;
+    width: max-content;
+    min-width: 100%;
+    max-width: 96cqw;
+    translate: -50% 0;
+}
+@supports not (translate: -50% 0) {
+    .viewport-dock .dropdown-menu,
+    body.ui-style-flat .viewport-dock .dropdown-menu,
+    body.ui-style-ancient .viewport-dock .dropdown-menu { left: 0; translate: none; }
+}
+
+/* 二级下拉按钮：与主按钮同宽、随视窗等比缩放（字体/内边距用 cqw，不用固定 px） */
+.viewport-dock .dropdown-item {
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 0.45em 0.7em;
+    font-size: clamp(11px, 2cqw, 14px);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.ui-style-ancient .viewport-dock .dropdown-item {
+    min-height: 0;
+    padding: 0.45em 0.7em !important;
+    font-size: clamp(11px, 2cqw, 14px) !important;
+}
+
+body.ui-style-flat .viewport-dock .dropdown-item {
+    padding: 0.45em 0.7em !important;
+}
+
+/* 悬停不再右移（主题层 .dropdown-item:hover 的 padding-left:25px 会撑坏等比） */
+.viewport-dock .dropdown-item:hover {
+    padding-left: 0.7em !important;
+}
+
+/* 齿轮按钮：完全对齐 3D 场景「镜头归位」按钮（.scene3d-reset）的样式与外观 */
+.viewport-dock-gear {
+    flex: 0 0 auto;
+    width: clamp(20px, 2.4vw, 24px);
+    height: clamp(20px, 2.4vw, 24px);
+    min-height: 0;
+    padding: 3px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    color: #403729;
+    background: #f4ecdded;
+    box-shadow: 0 1px 4px rgba(20, 20, 20, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.viewport-dock-gear svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.viewport-dock-gear:hover {
+    background: #f8f2e4;
+}
+
+.viewport-dock-gear:focus-visible {
+    outline: 2px solid #a47435;
+    outline-offset: 2px;
+}
+
+/* 展开时齿轮轻微旋转，作为开合状态提示 */
+.viewport-dock.open .viewport-dock-gear svg {
+    transform: rotate(60deg);
+}
+
+/* 任务信息按钮（叹号）：齿轮正上方一档（尺寸 + 10px 间距），尺寸/底色/阴影与齿轮一致。
+   挂在 .viewport-dock-layer 内，故显隐与齿轮完全同步：GM0 演出层（body.gal-presenting）、
+   观景模式、小游戏弹窗时随 dock 层一起隐藏；GM1 下山时 z:950 不被 CG/场景图层遮住。
+   3D 场景的「镜头归位」「观景」按钮相应再上移一档（见 mobile-density-overrides.css / scene3d-host.css）。 */
+.viewport-task-btn {
+    position: absolute;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--viewport-corner-bottom, 12px) + var(--viewport-corner-size, clamp(20px, 2.4vw, 24px)) + 10px);
+    width: var(--viewport-corner-size, clamp(20px, 2.4vw, 24px));
+    height: var(--viewport-corner-size, clamp(20px, 2.4vw, 24px));
+    min-height: 0;
+    margin: 0;
+    padding: 5px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    color: #9a948a;               /* 平时：灰色叹号 */
+    background: #f4ecdded;
+    box-shadow: 0 1px 4px rgba(20, 20, 20, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease;
+}
+body.layout-landscape #main-viewport .viewport-task-btn { right: 12px; }
+.viewport-task-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.viewport-task-btn:hover {
+    background: #f8f2e4;
+}
+.viewport-task-btn:focus-visible {
+    outline: 2px solid #a47435;
+    outline-offset: 2px;
+}
+/* 有进行中的悬赏 / 支线：叹号转金橘色 */
+.viewport-task-btn.has-task {
+    color: #f08a12;
+}
+.viewport-task-btn.has-task svg {
+    filter: drop-shadow(0 0 1.5px rgba(240, 138, 18, 0.55));
+}
+
+/* 小游戏/全屏 iframe 界面（战斗、炼丹、21点、种植、世界地图、悬赏）不显示本面板。 */
+#blackjack-modal[style*="block"] ~ .viewport-dock-layer,
+#battle-modal[style*="block"] ~ .viewport-dock-layer,
+#farm-modal[style*="block"] ~ .viewport-dock-layer,
+#alchemy-modal[style*="block"] ~ .viewport-dock-layer,
+#worldmap-modal[style*="block"] ~ .viewport-dock-layer,
+#bounty-modal[style*="block"] ~ .viewport-dock-layer {
+    display: none !important;
+}
+
+/* ============================================================
+ * 2. 自由行动输入栏：文本区最下方（展开/收起按钮在输入行之下）
+ * ============================================================ */
+
+/* 文本区作为容器，让输入行/按钮用 cqw 按文本区自身宽度等比缩放 */
+.story-area {
+    container-type: inline-size;
+    /* 与基础层 .story-area 横向 padding 同值（横屏为 0，见第 3 节），供输入行计算左右留白 */
+    --fa-area-pad: clamp(15px, 3vw, 25px);
+}
+
+/* 输入栏容器改为纵向两行：第一行 = 输入框 + 发送/重生成，第二行 = 展开/收起按钮。
+   去掉旧「绝对定位展开按钮悬挂在 wrapper 外」所需的 36px 预留，收紧留白。 */
+.story-area > .free-action-container,
+body.ui-style-ancient .story-area > .free-action-container,
+body.ui-style-flat .story-area > .free-action-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(6px, 1cqw, 10px);
+    padding: clamp(8px, 1.5cqw, 14px);
+    margin-top: 0 !important;
+    box-sizing: border-box;
+}
+
+/* 第一行：输入框 + 发送/重生成，横排不换行。
+   左右留白（文本区内边距 + 输入栏内边距；古风 10px 边框属画框本身，不计入）用负外边距收至原来的 40%：
+   输入框随之横向拉伸，重生成/发送整体略向右移。 */
+.free-action-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1cqw, 10px);
+    width: auto;
+    min-width: 0;
+    margin-inline: calc(-0.6 * (var(--fa-area-pad, 0px) + clamp(8px, 1.5cqw, 14px)));
+}
+
+/* 输入框占 60%；高度不再按自身宽高比，而是拉伸到与发送/重生成按钮等高
+   （contain: size 使其不以内容撑高这一行，行高完全由按钮 3:1 比例决定），多行内容内部滚动 */
+.free-action-row .free-action-input,
+body.ui-style-ancient .free-action-row .free-action-input,
+body.ui-style-flat .free-action-row .free-action-input {
+    flex: 0 0 60%;
+    width: 60%;
+    min-width: 0;
+    min-height: 0 !important;
+    max-height: none;
+    height: auto !important;
+    aspect-ratio: auto;
+    align-self: stretch;
+    contain: size;
+    padding: 0 clamp(8px, 1.4cqw, 14px);
+    font-size: clamp(12px, 2.2cqw, 15px);
+    line-height: 1.1;
+    box-sizing: border-box;
+}
+
+/* 发送/重生成：各占约 20%，宽高比 3:1（压过主题层 min-height/padding/flex 固定值） */
+.free-action-row .free-action-send-btn,
+body.ui-style-ancient .free-action-row :is(#free-action-send-btn, #regenerate-btn),
+body.ui-style-flat .free-action-row :is(#free-action-send-btn, #regenerate-btn) {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    width: auto;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 3 / 1;
+    /* stretch：极窄栏下古风输入框边框+行高的最小高度若超过按钮 3:1 高，按钮随行同高 */
+    align-self: stretch;
+    padding: 0 0.6em !important;
+    font-size: clamp(11px, 2cqw, 15px) !important;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* 展开/收起按钮：输入行之下、文本区最底部（保持小按钮自身比例，居中不拉伸）。
+   覆盖旧 .story-expand-btn 的 absolute + translateX(-50%)（含 hover/active）。 */
+.story-area > .free-action-container .story-expand-btn,
+.story-area > .free-action-container .story-expand-btn:hover,
+.story-area > .free-action-container .story-expand-btn:active {
+    position: static !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: auto !important;
+    align-self: center;
+    margin: 0 !important;
+    box-sizing: border-box;
+    padding: clamp(4px, 0.8cqw, 8px) clamp(14px, 2.4cqw, 26px) !important;
+    font-size: clamp(11px, 1.8cqw, 14px);
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* 展开按钮已入流，故事内容 wrapper 不再需要为它预留底部空白 */
+.story-content-wrapper {
+    padding-bottom: 10px;
+}
+
+/* 展开/收起 与 流式「■ 中断」同格叠放：格子尺寸只由展开按钮决定
+   （生成中展开按钮 visibility:hidden 继续占位），中断按钮铺满整格，
+   因此两者位置、宽高完全一致——看上去就是同一枚按钮换了文字。 */
+.story-expand-slot {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-self: center;
+}
+.story-expand-slot > #stream-controls {
+    /* display 由 pipeline 内联切换（none / flex）；绝对铺满，不参与格子尺寸计算 */
+    position: absolute;
+    inset: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    z-index: 1;
+}
+.story-area > .free-action-container .story-expand-slot #stream-stop-btn,
+.story-area > .free-action-container .story-expand-slot #stream-stop-btn:hover,
+.story-area > .free-action-container .story-expand-slot #stream-stop-btn:active {
+    width: 100% !important;
+    height: 100%;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important; /* 尺寸完全由格子给定；压过 beautify 4.11 古风 padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-overflow: clip;
+    cursor: pointer;
+}
+/* 扁平：与展开按钮同皮，仅文字转警示红 */
+body.ui-style-flat .story-expand-slot #stream-stop-btn,
+body.ui-style-flat .story-expand-slot #stream-stop-btn:hover {
+    color: var(--f-danger, #f26d6d) !important;
+}
+/* 古风：与展开按钮同一框3-fill 长框，仅朱砂字（压过 beautify 4.11 的框5-红fill 与其 padding） */
+body.ui-style-ancient .story-expand-slot #stream-stop-btn,
+body.ui-style-ancient .story-expand-slot #stream-stop-btn:hover {
+    background-color: transparent !important;
+    background-image: url('../assets/image/static/框3-fill.png') !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    color: var(--accent-red, #a93226) !important;
+}
+
+/* 展开/收起按钮行：翻页箭头 + 收起按钮 + 历史页码输入框 + 跳转按钮，整体居中横排；
+   极窄栏（如横屏剩余列过窄）时折行而非溢出（正常宽度下与单行无差别） */
+.story-expand-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1cqw, 10px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 展开/收起、跳转按钮与历史页码输入框统一显式高度（= 字号×1.2 + 上下内边距），
+   两种 UI 风格下页码框与跳转按钮严格等高（输入框边框计入该高度内）。 */
+.story-expand-bar {
+    --bar-ctl-h: calc(clamp(11px, 1.8cqw, 14px) * 1.2 + 2 * clamp(4px, 0.8cqw, 8px));
+}
+.story-area > .free-action-container .story-expand-bar :is(#story-expand-btn, #story-history-jump-btn) {
+    height: var(--bar-ctl-h) !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* 历史页码输入框：尺寸与展开/收起按钮同档，随 story-area 容器宽自适应 */
+.story-expand-bar .story-history-page-input,
+body.ui-style-ancient .story-expand-bar .story-history-page-input,
+body.ui-style-flat .story-expand-bar .story-history-page-input {
+    width: clamp(58px, 11cqw, 92px);
+    height: var(--bar-ctl-h) !important;
+    min-height: 0 !important;
+    padding: 0 clamp(6px, 1cqw, 10px);
+    font-size: clamp(11px, 1.8cqw, 14px);
+    font-family: inherit;
+    line-height: 1.2;
+    text-align: center;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* 古风：两枚输入框的枯笔边框窄屏下收细（原固定 6px），避免等高后内容区过矮压字 */
+body.ui-style-ancient .free-action-row .free-action-input,
+body.ui-style-ancient .story-expand-bar .story-history-page-input {
+    border-width: clamp(3px, 0.8cqw, 6px) !important;
+    border-image-width: clamp(3px, 0.8cqw, 6px) !important;
+}
+
+/* 翻页箭头迁入本行两端：prev 靠最左、next 靠最右（两侧 auto 外边距均分剩余空间，
+   中部 展开/页码/跳转 组保持居中）。覆盖基础样式“贴文本区两侧、垂直居中”的旧几何，
+   正文两侧随之不再留箭头让位；点击正文左右 1/3 区域翻页的逻辑不变。 */
+.story-expand-bar .story-nav-btn {
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    padding: clamp(4px, 0.8cqw, 8px) clamp(10px, 1.8cqw, 16px);
+    font-size: clamp(11px, 1.8cqw, 14px);
+    line-height: 1.2;
+    border-radius: 6px;
+    flex: 0 0 auto;
+}
+.story-expand-bar .story-nav-btn:hover:not(:disabled) {
+    transform: none;
+}
+.story-expand-bar > #story-prev-btn { margin-right: auto; }
+.story-expand-bar > #story-next-btn { margin-left: auto; }
+
+/* ============================================================
+ * 3. 横屏模式：视窗在左、文本区在右（body.layout-landscape）
+ *    视窗上下填满页面（保持 1.46），右侧剩余宽度全给文本区
+ * ============================================================ */
+
+body.layout-landscape {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 视窗与文本区贴紧（无空隙） */
+body.layout-landscape .container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* 视窗优先：上下填满页面，宽度按 1.46 推出，贴右（紧贴文本区）。
+   显式 width/flex-basis（覆盖旧 .viewport-wrapper 的 width:100%）确保只占 1.46×高。 */
+body.layout-landscape .viewport-wrapper {
+    flex: 0 0 min(calc(100dvh * 1.46), 64vw);
+    width: min(calc(100dvh * 1.46), 64vw);
+    max-width: 64vw;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body.layout-landscape .viewport {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 1.46;
+    margin: 0;
+}
+
+/* 文本区吃掉右侧剩余宽度：贴边无横向 padding，纵向 flex column（内容滚动、输入栏固定底部） */
+body.layout-landscape .story-area {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* 供输入栏换行的容器查询（按文本列实际宽度而非窗口宽度判断） */
+    container-type: inline-size;
+    --fa-area-pad: 0px;
+}
+
+/* 故事内容在此滚动。
+   设 position:static 让页码指示器以 .story-area（position:relative）为定位基准，
+   固定贴顶不随故事内容滚动（翻页箭头已迁入底部按钮行，不再锁定本容器）。 */
+body.layout-landscape .story-content-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 10px;
+    position: static;
+}
+
+/* 输入栏：flex 固定在文本区底部，不参与上方滚动 */
+body.layout-landscape .story-area > .free-action-container {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+}
+
+/* 翻页箭头已迁入底部按钮行两端（通用规则见上），横屏不再有贴边箭头。
+   正文去掉箭头让位，仅保留最小阅读边距（横屏 story-area 本身 padding:0，否则会贴死边框） */
+body.layout-landscape .story-text {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: clamp(0.8rem, 2.2cqw, 1.05rem);
+}
+
+/* ============================================================
+ * 4. 竖屏模式（body.layout-portrait）：页面填满视口，输入栏贴紧屏幕下边沿
+ *    —— 视窗仍按 1.46 高宽比放在顶部，下方剩余高度全部交给文本区，
+ *       故事正文在内部滚动，输入行/展开按钮固定在文本区最底部（即屏幕下边沿）。
+ * ============================================================ */
+@media (max-width: 600px) {
+    body.layout-portrait {
+        height: 100%;
+        overflow: hidden;
+    }
+    body.layout-portrait .container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+    body.layout-portrait .viewport-wrapper {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    body.layout-portrait .story-area {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    body.layout-portrait .story-content-wrapper {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        /* 与横屏同一方案：position:static 让页码指示器以 .story-area 为锚点，
+           不随长文滚动（翻页箭头已迁入底部按钮行，不再锁定本容器） */
+        position: static;
+        /* 收紧顶部留白：基础样式 35px 是给页码点预留的（移动端 25px 覆盖因基础规则位置
+           靠后而不生效），页码点实际仅 8px 高且已锚定 .story-area，16px 足够容纳 */
+        padding-top: 16px;
+    }
+    /* 翻页箭头已迁入底部按钮行两端，正文不再留箭头让位
+       （竖屏 story-area 自带 clamp(15px,3vw,25px) 内边距，文字不会贴边） */
+    body.layout-portrait .story-area > .free-action-container {
+        flex: 0 0 auto;
+        margin-top: 0 !important;
+    }
+}
+
+/* ============================================================
+ * 7. 支线常驻状态条（#map-scene .status-display 正下方，琥珀金，点击开面板）
+ *    基座（几何）→ flat/ancient 仅换皮；横竖屏同一绝对定位，随视窗等比缩放。
+ * ============================================================ */
+.sidequest-status-bar {
+    position: absolute;
+    /* 紧贴 .status-display（height: clamp(24px, 7.3%, 56px)）下沿 */
+    top: calc(clamp(24px, 7.3%, 56px) + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 19; /* 低于状态栏(20)，高于地图 */
+    max-width: 92%;
+    padding: 2px 12px;
+    border-radius: 10px;
+    background: rgba(44, 36, 18, 0.78);
+    color: #ffd977;
+    border: 1px solid #d4a017;
+    font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+/* 判定中脉冲（runner.isRunning 为 true 时挂 .is-judging） */
+.sidequest-status-bar.is-judging {
+    animation: sqJudgingPulse 1.2s ease-in-out infinite;
+}
+@keyframes sqJudgingPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+    50% { opacity: 0.55; box-shadow: 0 0 12px rgba(212, 160, 23, 0.75); }
+}
+body.ui-style-flat .sidequest-status-bar {
+    background: rgba(23, 30, 48, 0.92);
+    color: var(--f-gold);
+    border-color: var(--f-gold);
+}
+body.ui-style-ancient .sidequest-status-bar {
+    background: rgba(244, 241, 229, 0.92);
+    color: #7a5b12;
+    border-color: #b3a486;
+}

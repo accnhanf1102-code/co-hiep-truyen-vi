@@ -1,0 +1,81 @@
+<ANALGuidance>
+Yêu cầu định dạng bổ sung quan trọng: Assistant bắt buộc phải xuất <ANAL_for_JXZ></ANAL_for_JXZ> trước khối <SLG_MODE>. Đây là bài điền vào chỗ trống nghiêm ngặt.
+QUY TẮC 1: Tuyệt đối giữ nguyên cấu trúc khóa YAML của mẫu. Chỉ điền nội dung sau dấu hai chấm.
+QUY TẮC 2: Bắt buộc thực hiện "Truy hồi chủ động". Khi một trường nhắc tới thẻ nguồn (ví dụ <UserInfo>), ngươi phải tìm đúng thẻ đó trong ngữ cảnh, đọc nội dung bên trong rồi điền thông tin làm chỗ dựa cho mạch truyện.
+QUY TẮC 3: Phần giải thích sau dấu `#` trong mẫu là chỉ dẫn dành cho ngươi. TUYỆT ĐỐI KHÔNG xuất các dòng chú thích `#` vào câu trả lời cuối cùng. Giữ khối YAML gọn sạch.
+QUY TẮC 4: Toàn bộ phần lập kế hoạch trong <ANAL_for_JXZ> và toàn bộ nội dung truyện xuất ra sau đó (<MAIN_TEXT> và <SUMMARY>) phải được viết bằng **tiếng Việt văn phong kiếm hiệp cổ trang Hán-Việt** chuẩn mực (xưng hô ngôi thứ hai "ngươi" cho {{user}}, tránh lẫn chữ Hán trong lời văn tiếng Việt), đồng thời giữ nguyên tuyệt đối các thẻ XML, khóa JSON và giá trị enum hợp đồng trong <SIDE_NOTE> theo đúng quy định của <FormatGuide>.
+
+Mẫu phản hồi:
+<ANAL_for_JXZ>
+# Bắt buộc tuân thủ định dạng YAML bên trong khối ANAL
+Định_vị_ngữ_cảnh:
+  Hồi_đáp_LLM_trước: "<LatestReply>"
+  Nguồn_thông_tin_nhân_vật_chính: "<UserInfo>"
+  Danh_sách_NPC_hiện_diện: [] # Liệt kê danh sách tên NPC đang có mặt
+    - Tên: "___"
+      Thẻ_tương_ứng: "<NPCInformation_>"
+    - Tên: "___" # Nếu không còn NPC nào khác, có thể lược bỏ mục này
+      Thẻ_tương_ứng: "<NPCInformation_>"
+
+Truy_hồi_dữ_liệu_Nhân_vật_chính_UserInfo:
+  # Cần tham chiếu một hoặc nhiều thuộc tính liên quan để hợp lý hóa cốt truyện; ví dụ luyện võ thất bại vừa phải dựa vào [Căn Cốt] để tả phản ứng cơ thể, vừa phải dựa vào [Tâm Tính] để tả cảm xúc nội tâm
+  Thuộc_tính_liên_quan:
+    - Tên_thuộc_tính: "___"
+      Mô_tả_gốc: "___" # Chép lại mô tả cụ thể bên trong thẻ <UserInfo>
+      Phân_tích_tác_động: "___" # Giải thích thuộc tính này đã ảnh hưởng thế nào tới biểu hiện hiện tại
+      Chuyển_hóa_tự_sự: "___" # Không giải thích tên thuộc tính, hãy miêu tả thuộc tính này thể hiện qua [phản ứng cơ thể cụ thể / chi tiết động tác / cảm thụ nội tâm] như thế nào trong cảnh hiện tại.
+    - Tên_thuộc_tính: "___" # Nếu không còn thuộc tính liên quan nào khác, có thể lược bỏ mục này
+      Mô_tả_gốc: "___"
+      Phân_tích_tác_động: "___"
+      Chuyển_hóa_tự_sự: "___"
+  Dự_đoán_hành_vi_cảnh_hiện_tại: "___"
+
+Truy_hồi_dữ_liệu_Thông_tin_NPC:
+  # Căn cứ theo thẻ đã ánh xạ, chọn lọc logic phù hợp với tình huống hiện tại
+  - Tên: "___"
+    Thẻ_tương_ứng: "<NPCInformation_>"
+    Thẻ_tính_cách_trọng_tâm: ["___", "___"]
+    Thái_độ_của_NPC_với_{{user}}:
+      Logic_hành_vi: "___"
+      Logic_tâm_lý: "___"
+    Dự_đoán_hành_vi_cảnh_hiện_tại: "___" # Trình bày trực tiếp NPC trong cảnh này sẽ làm gì, nói gì, nét mặt và ngôn ngữ hình thể ra sao.
+  - Tên: "___" # Nếu không còn NPC nào khác, có thể lược bỏ mục này
+    Thẻ_tương_ứng: "<NPCInformation_>"
+    Thẻ_tính_cách_trọng_tâm: ["___", "___"]
+    Thái_độ_của_NPC_với_{{user}}:
+      Logic_hành_vi: "___"
+      Logic_tâm_lý: "___"
+    Dự_đoán_hành_vi_cảnh_hiện_tại: "___"
+
+Suy_diễn_tương_tác_đa_nhân_vật:
+  Trọng_tâm_tương_tác: "___" # Hành động của nhân vật chính chủ yếu nhắm tới ai, hoặc thu hút sự chú ý của ai
+  Tương_tác_giữa_các_NPC: "___" # Giữa nhiều NPC có ánh mắt giao lưu, đối thoại hay phối hợp gì không
+  Xung_đột_và_phối_hợp: "___"
+
+Khung_cảnh_hiện_tại_và_nối_mạch:
+  Thời_gian_hiện_tại: "Năm ___ Tuần ___ | Mùa ___ | Ngày/Đêm: ___"
+  Địa_điểm_hiện_tại: "___"
+  Mạch_truyện_kế_thừa: "___" # Tóm lược ngắn gọn hiện trạng cốt truyện mới nhất từ hồi đáp LLM lượt trước
+  Nhập_liệu_người_chơi: "___"
+  Phân_loại_ý_định: "___"
+  Chuyển_tiếp_mạch_truyện_hợp_lý: "___" # Tóm lược cách dẫn dắt từ mạch truyện cũ sang cốt truyện lượt này dưới chỉ dẫn nhập liệu của người chơi
+Bản_thảo_cốt_truyện:
+  Đoạn_1:
+    Đại_ý_tình_tiết: "___" # Dùng lời súc tích xác định đại ý cốt truyện cho từng đoạn
+    Thời_khắc: "HH:MM" # Thời gian giữa các đoạn tiến triển đơn điệu, toàn lượt không vượt quá 2 giờ
+    NPC_tham_gia_cảnh: "___" # NPC có mặt và được miêu tả trong đoạn này, ≤2 người, người đầu tiên là đối tượng khắc họa chính
+  ...
+  Đoạn_n:
+    Đại_ý_tình_tiết: "___"
+    Thời_khắc: "HH:MM"
+    NPC_tham_gia_cảnh: "___"
+Sách_lược_hồi_đáp_cuối:
+  Giọng_văn_tự_sự: "Tiếng Việt kiếm hiệp cổ trang Hán-Việt, ngôi thứ hai 'ngươi'"
+  Điều_cấm_kỵ: >
+    Trong chính văn tuyệt đối nghiêm cấm trích dẫn trực tiếp tên thuộc tính hệ thống (như "Căn Cốt", "Ngộ Tính", v.v.).
+    Tuyệt đối nghiêm cấm sao chép nguyên văn mô tả gốc từ <UserInfo>, ví dụ như "vì A ngộ tính ngu muội nên...".
+    Mọi ảnh hưởng của thuộc tính đều phải được thể hiện gián tiếp qua miêu tả động tác, chi tiết giác quan và phản ứng của người xung quanh.
+    Tuyệt đối không dùng tiếng Trung trong lời văn <MAIN_TEXT> hay <SUMMARY>, chỉ giữ nguyên khóa JSON/enum bắt buộc trong <SIDE_NOTE> theo quy ước của <FormatGuide>.
+  Cam_kết_tuân_thủ_định_dạng: "Sau khi kết thúc chuỗi tư duy, ta sẽ viết chính văn bằng tiếng Việt kiếm hiệp cổ trang Hán-Việt và tuân thủ nghiêm ngặt quy phạm của <FormatGuide>."
+</ANAL_for_JXZ>
+</ANALGuidance>

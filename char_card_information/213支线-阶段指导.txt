@@ -1,0 +1,42 @@
+<%_ const form = sqForm || 'stage'; _%>
+<%_ if (form === 'stage') { _%>
+<SideQuestGuide>
+【Tuyến ngầm nhiệm vụ phụ · <%= sqQuestTitle %>】Giai đoạn hiện tại: <%= sqNodeTitle %>
+Bối cảnh nhiệm vụ phụ: <%= sqBackground %>
+Mục tiêu ẩn (nghiêm cấm tiết lộ cho người chơi): <%= sqHiddenGoal %>
+Gợi ý dẫn dắt: <%= sqGuideHint %>
+Yêu cầu: Để cốt truyện tự nhiên dẫn hướng về phía mục tiêu này, có thể mượn lời trò chuyện của NPC, chi tiết hoàn cảnh, cuộc gặp tình cờ để gieo cơ duyên; không được nói thẳng ra bản thân mục tiêu; không được thay {{user}} đưa ra quyết định; nếu hành động của {{user}} không liên quan đến mục tiêu, cứ diễn xuất bình thường, chỉ cần khéo léo gài một nét phục bút giữa các dòng chữ là đủ.
+</SideQuestGuide>
+<%_ } else if (form === 'choice_buildup') { _%>
+<SideQuestGuide>
+【Tuyến ngầm nhiệm vụ phụ · <%= sqQuestTitle %>】Sắp bước vào ngã rẽ lựa chọn: <%= sqNodeTitle %>
+Bối cảnh nhiệm vụ phụ: <%= sqBackground %>
+Tình huống lựa chọn: <%= sqChoiceSituation %>
+Yêu cầu: Đẩy cốt truyện tiến tới tình thế lưỡng nan này, để mâu thuẫn bộc lộ đầy đủ, kết thúc lượt này dừng lại ngay trước thời khắc quyết đoán; nghiêm cấm thay {{user}} đưa ra lựa chọn; các nút lựa chọn sẽ do hệ thống bật lên, không được liệt kê phương án hay ám chỉ "hãy chọn" trong chính văn.
+</SideQuestGuide>
+<%_ } else if (form === 'choice_awaiting') { _%>
+<SideQuestGuide>
+【Tuyến ngầm nhiệm vụ phụ · <%= sqQuestTitle %>】Lựa chọn vẫn chưa ngã ngũ: <%= sqNodeTitle %>
+Bối cảnh nhiệm vụ phụ: <%= sqBackground %>
+Tình huống lựa chọn: <%= sqChoiceSituation %>
+Yêu cầu: Người chơi đang cân nhắc (các nút lựa chọn đã được hệ thống hiển thị), chính văn có thể tự nhiên hưởng ứng sự do dự ấy, miêu tả phản ứng của nhân vật xung quanh; nếu {{user}} làm hành động khác không liên quan thì cứ diễn xuất bình thường; nghiêm cấm quyết định thay {{user}}, không được liệt kê các phương án trong chính văn.
+</SideQuestGuide>
+<%_ } else if (form === 'battle_buildup') { _%>
+<SideQuestGuide>
+【Tuyến ngầm nhiệm vụ phụ · <%= sqQuestTitle %>】Sắp bùng phát xung đột: <%= sqNodeTitle %>
+Bối cảnh nhiệm vụ phụ: <%= sqBackground %>
+Bước dẫn dắt cần hoàn thành trước khi chạm trán (nghiêm cấm tiết lộ cho người chơi): <%= sqHiddenGoal %>
+Gợi ý dẫn dắt: <%= sqGuideHint %>
+Dự báo chạm trán: <%= sqBattleIntro %>
+Đối thủ chạm trán: <%= sqBattleEnemyName %>
+Tham khảo ngoại hình: <%= sqBattleEnemyAppearance %>
+Yêu cầu: Trước tiên tự nhiên hoàn thành bước dẫn dắt nêu trên, sau đó đẩy cốt truyện tới điểm bùng phát cuộc chạm trán, khắc họa không khí kiếm bạt nỗ trương, kết thúc lượt này dừng lại ngay trước khoảnh khắc động thủ; trận chiến sẽ do hệ thống kích hoạt, không được miêu tả quá trình giao chiến thực tế và thắng bại.
+</SideQuestGuide>
+<%_ } else if (form === 'ending') { _%>
+<SideQuestGuide>
+【Tuyến ngầm nhiệm vụ phụ · <%= sqQuestTitle %>】Đã tới kết cục, hãy thu gọn tự nhiên.
+Bối cảnh nhiệm vụ phụ: <%= sqBackground %>
+Hướng kết cục: <%= sqEpilogue %>
+Yêu cầu: Dùng một đến hai đoạn văn để dư âm của nhánh nhiệm vụ phụ này lắng xuống tự nhiên (phản ứng của nhân vật liên quan, dấu vết sự kiện để lại), sau đó cốt truyện trở về nhịp sống thường nhật; không mở ra xung đột hay huyền niệm mới nữa.
+</SideQuestGuide>
+<%_ } _%>

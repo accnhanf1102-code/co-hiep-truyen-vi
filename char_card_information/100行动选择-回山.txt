@@ -1,0 +1,37 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} khởi hành từ <%- gameData.mapLocation %> trở về Thiên Sơn Phái.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn kết thúc chuyến du lịch, hồi sơn trở về Thiên Sơn Phái.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Nơi xuất phát: Vị trí hiện tại là <%- gameData.mapLocation %>.
+      - NPC đồng hành: Bạn đồng hành trên đường trở về lần này là <%- gameData.companionNPC %>, hãy lồng ghép nhân vật này một cách tự nhiên vào cốt truyện và tạo tương tác hợp lý cùng {{user}}.
+
+  Đặc sắc cốt truyện:
+    Khái quát: Thông qua động cơ hồi sơn và chuyện dọc đường về để khắc họa quá trình {{user}} trở lại Thiên Sơn Phái, cuối cùng đặt chân về tới sơn môn Thiên Sơn Phái.
+    Nội dung có thể miêu tả:
+      Động cơ hồi sơn:
+        - Hoàn thành nhiệm vụ (điều tra đã có kết quả / thu mua vật tư hoàn tất / hộ tống thành công / thu thập tình báo đầy đủ / v.v.)
+        - Triệu hồi khẩn cấp (bồ câu đưa thư của môn phái / gặp đồng môn truyền tin / Thiên Sơn Phái xảy ra biến cố khẩn / trưởng lão gấp rút triệu kiến / v.v.)
+        - Chủ động trở về (hết hạn kỳ du lịch / nhớ đồng môn / cần thỉnh thị trưởng lão / nắm được tin quan trọng cần hồi báo / v.v.)
+        - Bị buộc phải về (bị thương cần điều dưỡng / đụng độ cường địch cần chi viện / cạn lộ phí / bạn đồng hành cần hồi sơn / v.v.)
+      Đường về (lược tả gọn gàng):
+        - Biến đổi địa hình (chuyển cảnh qua tuyết sơn, chân núi, sa mạc qua bích, ốc đảo, thành trấn, v.v.)
+        - Tương tác dọc đường (trò chuyện cùng bạn đồng hành / bàn cách hồi báo / mong ngóng cơm nóng canh ngon khi về núi / nhớ người thân bằng hữu trong phái / thay phiên canh đêm / ôn chuyện cũ / v.v.)
+        - Tình tiết nhỏ (gặp đồng môn vừa hạ sơn cùng kết bạn đường về / được thương đội nhờ mang giúp đồ đạc / né tránh kẻ có thể đang truy tung / v.v.)
+      Về tới Thiên Sơn Phái:
+        - Khắc họa địa điểm (miêu tả phong cảnh Thiên Sơn Phái / v.v.)
+        - Phản ứng của đồng môn (hỏi han chào đón / hỏi thăm tin tức / đi báo tin cho trưởng lão / v.v.)
+        - Dư âm ngày trở về (hồi báo chuyến đi / chia quà mang về / kể lại chuyện mắt thấy tai nghe / tìm hiểu sự việc xảy ra trong phái suốt thời gian đi vắng / bạn đồng hành chia tay tản đi / v.v.)
+
+  Lưu ý:
+    - Động cơ hồi sơn phải hợp lý và ăn khớp với mục đích hạ sơn trước đó.
+    - Tùy vào thời gian rời phái dài hay ngắn mà điều chỉnh mức độ nồng nhiệt trong phản ứng của đồng môn.
+    - Thông qua cử chỉ của các NPC khác để gợi cảm giác ấm áp như "trở về nhà".
+    - Miêu tả chặng đường về cần súc tích, gọn ghẽ.
+    - Cuối chính văn bắt buộc phải xác nhận rõ {{user}} và bạn đồng hành đã trở về Thiên Sơn Phái.
+    - Mở đường tự nhiên cho các hoạt động trong Thiên Sơn Phái ở lượt tiếp theo.
+    - Điểm xuyết vừa phải những thay đổi hiện tại của môn phái để thể hiện dòng chảy thời gian.
+    - Tránh nhồi nhét quá nhiều sự kiện trong một lượt, trọng tâm là quá trình trở về và thu xếp ban đầu sau khi đặt chân về phái.

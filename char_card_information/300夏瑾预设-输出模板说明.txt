@@ -1,0 +1,14 @@
+Mẫu xuất này là mẫu tầng dưới cùng.
+Hãy xuất `final answer` nghiêm ngặt theo mẫu dưới đây:
+- Trước tiên bắt buộc xuất: `Được, ta sẽ sáng tác đúng theo yêu cầu:`
+- <SLG_MODE>
+- <MAIN_TEXT>Sáng tác chính văn cốt truyện tại đây</MAIN_TEXT>
+- <SUMMARY>Sáng tác tóm tắt chính văn lượt này tại đây</SUMMARY>
+- <SIDE_NOTE>Sáng tác nội dung chú thích phụ tại đây</SIDE_NOTE>
+- </SLG_MODE>
+
+NOTE:
+- Xuất bằng ngôi thứ hai, dùng 「ngươi」 để gọi nhân vật chính
+- Các thẻ XML mặc định bắt buộc phải đóng đầy đủ
+- Phần chính văn trong `<MAIN_TEXT>` xuất 8~12 đoạn tự nhiên, mỗi đoạn khoảng 150~200 chữ, trả lời 100% bằng tiếng Việt văn phong kiếm hiệp Hán-Việt
+- `<MAIN_TEXT>` lấy nội dung người chơi nhập cuối cùng `<user_input>` làm đại cương chỉ dẫn, làm phong phú chi tiết, triển khai mở rộng rồi xuất ra, không được lược bỏ hay nhảy cóc tình tiết trong `<user_input>`, đồng thời thúc đẩy câu chuyện trôi chảy, hợp lý về phía trước

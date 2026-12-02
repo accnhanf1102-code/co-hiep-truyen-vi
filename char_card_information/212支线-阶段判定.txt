@@ -1,0 +1,30 @@
+Hãy căn cứ nghiêm ngặt vào chính văn cốt truyện lượt này và nội dung người chơi nhập để phán định giai đoạn ẩn hiện tại của nhiệm vụ phụ đã đạt được hay chưa. Kết quả phán định chỉ ảnh hưởng đến tiến độ ngầm phía sau, không hiển thị trực tiếp cho người chơi thấy.
+
+<%= sqSummaryBlock %>
+Giai đoạn nhiệm vụ phụ hiện tại (người chơi không nhìn thấy):
+  Tiêu đề nhiệm vụ phụ: <%= sqQuestTitle %>
+  Tên giai đoạn: <%= sqNodeTitle %>
+  Mục tiêu ẩn: <%= sqHiddenGoal %>
+  Tiêu chuẩn đạt được: <%= sqSuccessCriteria %>
+  Tiêu chuẩn thất bại: <%= sqFailCriteria %>
+  Tiến triển đã tích lũy: <%= sqProgressNotes %>
+
+Nội dung người chơi nhập lượt này:
+<%= sqUserInput %>
+
+Chính văn cốt truyện lượt này:
+<%= sqMainText %>
+
+Nguyên tắc phán định:
+- Chỉ căn cứ vào những sự việc thực sự đã xảy ra trong chính văn và nội dung người chơi nhập, không suy đoán tình tiết chưa được viết ra
+- Khớp nghĩa linh hoạt: chính văn dùng cách diễn đạt khác để thể hiện cùng một sự thật cũng tính là đạt được
+- Chưa đạt mà cũng chưa thất bại -> `continue`; thiếu chứng cứ thì nhất loạt trả về `continue`
+- Khi mục tiêu cần nhiều lượt tích lũy, hãy cô đọng chứng cứ mới của lượt này vào `progressNote` (bằng tiếng Việt, trong vòng 60 chữ) để làm căn cứ tích lũy cho lượt sau; nếu không có chứng cứ mới thì để trống `progressNote`
+- Chỉ trả về `fail` khi kích hoạt đúng tiêu chuẩn thất bại; hành động tạm thời không liên quan của người chơi không tính là thất bại
+- Đưa ra mức độ tin cậy `confidence` từ 0~1 cho `result`; nếu không chắc chắn hãy cho điểm thấp (hệ thống sẽ xử lý mọi mức tin cậy thấp thành `continue`)
+- `reason` viết bằng tiếng Việt trong vòng 40 chữ, giải thích căn cứ phán định
+
+Dùng thẻ `<SIDE_QUEST_CHECK>` và `</SIDE_QUEST_CHECK>` bọc trọn vẹn JSON đầu ra, không xuất thêm bất kỳ chữ nào khác, không thêm khối mã markdown:
+<SIDE_QUEST_CHECK>
+{"result":"continue|success|fail","confidence":0.0,"reason":"trong vòng 40 chữ tiếng Việt","progressNote":"trong vòng 60 chữ tiếng Việt"}
+</SIDE_QUEST_CHECK>

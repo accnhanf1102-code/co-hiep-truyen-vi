@@ -1,0 +1,18 @@
+<%_ const compressSummaryforSummary = gameData.compressSummary; _%>
+<!-- <HistorySummary> là bản tóm tắt ngắn gọn về những sự kiện đã diễn ra từ trước tới nay. Hãy đọc kỹ để tiếp tục mạch truyện. -->
+
+<HistorySummary>
+
+<FormerHistory>
+<%_ if (compressSummaryforSummary == false) { _%>
+  <%- gameData.summary_Backup %>
+<%_ } else { _%>
+  <%- gameData.summary_Week %>
+<%_ } _%>
+</FormerHistory>
+
+<RecentHistory>
+  <%- gameData.summary_Small %>
+</RecentHistory>
+
+</HistorySummary>

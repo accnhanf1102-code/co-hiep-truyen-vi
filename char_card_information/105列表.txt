@@ -1,0 +1,182 @@
+<%_ const GameModefirList = gameData.GameMode; _%>
+<%_ if (GameModefirList == 1) { _%>
+
+<!-- <NSFWList> is the optional NSFW behavior that appears in the current story. One of them is appended after each paragraph as the NSFW behavior that the current NPC and {{user}} are performing -->
+
+<NSFWList>
+Danh sách hành vi NSFW tùy chọn (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 露阴: Hành vi nữ giới cố ý phô bày bộ phận sinh dục
+  - 露胸: Hành vi nữ giới cố ý phô bày bầu ngực
+  - 接吻: Hành vi thân mật môi chạm môi hôn nhau
+  - 舔奶: Hành vi dùng lưỡi liếm bầu ngực hoặc đầu nhũ hoa nữ giới
+  - 揉胸: Hành vi dùng tay vuốt ve, xoa bóp bầu ngực nữ giới
+  - 口交: Hành vi nữ giới dùng miệng, môi hoặc lưỡi kích thích dương vật
+  - 自慰: Hành vi tự kích thích bộ phận sinh dục để đạt khoái cảm
+  - 足交: Hành vi nữ giới dùng đôi chân ma sát, kích thích dương vật
+  - 手交: Hành vi nữ giới dùng tay vuốt ve, ma sát dương vật giúp đạt khoái cảm
+  - 乳交: Hành vi nữ giới dùng hai bầu ngực kẹp giữ và ma sát dương vật
+  - 指交: Hành vi dùng ngón tay kích thích hoặc đưa vào âm đạo hay hậu môn
+  - 舔阴: Hành vi dùng miệng hoặc lưỡi liếm láp, kích thích bộ phận sinh dục nữ giới
+  - 后入式: Tư thế giao hợp nam giới xâm nhập từ phía sau nữ giới
+  - 正常位: Tư thế giao hợp truyền thống mặt đối mặt, nam trên nữ dưới
+  - 女上位: Tư thế giao hợp nữ giới ở phía trên, cưỡi trên thân bạn tình
+  - 69式: Tư thế hai người xoay ngược thân nhau, đồng thời dùng miệng kích thích bộ phận sinh dục cho nhau
+  - 火车便当式: Tư thế nam giới bế nâng nữ giới lên không trung rồi giao hợp
+  - none: Khi NPC chính không có mặt, không phát sinh hành vi tình sắc cấp độ NSFW, hoặc không có hành vi NSFW nào kể trên phù hợp, điền "none"
+</NSFWList>
+
+<!-- <ExpressionList> is the expression that appears in the current story. One of the expressions is appended after each paragraph as the expression of the current NPC -->
+
+<ExpressionList> 
+Danh sách biểu cảm tùy chọn (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 大笑: Cười lớn
+  - 平静: Bình tĩnh
+  - 生气: Tức giận
+  - 兴奋: Phấn khích
+  - 微笑: Mỉm cười
+  - 不满: Bất mãn
+  - 严肃: Nghiêm túc
+  - 害羞: E thẹn
+  - 尴尬: Ngượng ngùng
+  - 为难: Khó xử
+  - 惊讶: Kinh ngạc
+  - 紧张: Căng thẳng
+  - 害怕: Sợ hãi
+  - 悲伤: Bi thương
+  - 哭泣: Khóc lóc
+  - 得意: Đắc ý
+  - 发情: Động tình
+  - none: Khi NPC chính không có mặt hoặc không có biểu cảm nào kể trên phù hợp, điền "none"
+</ExpressionList>
+
+<!-- <SceneList> is the list of scenes that appear in current story -->
+
+<SceneList>
+Danh sách bối cảnh (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 沙漠: Sa mạc
+  - 山道: Đường núi
+  - 雪山: Núi tuyết
+  - 山谷: Sơn cốc
+  - 冰川: Băng xuyên
+  - 水边: Bờ nước
+  - 树林: Rừng cây
+  - 绿洲: Ốc đảo
+  - 村落: Thôn lạc
+  - 山洞: Sơn động
+  - 客房: Khách phòng
+  - 酒肆: Tửu quán
+  - 商铺: Thương điếm
+  - 街道: Đường phố
+  - 浴室: Phòng tắm
+  - 市集: Chợ búa
+  - 废墟: Phế tích
+  - 寺庙: Tự miếu
+  - 石窟: Thạch quật
+  - 熔岩洞: Hang dung nham
+  - 地牢: Địa lao
+  - 邪教祭坛: Tế đàn tà giáo
+  - 武侠门派: Môn phái võ hiệp
+  - 山门: Sơn Môn
+  - 演武场: Diễn Võ Trường
+  - 宫殿: Cung điện
+  - 庭院: Đình viện
+  - 府邸: Phủ đệ
+  - 军营: Quân doanh
+  - none: Khi không có bối cảnh nào kể trên phù hợp, chọn "none"
+</SceneList>
+
+<!-- <NpcList> is the list of NPCs that appear in current story -->
+
+<NpcList>
+Danh sách NPC chính:
+  - <%- gameData.companionNPC %>
+  - none: Khi NPC nêu trên không có mặt hoặc không phù hợp, chọn "none"
+</NpcList>
+<%_ } else { _%>
+
+<!-- <NSFWList> is the optional NSFW behavior that appears in the current story. One of them is appended after each paragraph as the NSFW behavior that the current NPC and {{user}} are performing -->
+
+<NSFWList>
+Danh sách hành vi NSFW tùy chọn (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 露阴: Hành vi nữ giới cố ý phô bày bộ phận sinh dục
+  - 露胸: Hành vi nữ giới cố ý phô bày bầu ngực
+  - 接吻: Hành vi thân mật môi chạm môi hôn nhau
+  - 舔奶: Hành vi dùng lưỡi liếm bầu ngực hoặc đầu nhũ hoa nữ giới
+  - 揉胸: Hành vi dùng tay vuốt ve, xoa bóp bầu ngực nữ giới
+  - 口交: Hành vi nữ giới dùng miệng, môi hoặc lưỡi kích thích dương vật
+  - 自慰: Hành vi tự kích thích bộ phận sinh dục để đạt khoái cảm
+  - 足交: Hành vi nữ giới dùng đôi chân ma sát, kích thích dương vật
+  - 手交: Hành vi nữ giới dùng tay vuốt ve, ma sát dương vật giúp đạt khoái cảm
+  - 乳交: Hành vi nữ giới dùng hai bầu ngực kẹp giữ và ma sát dương vật
+  - 指交: Hành vi dùng ngón tay kích thích hoặc đưa vào âm đạo hay hậu môn
+  - 舔阴: Hành vi dùng miệng hoặc lưỡi liếm láp, kích thích bộ phận sinh dục nữ giới
+  - 后入式: Tư thế giao hợp nam giới xâm nhập từ phía sau nữ giới
+  - 正常位: Tư thế giao hợp truyền thống mặt đối mặt, nam trên nữ dưới
+  - 女上位: Tư thế giao hợp nữ giới ở phía trên, cưỡi trên thân bạn tình
+  - 69式: Tư thế hai người xoay ngược thân nhau, đồng thời dùng miệng kích thích bộ phận sinh dục cho nhau
+  - 火车便当式: Tư thế nam giới bế nâng nữ giới lên không trung rồi giao hợp
+  - none: Khi NPC chính không có mặt, không phát sinh hành vi tình sắc cấp độ NSFW, hoặc không có hành vi NSFW nào kể trên phù hợp, điền "none"
+</NSFWList>
+
+<!-- <ExpressionList> is the expression that appears in the current story. One of the expressions is appended after each paragraph as the expression of the current NPC -->
+
+<ExpressionList> 
+Danh sách biểu cảm tùy chọn (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 大笑: Cười lớn
+  - 平静: Bình tĩnh
+  - 生气: Tức giận
+  - 兴奋: Phấn khích
+  - 微笑: Mỉm cười
+  - 不满: Bất mãn
+  - 严肃: Nghiêm túc
+  - 害羞: E thẹn
+  - 尴尬: Ngượng ngùng
+  - 为难: Khó xử
+  - 惊讶: Kinh ngạc
+  - 紧张: Căng thẳng
+  - 害怕: Sợ hãi
+  - 悲伤: Bi thương
+  - 哭泣: Khóc lóc
+  - 得意: Đắc ý
+  - 发情: Động tình
+  - none: Khi NPC chính không có mặt hoặc không có biểu cảm nào kể trên phù hợp, điền "none"
+</ExpressionList>
+
+<!-- <SceneList> is the list of scenes that appear in current story -->
+
+<SceneList>
+Danh sách bối cảnh (CHỈ xuất nguyên từ khóa gốc đứng trước dấu `:`):
+  - 演武场: Diễn Võ Trường
+  - 议事厅: Nghị Sự Sảnh
+  - 藏经阁: Tàng Kinh Các
+  - 伙房: Hỏa Phòng
+  - 铁匠铺: Thiết Tượng Phố
+  - 山门: Sơn Môn
+  - 后山: Hậu Sơn
+  - 男弟子房: Nam Xá
+  - 女弟子房: Nữ Xá
+  - 丹房: Đan Phòng
+  - none: Khi NPC không có mặt, NPC rời đi, hoặc không có địa điểm nào kể trên phù hợp, vị trí điền "none"
+</SceneList>
+
+<!-- <NpcList> is the list of NPCs that appear in current story -->
+
+<NpcList>
+Danh sách NPC chính:
+  - Phá Trận Tử
+  - Động Đình Quân
+  - Tiền Đường Quân
+  - Tiêu Bạch Hô
+  - Cơ Tự
+  - Thi Diên Niên
+  - Hô Diên Hiển
+  - An Mộ
+  - Vũ Chúc
+  - Đường Mộc Lê
+  - Lạc Tiềm U
+  - Huyền Thiên Thanh
+  - Lộc Xuân Nhược
+  - Linh Tuyết Phi
+  - none: Khi các NPC nêu trên không có mặt hoặc không phù hợp, chọn "none"
+</NpcList>
+<%_ } _%>

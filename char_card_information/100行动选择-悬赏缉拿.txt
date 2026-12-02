@@ -1,0 +1,39 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} tiếp nhận lệnh treo thưởng truy nã tại Thiên Sơn Phái rồi hạ sơn truy tung mục tiêu.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn nhận lệnh treo thưởng truy nã, hạ sơn truy vết bắt giữ mục tiêu và chạm trán địch thủ tại địa bàn của hắn.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Điểm đến: Nơi ẩn náu của mục tiêu truy nã lần này là <%- gameData.mapLocation %>.
+      - Mục tiêu truy nã: <%- gameData.activeBounty?.enemyName %> (<%- gameData.activeBounty?.description %>).
+      - NPC đồng hành: Đồng môn cùng tham gia truy nã lần này là <%- gameData.companionNPC %>, hãy lồng ghép nhân vật này một cách tự nhiên vào cốt truyện và tạo tương tác hợp lý cùng {{user}}.
+
+  Đặc sắc cốt truyện:
+    Khái quát: Triển khai qua ba chặng gồm tiếp lệnh khởi hành tại môn phái, truy tung dò xét dọc đường và chính diện chạm trán tại điểm đến; khắc họa quá trình {{user}} cùng đồng môn hạ sơn truy nã mục tiêu, cuối cùng đối mặt trực diện với kẻ địch tại <%- gameData.mapLocation %> trong thế kiếm bạt nỗ trương, sắp sửa giao phong.
+    Nội dung có thể miêu tả:
+      Tiếp lệnh khởi hành:
+        - Thông tin lệnh truy nã (tội ác mục tiêu gây ra / mức tiền thưởng / kỳ hạn truy nã / bên phát lệnh / v.v.)
+        - Động cơ nhận lệnh (làm rạng danh môn phái / kiếm tiền thưởng / hành hiệp trượng nghĩa / ân oán cũ giữa mục tiêu và {{user}} / v.v.)
+        - Chuẩn bị lên đường (thu xếp binh khí ám khí / tra cứu hồ sơ tình báo về mục tiêu / bẩm báo thỉnh mệnh Chưởng môn hoặc trưởng lão / v.v.)
+        - Phản ứng của bạn đồng hành (chủ động xin đi cùng / phân tích thực lực mục tiêu / lên tiếng nhắc nhở cẩn trọng / bàn bạc phân công cùng {{user}} / v.v.)
+      Truy tung dò xét (lược tả gọn gàng):
+        - Biến đổi địa hình (chuyển cảnh qua tuyết sơn, chân núi, sa mạc qua bích, ốc đảo, thành trấn, v.v.)
+        - Thu thập manh mối (hỏi thăm tin tức ở các trấn dọc đường / dò hỏi nhân chứng / kiểm tra dấu vết đánh nhau hoặc bỏ chạy / moi tin từ thương lữ / v.v.)
+        - Tương tác trên đường (cùng bạn đồng hành phân tích hướng đi của mục tiêu / thay phiên canh gác / bàn mưu tính kế bắt giữ / chuyện thú vị từ khác biệt tính cách / v.v.)
+        - Phục bút dọc đường (nghe đồn về ác hạnh của mục tiêu / gặp nạn nhân khổ chủ / phát hiện dấu vết mục tiêu để lại / v.v.)
+      Chạm trán đối đầu:
+        - Phát hiện mục tiêu (bắt gặp mục tiêu đang tác ác / lần theo manh mối tìm ra hang ổ / mục tiêu phát giác bị truy tung nên chủ động lộ diện / v.v.)
+        - Khắc họa lúc xuất hiện (dung mạo đặc trưng của mục tiêu / khí thế hung hãn / binh khí mang theo / có thuộc hạ tay chân đi cùng hay không / v.v.)
+        - Đối thoại giằng co (mục tiêu khiêu khích chế nhạo / {{user}} hoặc bạn đồng hành xưng danh kể tội / đôi bên đấu khẩu thăm dò hư thực / v.v.)
+        - Dọn đường cục diện (ảnh hưởng của địa hình xung quanh tới cuộc giao đấu / người qua đường tản chạy / bạn đồng hành vào vị trí tạo thế hợp vây / v.v.)
+
+  Lưu ý:
+    - Thân phận, tội trạng và thông tin của mục tiêu truy nã phải nhất quán với phần Yếu tố tham chiếu, tuyệt đối không tự ý thay đổi mục tiêu.
+    - Thông qua tương tác với bạn đồng hành để làm nổi bật tính cách và mối quan hệ đôi bên, thể hiện rõ sự phân công và phối hợp khi truy bắt.
+    - Quá trình truy vết cần súc tích nhưng không nhàm chán, làm nổi bật cảm giác khẩn trương của việc "truy nã", tuyệt đối tránh không khí nhàn nhã du sơn ngoạn thủy.
+    - Tùy từng điểm đến mà thể hiện phong thổ địa phương; chỗ ẩn thân hoặc cách xuất hiện của mục tiêu phải phù hợp với tác phong hành sự của hắn.
+    - Cuối chính văn bắt buộc phải dừng lại đúng khoảnh khắc căng thẳng "đôi bên sắp sửa động thủ", mở màn tự nhiên cho sự kiện chiến đấu.
+    - Không được miêu tả quá trình giao chiến trong chính văn; kết quả chiến đấu sẽ do hệ thống trò chơi quyết định.
+    - Tránh nhồi nhét quá nhiều sự kiện trong một lượt, trọng tâm là tiến trình "Tiếp lệnh → Truy tung → Đối đầu".

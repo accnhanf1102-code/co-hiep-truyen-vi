@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hãn Hải Quy Nghĩa Lục — Cơ Hiệp Truyện</title>
+    <link rel="stylesheet" href="module/minigame-fonts.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* 背景墨色遮罩，提升对比度 */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: none; /* 去除遮罩 */
+            pointer-events: none;
+        }
+
+        /* 外层占位容器：全屏，黑色背景充当超宽时的黑边 */
+        .viewport-box {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 中央框体：宽高比超过1.46:1时加黑边，不再继续裁剪图片 */
+        .frame {
+            position: relative;
+            width: 100%;
+            max-width: calc(1.46 * 100vh);
+            height: 100%;
+            aspect-ratio: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            /* 横屏：以距top约30%为中线裁剪 */
+            background: url('assets/image/static/开局界面.jpg') center 30% / cover no-repeat;
+        }
+
+        /* 竖屏（手机端）：居中裁剪，正常显示纵图 */
+        @media (orientation: portrait) {
+            .frame {
+                background-position: center center;
+                max-width: 100vw;
+            }
+        }
+
+        /* 确保 .frame 高度始终填满，aspect-ratio 不干扰 */
+        .viewport-box .frame { height: 100% !important; aspect-ratio: auto !important; }
+
+        .hidden { display: none !important; }
+
+        /* 新的旅程弹窗：填满开局界面大小 */
+        .modal {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            background: rgba(0,0,0,0.72);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 0;
+            box-shadow: none;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-header {
+            padding: clamp(8px, 1.8vw, 18px) clamp(10px, 2vw, 22px);
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(16px, 2.2vw, 28px);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            text-align: center;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: auto;
+            padding: clamp(10px, 2.2vw, 26px);
+            display: grid;
+            place-items: center;
+        }
+
+        /* 滑动条样式（适配黑色半透明弹窗） */
+        .modal-body::-webkit-scrollbar { width: 10px; height: 10px; }
+        .modal-body::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 8px; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 8px; border: 1px solid rgba(0,0,0,0.25); }
+        .modal-body::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.32); }
+        .modal-body { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) rgba(255,255,255,0.06); }
+
+        .grid-select {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(8px, 1.8vw, 18px);
+            width: min(85%, 880px);
+        }
+
+        /* 难度选择的单列布局 */
+        .diff-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(12px, 2.2vw, 22px);
+            width: min(70%, 780px);
+        }
+
+        .choice-btn {
+            padding: clamp(10px, 1.8vw, 18px);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 160ms ease, background 200ms ease, border-color 200ms ease;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            font-size: clamp(14px, 1.6vw, 18px);
+            text-align: left;
+        }
+
+        .choice-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.12); }
+
+        .choice-title { font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif; font-weight: 700; font-size: clamp(16px, 2vw, 24px); margin-bottom: 6px; }
+        .choice-desc { opacity: 0.85; line-height: 1.5; }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: clamp(8px, 1.8vw, 18px) clamp(10px, 2vw, 22px);
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 180ms ease;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+        }
+
+        .btn:hover { background: rgba(255,255,255,0.14); }
+        .btn.primary { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.18); }
+        .btn.primary:hover { background: rgba(255,255,255,0.24); }
+
+        /* 角色命名 */
+        .name-wrap { width: min(70%, 600px); display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+        .name-label { font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif; font-weight: 700; font-size: clamp(16px, 2.2vw, 28px); opacity: 0.9; }
+        .name-input { width: 100%; padding: clamp(10px, 1.8vw, 18px); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; color: #fff; font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-size: clamp(16px, 2vw, 24px); text-align: center; outline: none; transition: border-color 200ms ease; }
+        .name-input:focus { border-color: rgba(255,255,255,0.45); }
+        .name-input::placeholder { color: rgba(255,255,255,0.35); }
+        .name-hint { font-size: clamp(12px, 1.4vw, 16px); opacity: 0.6; }
+
+        /* 属性分配 */
+        .alloc-wrap { width: min(90%, 880px); display: grid; gap: 12px; }
+        .alloc-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(255,255,255,0.06); border-radius: 8px; }
+        .alloc-name { font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif; font-weight: 700; font-size: clamp(16px, 1.8vw, 22px); }
+        .alloc-value { min-width: 4ch; text-align: right; font-size: clamp(14px, 1.6vw, 18px); }
+        .alloc-ops { display: flex; gap: 8px; }
+        .alloc-ops button { width: 36px; height: 36px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; }
+        .alloc-ops button:hover { background: rgba(255,255,255,0.16); }
+        .alloc-remaining { text-align: right; opacity: 0.9; margin-top: 4px; }
+
+        /* Tiêu đề thư pháp Việt hóa */
+        .title {
+            position: absolute;
+            top: clamp(12px, 2.8vh, 28px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            text-align: center;
+            pointer-events: none;
+            z-index: 1;
+            white-space: nowrap;
+            padding: 4px 18px;
+        }
+        .title-main {
+            font-size: clamp(18px, 3vw, 38px);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #f6efe0;
+            text-shadow:
+                0 2px 6px rgba(0,0,0,0.85),
+                0 0 18px rgba(0,0,0,0.65),
+                0 0 1px rgba(215,169,71,0.5);
+        }
+        .title-sub {
+            margin-top: 2px;
+            font-size: clamp(12px, 1.5vw, 20px);
+            font-weight: 600;
+            font-style: italic;
+            letter-spacing: 0.16em;
+            color: #e8cfa0;
+            text-shadow:
+                0 1px 4px rgba(0,0,0,0.85),
+                0 0 10px rgba(0,0,0,0.65);
+        }
+
+        /* 菜单容器 */
+        .menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(4px, 1vw, 10px);
+            padding: 0;
+            background: transparent;
+            box-shadow: none;
+            position: fixed;
+            left: 70%;
+            bottom: 10%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        /* 墨韵按钮 */
+        .menu-btn {
+            position: relative;
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            padding: 0 clamp(18px, 2.6vw, 32px);
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(13px, 2vh, 22px);
+            letter-spacing: 0.05em;
+            line-height: 1;
+            white-space: nowrap;
+            border-radius: 6px;
+            min-width: clamp(165px, 20vw, 260px);
+            height: 5vh;
+            text-align: center;
+            text-shadow:
+                0.05em 0 0 #000, -0.05em 0 0 #000,
+                0 0.05em 0 #000, 0 -0.05em 0 #000,
+                0.05em 0.05em 0 #000, -0.05em -0.05em 0 #000,
+                0.05em -0.05em 0 #000, -0.05em 0.05em 0 #000;
+            transition: transform 180ms ease, filter 200ms ease;
+            overflow: hidden;
+        }
+
+        /* 背景图层：拉伸填充 + 左右渐变淡出，整体透明度更高 */
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: url('assets/image/static/背景.png') center / 100% 100% no-repeat;
+            border-radius: inherit;
+            opacity: 1.0;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 50%);
+            mask-image: linear-gradient(to right, transparent 0%, black 50%);
+        }
+
+        /* 墨迹下划线（在背景图层之上） */
+        .menu-btn::after {
+            content: "";
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: clamp(2px, 0.4vh, 5px);
+            height: clamp(4px, 0.7vh, 8px);
+            background: radial-gradient(60% 100% at 50% 50%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.0) 100%);
+            opacity: 0.0;
+            transform: scaleX(0.8);
+            transition: opacity 200ms ease, transform 200ms ease;
+            filter: blur(0.6px);
+            z-index: 1;
+        }
+
+        /* 选中/悬停效果 */
+        .menu-btn:hover,
+        .menu-btn:focus-visible,
+        .menu-btn[aria-selected="true"] {
+            color: #fff;
+            transform: translateY(-2px) scale(1.035);
+            filter: brightness(1.15);
+        }
+
+        .menu-btn:hover::after,
+        .menu-btn:focus-visible::after,
+        .menu-btn[aria-selected="true"]::after {
+            opacity: 0.9;
+            transform: scaleX(1);
+        }
+
+        /* 竖屏（手机端）：按钮保持与横屏相同的靠右位置，字体稍大 */
+        @media (orientation: portrait) {
+            .menu-btn {
+                font-size: clamp(13px, 2vh, 21px);
+                min-width: clamp(160px, 46vw, 270px);
+            }
+        }
+
+        /* 横屏大屏：选项加大到1.3倍，间距1.5倍 */
+        @media (orientation: landscape) and (min-width: 768px) {
+            .menu {
+                gap: clamp(6px, 1.5vw, 15px);
+            }
+            .menu-btn {
+                font-size: clamp(15px, 2.35vh, 26px);
+                height: 6.5vh;
+                min-width: clamp(200px, 23vw, 320px);
+            }
+        }
+
+        /* Responsive scale overrides for enlarged creation UI */
+        .modal-header { font-size: clamp(18px, 3vw, 42px); }
+        .modal-body { padding: clamp(14px, 3vw, 40px); }
+
+        .diff-list { width: min(80%, 900px); gap: clamp(14px, 2.6vw, 28px); }
+        .grid-select { width: min(90%, 1100px); gap: clamp(12px, 2.4vw, 28px); }
+
+        .choice-btn {
+            padding: clamp(14px, 2.2vw, 28px);
+            font-size: clamp(16px, 2.2vw, 24px);
+        }
+        .choice-title { font-size: clamp(18px, 2.6vw, 32px); }
+        .choice-desc { font-size: clamp(14px, 2vw, 20px); }
+
+        .alloc-wrap { width: min(92%, 1100px); gap: clamp(10px, 1.8vw, 20px); }
+        .alloc-name { font-size: clamp(18px, 2.4vw, 30px); }
+        .alloc-value { font-size: clamp(16px, 2vw, 24px); }
+        .alloc-ops button { width: clamp(36px, 3vw, 56px); height: clamp(36px, 3vw, 56px); }
+
+        .btn { padding: clamp(10px, 2vw, 20px) clamp(16px, 3vw, 28px); font-size: clamp(14px, 1.8vw, 22px); }
+
+        /* API 配置弹窗 — 与新旅程弹窗同风格 */
+        .cfg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: rgba(0,0,0,0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            box-sizing: border-box;
+        }
+        .cfg-overlay[style*="display: flex"],
+        .cfg-overlay[style*="display:flex"] { display: flex !important; }
+        .cfg-panel {
+            background: rgba(0,0,0,0.72);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: #fff;
+            width: min(520px, 100%);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            flex-shrink: 0;
+            padding: clamp(16px, 3vw, 28px);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+        }
+        .cfg-panel::-webkit-scrollbar { width: 10px; }
+        .cfg-panel::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 8px; }
+        .cfg-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 8px; }
+        .cfg-panel::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.32); }
+        .cfg-panel { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) rgba(255,255,255,0.06); }
+        .cfg-title {
+            font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(20px, 3vw, 32px);
+            text-align: center;
+            margin: 0 0 4px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: clamp(8px, 1.5vw, 14px);
+        }
+        .cfg-hint {
+            font-size: clamp(12px, 1.4vw, 14px);
+            opacity: 0.6;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .cfg-field { margin-bottom: 14px; }
+        .cfg-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: clamp(13px, 1.5vw, 15px);
+            opacity: 0.9;
+        }
+        .cfg-input {
+            width: 100%;
+            padding: 9px 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+            font-size: clamp(13px, 1.5vw, 15px);
+            outline: none;
+            transition: border-color 200ms ease;
+        }
+        .cfg-input:focus { border-color: rgba(255,255,255,0.45); }
+        .cfg-input::placeholder { color: rgba(255,255,255,0.35); }
+        .cfg-input option { background: #1a1a1a; color: #fff; }
+        .cfg-row { display: flex; align-items: center; gap: 8px; }
+        .cfg-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: clamp(13px, 1.4vw, 15px);
+            white-space: nowrap;
+            transition: all 180ms ease;
+        }
+        .cfg-btn:hover { background: rgba(255,255,255,0.14); }
+        .cfg-btn:disabled { opacity: 0.5; cursor: default; }
+        .cfg-btn-blue { border-color: rgba(100,180,255,0.4); background: rgba(100,180,255,0.18); }
+        .cfg-btn-blue:hover { background: rgba(100,180,255,0.28); }
+        .cfg-btn-green { border-color: rgba(100,200,120,0.4); background: rgba(100,200,120,0.18); }
+        .cfg-btn-green:hover { background: rgba(100,200,120,0.28); }
+        .cfg-btn-subtle { background: rgba(255,255,255,0.06); font-size: 12px; }
+        .cfg-btn-subtle:hover { background: rgba(255,255,255,0.12); }
+        .cfg-status { font-size: 13px; opacity: 0.7; }
+        .cfg-test-result {
+            display: none;
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+        .cfg-test-loading { display: block; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); }
+        .cfg-test-ok { display: block; background: rgba(100,200,120,0.15); color: #8eda8e; }
+        .cfg-test-fail { display: block; background: rgba(255,100,100,0.15); color: #ff9090; }
+        .cfg-notice {
+            background: rgba(255,200,60,0.1);
+            border: 1px solid rgba(255,200,60,0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: rgba(255,220,120,0.85);
+            line-height: 1.5;
+        }
+        .cfg-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        /* 自定义出身详情 */
+        .custom-origin-wrap { width: min(88%, 920px); display: flex; flex-direction: column; gap: clamp(14px, 2.4vw, 26px); }
+        .origin-section-label { font-family: 'Cormorant Garamond', 'Noto Serif', 'Palatino Linotype', Georgia, serif; font-weight: 700; font-size: clamp(15px, 1.9vw, 22px); opacity: 0.9; margin-bottom: 6px; }
+        .origin-desc-textarea { width: 100%; min-height: clamp(80px, 12vh, 130px); padding: clamp(10px, 1.6vw, 16px); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; color: #fff; font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-size: clamp(14px, 1.7vw, 18px); resize: vertical; outline: none; transition: border-color 200ms ease; line-height: 1.6; }
+        .origin-desc-textarea:focus { border-color: rgba(255,255,255,0.45); }
+        .origin-desc-textarea::placeholder { color: rgba(255,255,255,0.35); }
+        .origin-desc-count { text-align: right; font-size: clamp(11px, 1.2vw, 14px); opacity: 0.5; margin-top: 3px; }
+    </style>
+    <!-- 后续交互逻辑可在此处添加脚本 -->
+    <link rel="stylesheet" href="secondary-pages-responsive.css">
+</head>
+<body data-responsive-page="start">
+    <div class="backdrop"></div>
+    <audio id="bgm" src="bgm/主界面.mp3" autoplay loop preload="auto" crossorigin="anonymous" playsinline></audio>
+    <div class="viewport-box">
+    <main class="frame" role="application" aria-label="Giao diện khởi đầu">
+        <div class="title" aria-label="Hãn Hải Quy Nghĩa Lục — Cơ Hiệp Truyện">
+            <div class="title-main">HÃN HẢI QUY NGHĨA LỤC</div>
+            <div class="title-sub">Cơ Hiệp Truyện</div>
+        </div>
+        <nav class="menu" aria-label="Trình đơn chính">
+            <button class="menu-btn" type="button" data-action="new" aria-selected="true">Giang Hồ Tân Thiên</button>
+            <button class="menu-btn" type="button" data-action="load">Trọng Tục Tiền Duyên</button>
+            <button class="menu-btn" type="button" data-action="difficulty">Võ Lâm Khoái Báo</button>
+            <button class="menu-btn" type="button" data-action="apiconfig">Thiết Lập Mô Hình</button>
+        </nav>
+
+        <!-- 新旅程弹窗 -->
+        <section id="new-journey-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+            <header class="modal-header">Hành Trình Mới · Tạo Nhân Vật</header>
+            <div class="modal-body" id="modal-body"></div>
+            <footer class="modal-footer">
+                <div>
+                    <button class="btn" id="btn-back" type="button">Quay Lại</button>
+                </div>
+                <div>
+                    <button class="btn" id="btn-cancel" type="button">Hủy</button>
+                    <button class="btn primary" id="btn-next" type="button">Tiếp Theo</button>
+                    <button class="btn primary hidden" id="btn-confirm" type="button">Xác Nhận</button>
+                </div>
+            </footer>
+        </section>
+    </main>
+    </div>
+    
+    <!-- 依赖脚本：工具、配置、状态管理（若不可用将自动降级为内存状态） -->
+    <!-- 先兜底 _originalRenderer，避免外部脚本读取 undefined 报错 -->
+    <script>
+    (function(){
+        if (!window._originalRenderer) {
+            window._originalRenderer = {
+                hasSTscript: typeof window.STscript === 'function',
+                hasTriggerSlash: typeof window.triggerSlash === 'function'
+            };
+        }
+    })();
+    </script>
+    <script src="module/game-utils.js"></script>
+    <script src="module/game-config.js"></script>
+    <script src="module/item-list.js"></script>
+    <script src="module/variable-system.js"></script>
+    <script src="module/sync-utils.js"></script>
+    <script src="module/game-state.js"></script>
+    <!-- 独立前端所需模块 -->
+    <script src="module/idb-storage.js?v=storage-slim-1"></script>
+    <script src="module/storage-service.js?v=storage-slim-1"></script>
+    <script src="module/st-converter.js"></script>
+    <script src="module/response-parser.js"></script>
+    <script src="module/vendor/jsonrepair.min.js"></script>
+    <script src="module/json-repair-helper.js"></script>
+    <script src="module/summary-history-service.js"></script>
+    <script src="module/api-service.js?v=config-save-2"></script>
+    <script src="module/embedding-service.js"></script>
+    <script src="module/memory-recall.js"></script>
+    <script src="ui/config-modal.js?v=config-save-2"></script>
+    <script>
+    (function() {
+        const $ = (sel) => document.querySelector(sel);
+        const menu = document.querySelector('.menu');
+        const modal = $('#new-journey-modal');
+        const modalBody = $('#modal-body');
+        const btnBack = $('#btn-back');
+        const btnCancel = $('#btn-cancel');
+        const btnNext = $('#btn-next');
+        const btnConfirm = $('#btn-confirm');
+        const modalHeader = document.querySelector('.modal-header');
+        const menuButtons = Array.from(document.querySelectorAll('.menu-btn'));
+
+        const ORIGIN_PRESETS = {
+            "Nông Gia Tử Đệ": { "根骨": 20, "悟性": 15, "心性": 35, "魅力": 10 },
+            "Phủ Binh Quân Hộ": { "根骨": 35, "悟性": 15, "心性": 20, "魅力": 10 },
+            "Kinh Sử Truyền Gia": { "根骨": 10, "悟性": 40, "心性": 15, "魅力": 15 },
+            "Thiên Hoàng Quý Trụ": { "根骨": 10, "悟性": 15, "心性": 15, "魅力": 40 }
+        };
+        const ORIGIN_STATS = {
+            "Nông Gia Tử Đệ": { "武学": 40, "学识": 40, "声望": 20, "金钱": 1500 },
+            "Phủ Binh Quân Hộ": { "武学": 60, "学识": 20, "声望": 25, "金钱": 500 },
+            "Kinh Sử Truyền Gia": { "武学": 20, "学识": 60, "声望": 20, "金钱": 1000 },
+            "Thiên Hoàng Quý Trụ": { "武学": 30, "学识": 30, "声望": 40, "金钱": 3000 }
+        };
+        const ORIGIN_INVENTORY = {
+            "Nông Gia Tử Đệ": { "胡饼": 5, "小麦种子": 5 },
+            "Phủ Binh Quân Hộ": { "制式铁剑": 1 },
+            "Kinh Sử Truyền Gia": { "普通弟子服": 1 },
+            "Thiên Hoàng Quý Trụ": { "胡饼": 5, "小麦种子": 5 }
+        };
+        const DIFF_POINTS = { "Dễ": 60, "Bình Thường": 40, "Khó": 20 };
+        const DIFF_CODE   = { "Dễ": 'easy', "Bình Thường": 'normal', "Khó": 'hard' };
+        const ORIGIN_INTROS = {
+            'Nông Gia Tử Đệ': 'Tổ tiên đời đời làm nông, vì quân Đảng Hạng cướp phá hủy hoại gia viên, phải theo dòng người tị nạn trốn tới Thiên Sơn. Cha mẹ khai khẩn đất hoang ở ngoại bảo, ngươi từ nhỏ phụ giúp việc đồng áng, ý chí kiên cường, chất phác thực thà.',
+            'Phủ Binh Quân Hộ': 'Tổ tiên vốn là hạ cấp quân quan của Quy Nghĩa Quân, sau khi họ Lữ soán quyền bèn cự tuyệt đầu hàng, đưa gia quyến tới nương nhờ Thiên Sơn. Ngươi từ nhỏ phụ giúp tiêu cục của phụ thân, tôi luyện gân cốt, thể phách cường tráng.',
+            'Kinh Sử Truyền Gia': 'Vốn là gia thế thư hương đất Sa Châu, vì không cam lòng phục vụ ngụy chính họ Lữ nên cả nhà lánh nạn. Phụ thân mở tư thục dạy học tại ngoại bảo, ngươi từ nhỏ mưa dầm thấm đất, thông tuệ hơn người.',
+            'Thiên Hoàng Quý Trụ': 'Vốn là hậu duệ chi xa của hoàng thất, mấy đời trước gia nghiệp đã suy tàn. Ngươi trải qua bao phen long đong, thân cô thế cô lưu lạc đến ngoại bảo phái Thiên Sơn; tuy xuất thân bất phàm nhưng chưa từng khoe khoang, chỉ muốn dựa vào bản lĩnh để rạng danh môn mi.'
+        };
+        const CUSTOM_STATS_OPTIONS = {
+            'Thảo Mãng Chi Lộ': { stats: { '武学': 60, '学识': 15, '声望': 20, '金钱': 2500 } },
+            'Thi Thư Bàng Thân': { stats: { '武学': 15, '学识': 60, '声望': 20, '金钱': 2500 } },
+            'Giang Hồ Nhân Mạch': { stats: { '武学': 25, '学识': 25, '声望': 50, '金钱': 1500 } },
+            'Gia Để Ân Thực': { stats: { '武学': 30, '学识': 30, '声望': 25, '金钱': 4500 } },
+        };
+        const STEP_TITLES = { name: 'Đặt Tên Nhân Vật', difficulty: 'Chọn Độ Khó', origin: 'Chọn Xuất Thân', 'custom-origin': 'Tự Chọn Xuất Thân · Thiết Lập Chi Tiết', allocate: 'Phân Bổ Thiên Phú' };
+
+        const outPut = `
+<SLG_MODE>
+<MAIN_TEXT>
+Sáng sớm, ngươi đứng trước bậc đá từ ngoại bảo dẫn lên tổng đàn phái Thiên Sơn, tim đập thình thịch không ngừng. Hôm nay là ngày ngươi chính thức bái nhập phái Thiên Sơn — một thời khắc thần thánh đổi đời. Thế nhưng trong đầu ngươi lại thầm nghĩ: «Trời ạ, sao bậc đá lắm thế này, leo lên chẳng phải mệt chết mất sao?»|山门|07:30|none|none
+«Này! Ngươi còn ngẩn ra đó làm gì!» Một giọng nói thanh thúy kéo ngươi về thực tại. Trước mặt ngươi là một bóng dáng nhỏ nhắn đang chống nạnh — búi tóc song kế trắng bạc buộc chuông đỏ leng keng theo từng cử động. Nổi bật nhất là đôi tai hồ ly trắng muốt trên đỉnh đầu cùng chiếc đuôi lớn xù bông phía sau đang khẽ dựng lên vì mất kiên nhẫn. «Ta là Tiêu Bạch Hô! Phụ trách dẫn ngươi lên núi!» Nàng phồng má, đôi mắt tròn đỏ thẫm trừng nhìn ngươi, «Lát nữa leo núi nhớ theo cho sát, nếu leo không nổi thì ta chẳng đợi đâu đấy!» Nàng ngập ngừng một chút rồi lẩm bẩm khẽ: «...Dù bản thân ta cũng hay leo đến nửa đường là muốn khóc rồi.»|山门|07:40|萧白瑚:不满|none
+Ngươi vội gật đầu, bước theo sau vị tiểu sư muội chỉ cao tới ngực mình ấy, bắt đầu chặng đường leo núi dài đằng đẵng. Đường núi quanh co uốn lượn, hai bên cổ tùng chọc trời, thỉnh thoảng lại thấy thác nước trắng xóa đổ xuống từ vách đá như ngân hà đảo ngược, khí thế bàng bạc — rồi ngươi bắt gặp bên thác có một sư huynh đang đứng tiểu. Tiêu Bạch Hô vừa đi vừa líu lo: «Đây là Giải Kiếm Trì, khách lên núi bái phỏng đều phải tạm gửi binh khí ở đây; thuở xưa môn phái ta hưng thịnh, chỗ này chất không xuể...» Nàng đột nhiên hạ giọng: «Có điều giờ chẳng mấy ai tới nữa, trong hồ toàn nuôi rùa.» «Đằng kia là suối nước nóng, mùa đông cũng không đóng băng, các sư huynh sư tỷ thường tới đó...» «Tới đó làm gì?» «Ngâm chân chứ gì! Ngươi nghĩ đi đâu thế!»|山门|08:30|萧白瑚:微笑|none
+Bước qua Sơn Môn mây mù lượn lờ, trước mắt bỗng bừng sáng. Trên Diễn Võ Trường rộng lớn đã có không ít đệ tử đang luyện tập buổi sớm — gọi là luyện sớm, kỳ thực quá nửa đều đang lười biếng. «Ồ, chẳng phải tiểu bạch hồ của chúng ta đây sao?» Một giọng nam thanh niên vang lên. Ngươi ngẩng đầu nhìn, chỉ thấy một thanh niên vận tăng bào đen đang tựa lưng vào cột đá bên Diễn Võ Trường, dáng vẻ lười nhác đến mức tưởng chừng giây tiếp theo sẽ trượt thẳng xuống đất. Hắn có dung mạo còn tuấn mỹ hơn cả nữ tử, đôi mắt màu hổ phách mang theo ba phần ý cười bảy phần bỡn cợt, đôi tai sói xám rủ xuống uể oải.|演武场|09:00|呼延显:微笑|none
+«Sư huynh!» Tiêu Bạch Hô lập tức xù lông, đuôi hồ ly dựng thẳng đứng, «Muội đã nói bao nhiêu lần rồi, đừng gọi muội là 'tiểu' bạch hồ!» «Thiện tai thiện tai,» Hô Diên Hiển chắp tay trước ngực, khóe môi lại nhếch lên nụ cười đáng ăn đòn, «Phật viết: tướng do tâm sinh. Trong lòng tiểu sư muội có chữ 'tiểu', nên nghe gì cũng hóa 'tiểu'.» «Huynh——!» «A Di Đà Phật, nổi giận là không cao lên được đâu, cứ như bây giờ, mãi mãi phải kiễng chân mới đánh tới đầu gối ta đó~» «Ta đánh chết tên hòa thượng giả này!» Hô Diên Hiển nhẹ nhàng lách tránh cú vồ của Tiêu Bạch Hô, cười hì hì quay sang ngươi: «Ái chà, hóa ra là sư đệ mới nhập môn! A Di Đà Phật, tiểu tăng là Hô Diên Hiển, hổ thẹn giữ chức Đại sư huynh bản phái...»|演武场|09:10|萧白瑚:生气;呼延显:微笑|none
+Lời còn chưa dứt, một bóng dáng nhỏ bé từ trên trời giáng xuống. RẦM. Hô Diên Hiển bị đè sấp xuống đất. Người vừa đến đứng vững vàng trên lưng hắn, trông chỉ chừng mười bốn mười lăm tuổi, trên trán mọc một đôi sừng rồng xanh biếc tinh xảo. «Hô Diên Hiển,» giọng nàng non nớt nhưng mang theo uy nghiêm không thể nghi ngờ, «đừng dạy hư đệ tử mới đến.» «Vâng vâng vâng, Động Đình sư thúc dạy phải lắm~» Hô Diên Hiển úp mặt xuống đất, giọng ồm ồm, «Tiểu tăng lập tức tới Tàng Kinh Các chép kinh ngay đây~ Có thể cho tiểu tăng đứng dậy trước không?» «Chưa vội.» Động Đình Quân thản nhiên đáp, «Nằm thêm lát nữa, tự kiểm điểm đi.» Nàng nhẹ nhàng nhảy xuống khỏi lưng Hô Diên Hiển, quay người đánh giá ngươi: «Ngươi là tân đệ tử nhập môn hôm nay? Theo ta tới Nghị Sự Sảnh.» Tiêu Bạch Hô lẩm bẩm nhỏ: «Rõ ràng đều là trẻ con, sao Đại sư huynh chỉ khách khí với mỗi Động Đình Quân...» «Vì nàng ấy biết giẫm người, còn muội thì không.» Hô Diên Hiển dưới đất u uất đáp. «Ngươi nói gì cơ?» Động Đình Quân quay đầu, ánh mắt đầy nguy hiểm. «K-không có gì ạ!» Ba người đồng thanh.|演武场|09:20|洞庭君:严肃;呼延显:微笑|none
+Nghị Sự Sảnh trang nghiêm túc mục, thờ phụng bài vị các đời chưởng môn phái Thiên Sơn. Động Đình Quân đứng một bên, tuy phải khẽ kiễng mũi chân mới trông uy nghiêm thêm chút, nhưng vẻ mặt nghiêm túc của nàng khiến người ta không dám xem nhẹ — ít nhất là ngoài mặt không dám. Trong bụng ngươi lại thầm nghĩ: «Đáng yêu quá, muốn sờ thử sừng rồng ghê.» «Quỳ xuống, hành lễ với các đời chưởng môn.» Ngươi cung kính quỳ xuống, tam khấu cửu bái, đầu gối đau điếng. «Từ hôm nay trở đi, ngươi chính là đệ tử ngoại môn phái Thiên Sơn. Phải ghi nhớ môn quy, chăm chỉ tu luyện võ học, hành hiệp trượng nghĩa...» Động Đình Quân nghiêm trang huấn thị, còn ngươi nghiêm trang thất thần.|议事厅|10:00|洞庭君:严肃|none
+Đúng lúc ấy—— «RẦM!» Cửa lớn Nghị Sự Sảnh bị ai đó đá tung một cước. «Tỷ ơi~ muội tới tìm——» Một thiếu nữ hoạt bát xông vào như cơn lốc, thấy ngươi đang quỳ trên đất liền sáng rực mắt: «Ủa ủa ủa? Chẳng phải {{user}} đây sao!» Ngươi kinh ngạc nhìn thiếu nữ trước mặt — gương mặt xinh đẹp ấy ngươi quá đỗi quen thuộc. Chính là Tiền Đường Quân, oan gia thuở nhỏ của ngươi! Nói chính xác là kẻ chuyên bày trò hố ngươi từ bé! «Ha ha ha ha!» Tiền Đường Quân cười nghiêng ngả, «Cuối cùng ngươi cũng leo được lên núi rồi à! Ta còn tưởng ngươi khóc nhè ở chân núi cơ đấy!»|议事厅|10:30|钱塘君:大笑;洞庭君:不满|none
+«Tiền Đường Quân,» Động Đình Quân cau mày, «ta đang làm lễ nhập môn.» «Ối giời tỷ ơi~» Tiền Đường Quân xuề xòa bước tới, vỗ mạnh một cái lên vai ngươi suýt ép ngươi sấp mặt xuống đất, «Nghi thức chẳng phải sắp xong rồi sao! Với lại đây là tiểu đệ theo đuôi muội từ bé đấy!» «Ai là kẻ theo đuôi của nàng hả!» «Ơ? Chẳng phải sao?» Nàng chớp mắt, cười gian xảo ghé sát tai ngươi: «Hồi nhỏ ai khóc lóc đòi đi chơi cùng ta? Ai bị ta lừa đi trộm gà bắt chó? Ai——» «Im miệng!» «Ha ha ha! Giờ ta nhập môn trước, ngươi phải gọi ta một tiếng sư tỷ nhé~» Nàng cười càng khoái chí, «Nào nào nào, gọi thử một tiếng nghe xem?» «Ta...» «Mau lên mau lên!» Nụ cười của nàng bỗng trở nên 'nguy hiểm', «Không gọi thì ta kể chuyện hồi nhỏ ngươi đái dầm cho cả phái nghe đấy nhé~» «Ta không có!» «Còn chuyện ngươi nhìn lén bà góa tắm——» «Sư tỷ!» Ngươi lập tức đổi giọng, «Sư tỷ hảo! Sư tỷ vạn tuế!» «Thế mới phải chứ~» Tiền Đường Quân hài lòng xoa đầu ngươi chẳng khác nào vuốt ve cún con.|议事厅|10:40|钱塘君:得意;洞庭君:不满|none
+«Tiền Đường Quân!» Động Đình Quân rốt cuộc hết chịu nổi. «Được rồi được rồi, muội đưa tân sư đệ đi làm quen hoàn cảnh ngay đây!» Tiền Đường Quân túm lấy ngươi kéo chạy tuột ra ngoài, sức lực lớn đến dọa người, «Đi nào! Sư tỷ dẫn ngươi ra Hậu Sơn chơi! Ở đó vui lắm, có một vách đá sâu ơi là sâu!» «Khoan đã, vách đá gì cơ——» «Đẩy người xuống dưới chơi vui lắm!» «Cứu mạng với!» Cứ thế, ngươi còn chưa kịp tiêu hóa sự thật mình đã trở thành đệ tử Thiên Sơn thì đã bị ác bá thuở nhỏ lôi tuột khỏi Nghị Sự Sảnh. Phía sau vang lên tiếng thở dài bất đắc dĩ của Động Đình Quân. Giọng Tiêu Bạch Hô tức tối vọng lại từ xa: «Này——! Dẫn tân sư đệ tham quan rõ ràng là việc của ta! Tiền Đường Quân đồ ăn cướp——» «Ta mặc kệ ta mặc kệ!» «Trả lại cho ta——» «Không trả!» «Hai người đừng giành nữa được không,» ngươi kẹp ở giữa, dở khóc dở cười......|后山|11:00|钱塘君:兴奋;萧白瑚:生气|none
+</MAIN_TEXT>
+
+<SUMMARY>
+{{user}} chính thức bái sư nhập môn phái Thiên Sơn. Sư muội Tiêu Bạch Hô phụ trách tiếp dẫn trên đường lên núi đã giới thiệu tình cảnh môn phái — từng hiển hách một thời nhưng nay đã sa sút. Qua Sơn Môn tới Diễn Võ Trường, ngươi gặp đại sư huynh Hô Diên Hiển đang trêu chọc chiều cao của Tiêu Bạch Hô. Tiếp đó trưởng lão Động Đình Quân xuất hiện và dẫn {{user}} vào Nghị Sự Sảnh cử hành lễ nhập môn. Nghi thức chưa dứt thì Tiền Đường Quân bất ngờ xông vào, cậy mình nhập môn trước ép {{user}} gọi bằng sư tỷ rồi giành đưa {{user}} đi tham quan Hậu Sơn.
+</SUMMARY>
+
+<SIDE_NOTE>
+{
+"时间": "11:00",
+"用户": {
+    "位置变动": "后山"
+},
+"当前NPC": {
+    "呼延显": {
+        "好感变化": "上升",
+        "位置变动": "藏经阁"
+    },
+    "萧白瑚": {
+        "好感变化": "上升",
+        "位置变动": "议事厅"
+    },
+    "洞庭君": {
+        "好感变化": "不变",
+        "位置变动": "议事厅"
+    },
+    "钱塘君": {
+        "好感变化": "大幅上升",
+        "位置变动": "后山"
+    }
+},
+"剧情基调": {
+    "基调归类": "平淡",
+    "置信度": "0.60",
+    "判定依据": "Mở đầu cốt truyện, bầu không khí nhìn chung ôn hòa, chưa có tình tiết căng thẳng hay xung đột rõ rệt."
+}
+}
+</SIDE_NOTE>
+
+</SLG_MODE>`;
+
+        const state = {
+            step: 'name',
+            playerName: '',
+            difficulty: null,
+            origin: null,
+            talents: { "根骨": 25, "悟性": 25, "心性": 25, "魅力": 25 },
+            remaining: 0,
+            customDesc: '',
+            customStatsKey: null
+        };
+
+        async function initGame() {
+            // 开局页也需要读取已保存的主/副 API；否则刷新后弹窗只显示默认空配置。
+            if (typeof apiService !== 'undefined') apiService.loadConfig();
+            try {                // Phase 2.2：初始化存储服务（IDB + 缓存）
+                if (typeof storageService !== 'undefined' && storageService.init) {
+                    await storageService.init();
+                }                // 兜底：部分环境未预置 _originalRenderer，避免 getCurrentRenderer 读取报错
+                if (!window._originalRenderer) {
+                    window._originalRenderer = {
+                        hasSTscript: typeof window.STscript === 'function',
+                        hasTriggerSlash: typeof window.triggerSlash === 'function'
+                    };
+                }
+                console.log('[StartScreen] env', {
+                    hasSTscript: typeof window.STscript === 'function',
+                    hasTriggerSlash: typeof window.triggerSlash === 'function',
+                    _originalRenderer: window._originalRenderer,
+                    inRender: (typeof isInRenderEnvironment === 'function') ? isInRenderEnvironment() : null,
+                    hasRenderFunc: (typeof getRenderFunction === 'function') ? !!getRenderFunction() : null
+                });
+                if (typeof loadOrInitGameData === 'function') {
+                    await loadOrInitGameData();
+                    console.log('[StartScreen] after loadOrInit', { gameData: window.gameData, playerTalents: window.playerTalents, difficulty: window.difficulty });
+                }
+            } catch (e) { console.warn('初始化 GameData 失败，使用默认值', e); }
+        }
+
+        function openModal() {
+            menu.classList.add('hidden');
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            if (btnBack) btnBack.classList.remove('hidden');
+            state.step = 'name';
+            renderStep();
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+            menu.classList.remove('hidden');
+        }
+
+        function renderStep() {
+            btnConfirm.classList.add('hidden');
+            btnNext.classList.remove('hidden');
+            btnBack.disabled = (state.step === 'name');
+            if (modalHeader && STEP_TITLES[state.step]) {
+                modalHeader.textContent = STEP_TITLES[state.step];
+            }
+            if (state.step === 'name') return renderName();
+            if (state.step === 'difficulty') return renderDifficulty();
+            if (state.step === 'origin') return renderOrigin();
+            if (state.step === 'custom-origin') return renderCustomOrigin();
+            if (state.step === 'allocate') return renderAllocate();
+        }
+
+        function renderName() {
+            btnNext.textContent = 'Tiếp Theo';
+            btnNext.disabled = !state.playerName.trim();
+            modalBody.innerHTML = `
+                <div class="name-wrap">
+                    <div class="name-label">Đặt một danh xưng cho nhân vật của ngươi</div>
+                    <input class="name-input" type="text" maxlength="16" placeholder="Nhập danh xưng nhân vật" value="${state.playerName.replace(/"/g, '&quot;')}" autofocus />
+                    <div class="name-hint">1–16 ký tự</div>
+                </div>
+            `;
+            var nameInput = modalBody.querySelector('.name-input');
+            nameInput.addEventListener('input', function() {
+                state.playerName = this.value;
+                btnNext.disabled = !this.value.trim();
+            });
+            nameInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && this.value.trim()) {
+                    btnNext.click();
+                }
+            });
+            setTimeout(function() { nameInput.focus(); }, 50);
+        }
+
+        function renderDifficulty() {
+            btnNext.textContent = 'Tiếp Theo';
+            btnNext.disabled = !state.difficulty;
+            modalBody.innerHTML = `
+                <div class="diff-list">
+                    ${['Dễ','Bình Thường','Khó'].map(name => `
+                        <button class="choice-btn" data-diff="${name}">
+                            <div class="choice-title">${name}</div>
+                            <div class="choice-desc">Điểm thiên phú khả dụng: ${DIFF_POINTS[name]} điểm</div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            modalBody.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.difficulty = e.currentTarget.getAttribute('data-diff');
+                    try { if (window.gameData) window.gameData.difficulty = DIFF_CODE[state.difficulty] || state.difficulty; } catch(_){ }
+                    renderSelected(modalBody, e.currentTarget);
+                    btnNext.disabled = false;
+                });
+            });
+        }
+
+        function renderOrigin() {
+            btnNext.textContent = 'Tiếp Theo';
+            modalBody.innerHTML = `
+                <div class="grid-select">
+                    ${Object.entries(ORIGIN_PRESETS).map(([name]) => `
+                        <button class="choice-btn" data-origin="${name}">
+                            <div class="choice-title">${name}</div>
+                            <div class="choice-desc">${ORIGIN_INTROS[name] || ''}</div>
+                        </button>
+                    `).join('')}
+                    <button class="choice-btn" data-origin="custom" style="grid-column: 1 / -1">
+                        <div class="choice-title">Tự Chọn Xuất Thân</div>
+                        <div class="choice-desc">Tự viết lai lịch xuất thân của riêng ngươi, phân bổ thiên phú từ con số không.</div>
+                    </button>
+                </div>
+            `;
+            modalBody.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const origin = e.currentTarget.getAttribute('data-origin');
+                    state.origin = origin;
+                    if (origin === 'custom') {
+                        state.userBackground = 'E';
+                        state.talents = { '根骨': 10, '悟性': 10, '心性': 10, '魅力': 10 };
+                        state.baseTalents = { '根骨': 10, '悟性': 10, '心性': 10, '魅力': 10 };
+                        state.stats = null;
+                        state.inventory = {};
+                        try {
+                            if (typeof userBackground !== 'undefined') userBackground = 'E';
+                            if (window.gameData) window.gameData.userBackground = 'E';
+                        } catch(_){ }
+                    } else {
+                        state.talents = { ...ORIGIN_PRESETS[origin] };
+                        state.baseTalents = { ...ORIGIN_PRESETS[origin] };
+                        state.stats = { ...ORIGIN_STATS[origin] };
+                        state.inventory = { ...ORIGIN_INVENTORY[origin] };
+                        const bgMap = { 'Nông Gia Tử Đệ': 'A', 'Phủ Binh Quân Hộ': 'B', 'Kinh Sử Truyền Gia': 'C', 'Thiên Hoàng Quý Trụ': 'D' };
+                        state.userBackground = bgMap[origin] || 'A';
+                        try {
+                            if (typeof playerTalents !== 'undefined') playerTalents = { ...state.talents };
+                            if (window.gameData) window.gameData.playerTalents = { ...state.talents };
+                            if (typeof playerStats !== 'undefined') playerStats = { ...state.stats };
+                            if (window.gameData) window.gameData.playerStats = { ...state.stats };
+                            if (typeof inventory !== 'undefined') inventory = { ...state.inventory };
+                            if (window.gameData) window.gameData.inventory = { ...state.inventory };
+                            if (typeof userBackground !== 'undefined') userBackground = state.userBackground;
+                            if (window.gameData) window.gameData.userBackground = state.userBackground;
+                        } catch(_){ }
+                    }
+                    console.log('[StartScreen] origin selected', origin, state.talents);
+                    renderSelected(modalBody, e.currentTarget);
+                });
+            });
+        }
+
+        function renderCustomOrigin() {
+            btnNext.textContent = 'Tiếp Theo';
+            const _checkNext = () => {
+                const descOk = state.customDesc && state.customDesc.trim().length >= 5;
+                const statsOk = !!state.customStatsKey;
+                btnNext.disabled = !(descOk && statsOk);
+            };
+            _checkNext();
+            const statLabel = (k) => (typeof getStatLabelVI === 'function' ? getStatLabelVI(k) : k);
+            modalBody.innerHTML = `
+                <div class="custom-origin-wrap">
+                    <div>
+                        <div class="origin-section-label">Mô Tả Lai Lịch Xuất Thân <span style="font-size:0.8em;opacity:0.55;font-family:'Be Vietnam Pro','Segoe UI',sans-serif">（Bắt buộc, 5–150 ký tự）</span></div>
+                        <textarea class="origin-desc-textarea" maxlength="150"
+                            placeholder="Mô tả lai lịch xuất thân nhân vật để AI tham khảo khi dẫn chuyện. Ví dụ: Xuất thân thế gia giang hồ, phụ thân thuở trẻ du ngoạn Tây Vực, định cư tại vùng Đôn Hoàng...">${state.customDesc || ''}</textarea>
+                        <div class="origin-desc-count">${(state.customDesc || '').length} / 150</div>
+                    </div>
+                    <div>
+                        <div class="origin-section-label">Tài Sản Khởi Đầu</div>
+                        <div class="diff-list" id="custom-stats-list">
+                            ${Object.entries(CUSTOM_STATS_OPTIONS).map(([key, opt]) => `
+                                <button class="choice-btn" data-stats-key="${key}">
+                                    <div class="choice-title">${key}</div>
+                                    <div class="choice-desc">${statLabel('武学')} ${opt.stats['武学']} · ${statLabel('学识')} ${opt.stats['学识']} · ${statLabel('声望')} ${opt.stats['声望']} · ${statLabel('金钱')} ${opt.stats['金钱']}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            const textarea = modalBody.querySelector('.origin-desc-textarea');
+            const countEl = modalBody.querySelector('.origin-desc-count');
+            textarea.addEventListener('input', function() {
+                state.customDesc = this.value;
+                countEl.textContent = this.value.length + ' / 150';
+                _checkNext();
+            });
+            setTimeout(() => textarea.focus(), 50);
+            const statsList = document.getElementById('custom-stats-list');
+            statsList.querySelectorAll('.choice-btn').forEach(btn => {
+                if (btn.getAttribute('data-stats-key') === state.customStatsKey) {
+                    renderSelected(statsList, btn);
+                }
+                btn.addEventListener('click', (e) => {
+                    const key = e.currentTarget.getAttribute('data-stats-key');
+                    state.customStatsKey = key;
+                    state.stats = { ...CUSTOM_STATS_OPTIONS[key].stats };
+                    state.inventory = {};
+                    renderSelected(statsList, e.currentTarget);
+                    _checkNext();
+                });
+            });
+        }
+
+        function renderAllocate() {
+            btnNext.classList.add('hidden');
+            btnConfirm.classList.remove('hidden');
+            const points = (DIFF_POINTS[state.difficulty] || 40) + (state.origin === 'custom' ? 40 : 0);
+            // 初次进入时，若还未设置剩余点，则按难度赋值
+            if (typeof state._initAlloc === 'undefined') {
+                state.remaining = points;
+                state._initAlloc = true;
+            }
+            const statLabel = (k) => (typeof getStatLabelVI === 'function' ? getStatLabelVI(k) : k);
+            modalBody.innerHTML = `
+                <div class="alloc-wrap">
+                    ${['根骨','悟性','心性','魅力'].map(name => `
+                        <div class="alloc-row" data-name="${name}">
+                            <div class="alloc-name">${statLabel(name)}</div>
+                            <div class="alloc-value" data-val>${state.talents[name]}</div>
+                            <div class="alloc-ops">
+                                <button type="button" data-op="-">-</button>
+                                <button type="button" data-op="+">+</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="alloc-remaining">Điểm thiên phú khả dụng: <span id="remain">${state.remaining}</span></div>
+                </div>
+            `;
+            modalBody.querySelectorAll('.alloc-row .alloc-ops button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const row = e.currentTarget.closest('.alloc-row');
+                    const name = row.getAttribute('data-name');
+                    const op = e.currentTarget.getAttribute('data-op');
+                    const baseMin = (state.baseTalents && typeof state.baseTalents[name] === 'number') ? state.baseTalents[name] : 0;
+                    if (op === '+') {
+                        if (state.remaining <= 0) return;
+                        if (state.talents[name] >= 70) return; // 上限70
+                        state.talents[name] += 1;
+                        state.remaining -= 1;
+                    } else if (op === '-') {
+                        if (state.talents[name] <= baseMin) return; // 不低于出身基础
+                        state.talents[name] -= 1;
+                        state.remaining += 1;
+                    }
+                    row.querySelector('[data-val]').textContent = state.talents[name];
+                    $('#remain').textContent = state.remaining;
+                    try {
+                        if (typeof playerTalents !== 'undefined') playerTalents = { ...state.talents };
+                        if (window.gameData) window.gameData.playerTalents = { ...state.talents };
+                    } catch(_){ }
+                    console.log('[StartScreen] alloc change', name, state.talents[name], 'remain', state.remaining);
+                });
+            });
+        }
+
+        function renderSelected(root, targetBtn) {
+            root.querySelectorAll('.choice-btn').forEach(x => x.style.outline = 'none');
+            targetBtn.style.outline = '2px solid rgba(255,255,255,0.55)';
+            targetBtn.style.outlineOffset = '2px';
+        }
+
+        // 事件
+        document.querySelector('[data-action="new"]').addEventListener('click', openModal);
+        document.querySelector('[data-action="load"]').addEventListener('click', async () => {
+            // 独立模式：显示存档列表弹窗
+            if (typeof getRenderFunction === 'function' && !getRenderFunction()) {
+                showLoadSaveModal();
+                return;
+            }
+            // ST 模式：读档功能
+            if (typeof isInRenderEnvironment === 'function' && isInRenderEnvironment()) {
+                const renderFunc = (typeof getRenderFunction === 'function') ? getRenderFunction() : null;
+                if (renderFunc) {
+                    try {
+                        await renderFunc('/chat-manager');
+                    } catch (error) {
+                        alert('Không thể mở trình quản lý hội thoại');
+                    }
+                }
+            } else {
+                alert('Môi trường hiện tại không hỗ trợ tính năng đọc bản lưu');
+            }
+        });
+        document.querySelector('[data-action="difficulty"]').addEventListener('click', () => {
+            // 打开武林快报弹窗
+            showBulletinModal();
+        });
+        document.querySelector('[data-action="apiconfig"]').addEventListener('click', () => {
+            if (typeof showConfigModal === 'function') {
+                menu.classList.add('hidden');
+                const _origClose = window.closeConfigModal;
+                window.closeConfigModal = function() {
+                    menu.classList.remove('hidden');
+                    window.closeConfigModal = _origClose;
+                    if (_origClose) _origClose();
+                };
+                showConfigModal();
+            } else {
+                alert('Mô-đun cấu hình API chưa được tải');
+            }
+        });
+        // BGM播放：仅在初始未进入创建/快报弹窗时自动播放
+        const bgmEl = document.getElementById('bgm');
+        const isCreationFlowOpen = () => !!(modal && modal.classList.contains('show'));
+        function ensureBgm() {
+            if (!bgmEl) return;
+            if (isCreationFlowOpen()) return; // 弹窗已打开时不播放
+            if (!bgmEl.paused) return;
+            bgmEl.play().catch(() => {
+                // 自动播放被策略拦截则忽略（不在交互时补播）
+            });
+        }
+        // 页面加载：尝试立即播放（仅初始状态）
+        ensureBgm();
+        // 媒体就绪事件再次尝试（仍受弹窗状态约束）
+        if (bgmEl) {
+            ['loadedmetadata','loadeddata','canplay','canplaythrough'].forEach(evt => {
+                bgmEl.addEventListener(evt, () => { if (!isCreationFlowOpen() && bgmEl.paused) bgmEl.play().catch(()=>{}); }, { once: true });
+            });
+        }
+        // 页面从后台切回前台时尝试（仅初始状态）
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !isCreationFlowOpen() && bgmEl && bgmEl.paused) bgmEl.play().catch(()=>{});
+        });
+
+        // 菜单选中状态管理：默认“新的旅程”为选中
+        function setSelectedMenu(btn) {
+            menuButtons.forEach(b => b.setAttribute('aria-selected', 'false'));
+            if (btn) btn.setAttribute('aria-selected', 'true');
+        }
+        setSelectedMenu(document.querySelector('.menu-btn[data-action="new"]'));
+        menuButtons.forEach(b => b.addEventListener('click', () => setSelectedMenu(b)));
+
+        btnCancel.addEventListener('click', closeModal);
+        btnBack.addEventListener('click', () => {
+            if (state.step === 'difficulty') state.step = 'name';
+            else if (state.step === 'origin') state.step = 'difficulty';
+            else if (state.step === 'custom-origin') state.step = 'origin';
+            else if (state.step === 'allocate') state.step = (state.origin === 'custom') ? 'custom-origin' : 'origin';
+            renderStep();
+        });
+        btnNext.addEventListener('click', () => {
+            if (state.step === 'name') {
+                if (!state.playerName.trim()) return;
+                state.step = 'difficulty';
+            } else if (state.step === 'difficulty') {
+                if (!state.difficulty) return;
+                state.remaining = DIFF_POINTS[state.difficulty] || 40;
+                state.step = 'origin';
+            } else if (state.step === 'origin') {
+                if (!state.origin) return;
+                state._initAlloc = undefined;
+                if (state.origin === 'custom') {
+                    state.step = 'custom-origin';
+                } else {
+                    state.step = 'allocate';
+                }
+            } else if (state.step === 'custom-origin') {
+                const descOk = state.customDesc && state.customDesc.trim().length >= 5;
+                if (!descOk || !state.customStatsKey) return;
+                state._initAlloc = undefined;
+                state.step = 'allocate';
+            }
+            renderStep();
+        });
+        btnConfirm.addEventListener('click', async () => {
+            try {
+                const code = DIFF_CODE[state.difficulty] || 'normal';
+                // ★ 新游戏：先重置 gameData 为干净默认值，避免上一局数据残留
+                if (typeof defaultGameData !== 'undefined') {
+                    window.gameData = structuredClone(defaultGameData);
+                }
+                // 先更新运行时全局变量（注意：这些是以 let 声明的全局，不在 window 上）
+                if (typeof difficulty !== 'undefined') difficulty = code;
+                if (typeof playerTalents !== 'undefined') playerTalents = { ...state.talents };
+                if (typeof playerStats !== 'undefined') playerStats = { ...state.stats };
+                if (typeof userBackground !== 'undefined') userBackground = state.userBackground || 'A';
+                if (typeof inventory !== 'undefined') inventory = { ...(state.inventory || {}) };
+                // 同步到 gameData
+                if (window.gameData) {
+                    window.gameData.playerName = state.playerName.trim() || 'Thiếu Hiệp';
+                    window.gameData.difficulty = code;
+                    window.gameData.playerTalents = { ...state.talents };
+                    window.gameData.playerStats = { ...state.stats };
+                    window.gameData.userBackground = state.userBackground || 'A';
+                    window.gameData.userOriginDesc = state.customDesc || '';
+                    window.gameData.inventory = { ...(state.inventory || {}) };
+                }
+                if (typeof syncGameDataFromVariables === 'function') {
+                    syncGameDataFromVariables();
+                }
+                console.log('[StartScreen] confirm', { code, talents: state.talents });
+                if (typeof saveGameData === 'function') {
+                    await saveGameData();
+                    console.log('[StartScreen] saveGameData done');
+                }
+            } catch (e) { console.warn('Lưu thất bại', e); }
+            // 在渲染环境中直接把开场白发送到下一层
+            try {
+                // 停止背景音乐
+                try { const bgm = document.getElementById('bgm'); if (bgm) { bgm.pause(); bgm.currentTime = 0; } } catch(_){}
+
+                // === 独立模式：写入数据并跳转 index.html ===
+                if (typeof getRenderFunction === 'function' && !getRenderFunction()) {
+                    // 清空旧数据（防止残留）——仍写 localStorage 作为非 file:// 环境的备份
+                    if (typeof storageService !== 'undefined') {
+                        storageService.clearUIConversation();
+                        if (typeof summaryHistoryService !== 'undefined') {
+                            summaryHistoryService.clear();
+                        }
+                        storageService.saveAppState({ gameData: window.gameData });
+                        if (typeof responseParser !== 'undefined') {
+                            var finalName = state.playerName.trim() || 'Thiếu Hiệp';
+                            var finalOutPut = outPut.replace(/\{\{user\}\}/g, finalName);
+                            var parsed = responseParser.run(finalOutPut);
+                            storageService.appendUIConversation({
+                                id: 'opening_' + Date.now(),
+                                role: 'assistant',
+                                content: parsed.mainText,
+                                kind: 'opening',
+                                createdAt: Date.now()
+                            });
+                            if (parsed.summaries && Array.isArray(parsed.summaries) && parsed.summaries.length > 0 && typeof summaryHistoryService !== 'undefined') {
+                                // 开场白摘要标记为 special_event，保护其不被重生成回滚
+                                summaryHistoryService.append(parsed.summaries, 'special_event');
+                            }
+                        }
+                    }
+                    // 通过 URL 参数传递意图和创建数据（file:// 下 localStorage 跨页不可用）
+                    var creationPayload = {
+                        n: state.playerName.trim() || 'Thiếu Hiệp',
+                        d: DIFF_CODE[state.difficulty] || 'normal',
+                        t: state.talents,
+                        s: state.stats,
+                        bg: state.userBackground || 'A',
+                        inv: state.inventory || {},
+                        od: state.customDesc || ''
+                    };
+                    try { localStorage.setItem('jxz_launchIntent', 'newGame'); } catch(_){}
+                    location.href = 'index.html?intent=newGame&creation=' + encodeURIComponent(JSON.stringify(creationPayload));
+                    return;
+                }
+
+                // === ST 模式：保留原有逻辑 ===
+                if (typeof isInRenderEnvironment === 'function' && isInRenderEnvironment()) {
+                    const renderFunc = (typeof getRenderFunction === 'function') ? getRenderFunction() : null;
+                    if (renderFunc) {
+                        var stName = state.playerName.trim() || 'Thiếu Hiệp';
+                        var stOutPut = outPut.replace(/\{\{user\}\}/g, stName);
+                        const safeOut = stOutPut.replace(/`/g, '\\`');
+                        await renderFunc(`/sendas name={{char}} at={{lastMessageId}}+1 ${safeOut}`);
+                    }
+                }
+            } catch (e) { console.warn('Gửi lời mở đầu thất bại', e); }
+        });
+
+        // 独立模式：存档列表弹窗
+        function showLoadSaveModal() {
+            menu.classList.add('hidden');
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            if (modalHeader) modalHeader.textContent = 'Trọng Tục Tiền Duyên · Chọn Bản Lưu';
+            btnNext.classList.add('hidden');
+            btnConfirm.classList.add('hidden');
+            btnBack.classList.remove('hidden');
+            btnBack.disabled = false;
+
+            var saves = (typeof storageService !== 'undefined') ? storageService.listSaves() : [];
+            var html = '<div class="diff-list">';
+
+            if (!saves || saves.length === 0) {
+                html += '<div style="text-align:center;opacity:0.7;padding:20px 0">Chưa có bản lưu nào</div>';
+            } else {
+                for (var i = saves.length - 1; i >= 0; i--) {
+                    var s = saves[i];
+                    var dateStr = s.createdAt ? new Date(s.createdAt).toLocaleString() : '';
+                    html += '<button class="choice-btn" data-save-id="' + s.id + '">' +
+                        '<div class="choice-title">' + (s.saveName || 'Bản lưu chưa đặt tên') + '</div>' +
+                        '<div class="choice-desc">' + dateStr + '</div>' +
+                    '</button>';
+                }
+            }
+
+            html += '<button class="choice-btn" id="btn-import-save-start">' +
+                '<div class="choice-title">Nhập Bản Lưu</div>' +
+                '<div class="choice-desc">Khôi phục từ tệp JSON</div>' +
+            '</button>';
+            html += '<button class="choice-btn" id="btn-import-st-save-start">' +
+                '<div class="choice-title">Nhập Bản Lưu SillyTavern</div>' +
+                '<div class="choice-desc">Chuyển đổi và nhập từ tệp .jsonl</div>' +
+            '</button>';
+            html += '</div>';
+            modalBody.innerHTML = html;
+
+            // 绑定存档选择事件
+            modalBody.querySelectorAll('[data-save-id]').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var saveId = this.getAttribute('data-save-id');
+                    try { var bgm = document.getElementById('bgm'); if (bgm) { bgm.pause(); bgm.currentTime = 0; } } catch(_){}
+                    try { localStorage.setItem('jxz_launchIntent', 'loadSave'); localStorage.setItem('jxz_loadSaveId', saveId); } catch(_){}
+                    location.href = 'index.html?intent=loadSave&saveId=' + encodeURIComponent(saveId);
+                });
+            });
+
+            // 绑定导入存档事件
+            var btnImport = document.getElementById('btn-import-save-start');
+            if (btnImport) {
+                btnImport.addEventListener('click', function() {
+                    var input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = '.json';
+                    input.addEventListener('change', function() {
+                        if (!input.files || !input.files[0]) return;
+                        if (typeof storageService === 'undefined') { alert('Dịch vụ lưu trữ không khả dụng'); return; }
+                        storageService.importSaveFromJson(input.files[0]).then(function(payload) {
+                            // 直接导入完整存档 payload
+                            var id = storageService.importSavePayload(payload);
+                            try { var bgm = document.getElementById('bgm'); if (bgm) { bgm.pause(); bgm.currentTime = 0; } } catch(_){}
+                            try { localStorage.setItem('jxz_launchIntent', 'loadSave'); localStorage.setItem('jxz_loadSaveId', id); } catch(_){}
+                            location.href = 'index.html?intent=loadSave&saveId=' + encodeURIComponent(id);
+                        }).catch(function(err) {
+                            alert('Nhập thất bại: ' + err.message);
+                        });
+                    });
+                    input.click();
+                });
+            }
+
+            // 绑定 ST 存档导入事件
+            var btnImportST = document.getElementById('btn-import-st-save-start');
+            if (btnImportST) {
+                btnImportST.addEventListener('click', function() {
+                    var input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = '.jsonl';
+                    input.addEventListener('change', function() {
+                        if (!input.files || !input.files[0]) return;
+                        if (typeof storageService === 'undefined') { alert('Dịch vụ lưu trữ không khả dụng'); return; }
+                        if (typeof convertSTJsonl !== 'function') { alert('Mô-đun chuyển đổi ST chưa được tải, vui lòng tải lại trang và thử lại'); return; }
+                        var reader = new FileReader();
+                        reader.onload = function(ev) {
+                            var result = convertSTJsonl(ev.target.result);
+                            if (!result.success) { alert('Chuyển đổi thất bại: ' + result.error); return; }
+                            if (result.warnings && result.warnings.length > 0) console.warn('[ImportST]', result.warnings.join('; '));
+                            try {
+                                var id = storageService.importSavePayload(result.payload);
+                                var warnText = result.warnings && result.warnings.length > 0 ? '\nLưu ý: ' + result.warnings.join('; ') : '';
+                                alert('Nhập bản lưu ST thành công!\nTên bản lưu: ' + result.saveName + warnText + '\nChuẩn bị tiến vào giang hồ...');
+                                try { var bgm = document.getElementById('bgm'); if (bgm) { bgm.pause(); bgm.currentTime = 0; } } catch(_){}
+                                try { localStorage.setItem('jxz_launchIntent', 'loadSave'); localStorage.setItem('jxz_loadSaveId', id); } catch(_){}
+                                location.href = 'index.html?intent=loadSave&saveId=' + encodeURIComponent(id);
+                            } catch(err) {
+                                alert('Nhập thất bại: ' + err.message);
+                            }
+                        };
+                        reader.readAsText(input.files[0], 'utf-8');
+                    });
+                    input.click();
+                });
+            }
+        }
+
+        // 武林快报弹窗（更新/反馈）
+        function showBulletinModal() {
+            menu.classList.add('hidden');
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            if (modalHeader) modalHeader.textContent = 'Võ Lâm Khoái Báo';
+            btnNext.classList.add('hidden');
+            btnConfirm.classList.add('hidden');
+            btnBack.disabled = false;
+            if (btnBack) btnBack.classList.add('hidden');
+            modalBody.innerHTML = `
+                <div class="diff-list">
+                    <button class="choice-btn" id="btn-news">
+                        <div class="choice-title">Cập Nhật Trò Chơi</div>
+                        <div class="choice-desc">Xem nhật ký phiên bản và hướng dẫn</div>
+                    </button>
+                    <button class="choice-btn" id="btn-feedback">
+                        <div class="choice-title">Phản Hồi Lỗi</div>
+                        <div class="choice-desc">Tham gia thảo luận và báo cáo vấn đề</div>
+                    </button>
+                </div>
+            `;
+            const openInNew = (url) => { try { window.open(url, '_blank'); } catch(_) { location.href = url; } };
+            document.getElementById('btn-news').addEventListener('click', () => openInNew('https://rentry.org/Himekaidou_Hatate'));
+            document.getElementById('btn-feedback').addEventListener('click', () => openInNew('https://discord.com/channels/1134557553011998840/1396776357857333349'));
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', initGame, { once: true });
+    })();
+    </script>
+    <script src="module/button-sfx.js"></script>
+</body>
+</html>
+
+

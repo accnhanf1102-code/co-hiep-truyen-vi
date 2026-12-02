@@ -1,0 +1,30 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} tới Hỏa Phòng làm tạp vụ.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn tới Hỏa Phòng làm tạp vụ.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Địa điểm: Miêu tả cảnh tượng bếp núc, khói lửa và không khí bận rộn của Hỏa Phòng.
+      - NPC tại chỗ: Căn cứ thông tin các NPC đang có mặt để lồng ghép họ vào truyện một cách tự nhiên; ngoài ra khuyến khích linh hoạt sáng tạo thêm nhân vật qua đường hợp lý khi cần như "Người qua đường Giáp", "Ngoại môn đệ tử Ất", "Môn khách Thiên Sơn Phái Bính", v.v.
+      - Quá trình làm tạp vụ: Miêu tả cụ thể các công việc của {{user}} như rửa bát, thái rau, nhóm lửa, nấu nướng, khuân vác, v.v.
+  Kết quả lựa chọn:
+    Khái quát: Kết quả sự kiện không nhất thiết lúc nào cũng thuận lợi, có thể thành công cũng có thể thất bại; cần căn cứ sát thực vào kết quả lựa chọn (Đại Thành Công, Thành Công, Bình Thường, Thất Bại, Đại Thất Bại — tổng cộng năm mức kết quả) để sắp xếp diễn biến hợp lý, tự nhiên.
+    Khuynh hướng diễn biến theo từng kết quả:
+      - Đại Thành Công: Nhận được phần thưởng hậu hĩnh / được khen ngợi hết lời / học được món ăn bí truyền / v.v.
+      - Thành Công: Hoàn thành nhiệm vụ / nhận được thù lao / được công nhận / học thêm kỹ xảo nấu nướng / v.v.
+      - Bình Thường: Tuần tự làm tròn bổn phận / hoàn thành việc cơ bản / trôi qua êm ả / v.v.
+      - Thất Bại: Sai sót bị quở trách / làm vỡ bát đĩa dụng cụ / bị bỏng hoặc đứt tay / bị chê trách / v.v.
+      - Đại Thất Bại: Gây ra tai họa / ngộ độc thực phẩm / bị đuổi khỏi Hỏa Phòng / gây náo loạn một phen / v.v.
+  Cấu trúc cốt truyện:
+    Khái quát: Viết thành một sự kiện hoàn chỉnh gồm Khởi – Thừa – Chuyển – Hợp, tựa như một tiểu truyện độc lập, có đầu có cuối, không bỏ lửng.
+    Giới thiệu từng phần:
+      - Khởi: Tiếp nối mạch truyện trước để chuyển cảnh và dẫn dắt động cơ làm tạp vụ.
+      - Thừa: Miêu tả quá trình làm tạp vụ, thể hiện sự cần cù và vất vả.
+      - Chuyển: Xuất hiện bước ngoặt (thành quả công việc hoặc rắc rối phát sinh).
+      - Hợp: Tổng kết thu hoạch hoặc bài học kinh nghiệm, khép lại tự nhiên.
+  Lưu ý:
+    - Thành bại đều phải hợp tình hợp lý, không phóng đại thái quá.
+    - Phản ứng của NPC phải nhất quán với thiết lập tính cách.
+    - Giữ trọn không khí võ hiệp chân thực, cổ điển.

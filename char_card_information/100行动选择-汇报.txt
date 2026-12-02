@@ -1,0 +1,30 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} tới Nghị Sự Sảnh hồi báo.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn tới Nghị Sự Sảnh hồi báo.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Địa điểm: Miêu tả vẻ trang nghiêm, bài trí đường hoàng và không khí túc mục của Nghị Sự Sảnh.
+      - NPC tại chỗ: Căn cứ thông tin các NPC đang có mặt để lồng ghép họ vào truyện một cách tự nhiên; ngoài ra khuyến khích linh hoạt sáng tạo thêm nhân vật qua đường hợp lý khi cần như "Người qua đường Giáp", "Ngoại môn đệ tử Ất", "Môn khách Thiên Sơn Phái Bính", v.v.
+      - Quá trình hồi báo: Miêu tả cụ thể việc {{user}} bẩm báo nhiệm vụ, trình bày công vụ, đáp lại chất vấn, lĩnh thụ chỉ thị, v.v.
+  Kết quả lựa chọn:
+    Khái quát: Kết quả sự kiện không nhất thiết lúc nào cũng thuận lợi, có thể thành công cũng có thể thất bại; cần căn cứ sát thực vào kết quả lựa chọn (Đại Thành Công, Thành Công, Bình Thường, Thất Bại, Đại Thất Bại — tổng cộng năm mức kết quả) để sắp xếp diễn biến hợp lý, tự nhiên.
+    Khuynh hướng diễn biến theo từng kết quả:
+      - Đại Thành Công: Được ban thưởng hậu hĩnh / được giao phó trọng trách / được ban vật phẩm quý báu / v.v.
+      - Thành Công: Hoàn thành hồi báo / được công nhận / nhận được chỉ điểm / v.v.
+      - Bình Thường: Làm theo lệ thường / bẩm báo bình lặng / vô công vô quá / v.v.
+      - Thất Bại: Bị quở trách / trình bày lủng củng / bỏ sót trọng điểm / bị người nghi ngờ / v.v.
+      - Đại Thất Bại: Thất chức nghiêm trọng / châm ngòi tranh chấp / chịu hình phạt môn quy / v.v.
+  Cấu trúc cốt truyện:
+    Khái quát: Viết thành một sự kiện hoàn chỉnh gồm Khởi – Thừa – Chuyển – Hợp, tựa như một tiểu truyện độc lập, có đầu có cuối, không bỏ lửng.
+    Giới thiệu từng phần:
+      - Khởi: Tiếp nối mạch truyện trước để chuyển cảnh và dẫn dắt động cơ hồi báo.
+      - Thừa: Miêu tả quá trình hồi báo, thể hiện cách trình bày và ứng đối.
+      - Chuyển: Xuất hiện bước ngoặt (được khen ngợi công nhận hoặc bị vặn hỏi chất vấn).
+      - Hợp: Tổng kết kết quả hồi báo, khép lại tự nhiên.
+  Lưu ý:
+    - Thành bại đều phải hợp tình hợp lý, không phóng đại thái quá.
+    - Phản ứng của NPC phải nhất quán với thiết lập tính cách.
+    - Giữ trọn không khí võ hiệp chân thực, cổ điển.

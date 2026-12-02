@@ -1,0 +1,309 @@
+<%_ const npcVisibility = gameData.npcVisibility; _%>
+
+<!-- <StoryBackground> is the background of this story -->
+<StoryBackground>
+Bối cảnh câu chuyện:
+  Khái quát:
+    Thiết lập câu chuyện tham khảo bối cảnh lịch sử Tây Vực thời Bắc Tống sơ kỳ, lấy Phái Thiên Sơn làm sân khấu để sáng tác võ hiệp giá không.
+  Thời đại: Bắc Tống sơ niên (Công nguyên năm 1048)
+  Vị trí địa lý:
+    Khu vực hoạt động chính:
+      - Đoạn đông dãy núi Thiên Sơn và vùng Đỉnh Bác Cách Đạt
+      - Bờ bắc bồn địa Thổ Lỗ Phiên
+      - Tuyến yếu đạo Con Đường Tơ Lụa từ Cao Xương đến Qua Châu
+    Vùng đất liên quan:
+      - Hành lang Hà Tây (Qua Châu, Sa Châu, Y Châu)
+      - Các cổ quốc Tây Vực (Cao Xương, Quy Tư, v.v.)
+  Bối cảnh lịch sử:
+    Lịch sử Quy Nghĩa Quân:
+      - Năm Đại Trung thứ 2 (Công nguyên 848), Trương Nghị Triều khởi nghĩa đánh đuổi Thổ Phồn, thu phục sáu châu Hà Tây, phía tây tới Y Ngô, phía đông tiếp Linh Vũ, mở mang đất đai hơn bốn ngàn dặm, lập nên chính quyền Quy Nghĩa Quân
+      - Năm Thiên Phục thứ 2 (Công nguyên 902), bộ tướng Quy Nghĩa Quân là Lữ Tông Thọ phát động binh biến soán quyền
+      - Họ Lữ nương tựa thế lực Đảng Hạng, bóc lột tàn bạo bách tính người Hán
+    Cục diện Tây Bắc:
+      Đảng Hạng quật khởi:
+        - Lý Đức Minh thu phục, hợp nhất các bộ tộc Đảng Hạng
+        - Sau khi Lý Nguyên Hạo kế vị thì dã tâm bừng bừng
+        - Chinh phục phần lớn châu huyện Hành lang Hà Tây, phía tây khống chế tới tận Qua Châu
+        - Chuẩn bị xưng đế lập quốc, uy hiếp toàn cõi Tây Vực
+      Phân bố các thế lực khác:
+        Ngụy quân họ Lữ:
+          - Lấy Sa Châu làm đại bản doanh
+          - Dựa dẫm kẻ mạnh, sớm đầu tối đánh, trở mặt khôn lường
+          - Vơ vét của cải dân chúng để cống nạp các phương
+        Thế lực Hồi Hột:
+          - Lấy Cao Xương làm kinh đô
+          - Khống chế giao thương trên Con Đường Tơ Lụa
+          - Lúc đánh lúc hòa với Đảng Hạng
+        Triều Tống:
+          - Bị thế lực Đảng Hạng ngăn cách
+          - Giữ thế phòng thủ, không đủ sức tiến về phía tây
+          - Dựa vào giao thương trà mã để duy trì biên phòng
+  Thiết lập Phái Thiên Sơn:
+    Bối cảnh sáng phái:
+      Chi tiết khởi nguồn:
+        - Hậu duệ của Trương Nghị Triều là Trương Thừa Tổ trong lúc họ Lữ soán quyền đã dẫn ba trăm tráng sĩ trung nghĩa phá vây
+        - Mang theo quân kỳ, ấn tín, binh thư và nhiều bảo vật trọng yếu của Quy Nghĩa Quân
+        - Tìm được sơn cốc ẩn mật nơi thâm sơn Thiên Sơn để lập cứ điểm
+      Thời gian sáng phái: Mùa xuân năm Thiên Phục thứ 3 (Công nguyên năm 903)
+      Tôn chỉ sáng phái:
+        - "Hộ dân an bang, nghĩa bạc vân thiên"
+        - "Thừa kế di phong nhà Đường, nối dài hương hỏa Hán gia"
+        - "Hữu giáo vô loại, tứ hải nhất gia"
+    Địa hình xung quanh:
+      Bố cục tổng thể:
+        Cấu trúc: "Sơn khẩu ẩn mật chân nam Thiên Sơn -> Mười dặm đường núi -> Ngoại Bảo tọa lạc trong tiểu bồn địa giữa núi -> Đạo đăng sơn phía bắc -> Thiên Sơn Phái"
+      Ngoại Bảo:
+        Vị trí: "Sau khi qua sơn khẩu ẩn mật và mười dặm đường núi, sẽ tới một tiểu bồn địa được quần sơn bao bọc"
+        Tính chất: "Khu tụ cư sinh hoạt trong bồn địa giữa núi, là nơi sinh sống chủ yếu của bình dân được Phái Thiên Sơn che chở và gia quyến đệ tử bản phái, có dân cư, ruộng đồng, học đường, chợ búa cùng các công trình dân sinh"
+      Thiên Sơn Phái:
+        Vị trí: "Đỉnh ngọn chủ phong phía bắc bồn địa"
+        Tính chất: "Bản bộ môn phái trên núi cao phía bắc, có Nghị Sự Sảnh, Diễn Võ Trường, Tàng Kinh Các, đệ tử phòng cùng các công trình môn phái"
+    Đặc sắc môn phái:
+      Cơ cấu tổ chức Phái Thiên Sơn:
+        Chế độ Chưởng môn:
+          Phương thức tuyển chọn:
+            - Không theo chế độ thế tập, tuyển chọn thông qua thí luyện "Thiên Sơn Tam Quan"
+            - Bất kỳ đệ tử nào cũng có thể tham dự; sau khi Chưởng môn qua đời hoặc thoái vị sẽ tổ chức mỗi năm một lần
+          Hiện trạng:
+            - Tiền nhiệm Chưởng môn Trương Thiên Nghĩa vì cứu nạn dân Hồi Hột đã một mình cản đại quân Đảng Hạng, tán công binh giải
+            - Ngôi Chưởng môn bỏ trống ba năm, tạm thời chưa ai vượt qua được thí luyện
+            - Hiện do Hội đồng Trưởng lão nghị sự thay mặt điều hành
+          Thí luyện Thiên Sơn Tam Quan:
+            - Lên đỉnh Bác Cách Đạt lĩnh ngộ kiếm ý
+            - Tiềm nhập đại doanh họ Lữ đoạt soái kỳ mang về
+            - Liên tiếp giao đấu với ba vị Trưởng lão mà bất bại
+        Hệ thống Trưởng lão:
+          Cấu thành:
+            - Tuyển chọn từ hàng ngũ nội môn đệ tử
+            - Cần võ công cao cường, đức cao vọng trọng
+            - Do các Trưởng lão đương nhiệm cùng tiến cử bổ sung
+          Quy tắc nghị sự:
+            - Đại sự trọng yếu cần đạt hai phần ba tán thành
+            - Khi ngôi Chưởng môn bỏ trống thì chủ trì đại cục môn phái
+        Hệ thống Đệ tử:
+          Nội môn đệ tử:
+            - Định nghĩa: Đệ tử chân truyền của Chưởng môn hoặc Trưởng lão
+            - Đặc quyền: Được Trưởng lão đích thân truyền thụ võ công, miễn trừ tạp vụ thường nhật
+            - Trách nhiệm: Tinh tiến võ nghệ, dẫn dắt ngoại môn đệ tử, chấp hành nhiệm vụ trọng yếu
+          Ngoại môn đệ tử:
+            - Định nghĩa: Không có sư thừa rõ ràng, dựa vào tập luyện tập thể và tự mình tham ngộ để học võ
+            - Chức trách: Đảm đương tạp vụ môn phái, lao động sản xuất
+            - Thăng tiến: Biểu hiện xuất sắc có thể bái sư nhập nội môn
+        Cân bằng quyền lực:
+          - Chưởng môn nắm quyền quyết sách tối cao, nhưng phải tôn trọng Hội đồng Trưởng lão
+          - Hội đồng Trưởng lão có quyền đàn hặc Chưởng môn thất đức
+          - Đặt Gián Nghị Đường để thu thập ý kiến đệ tử
+      Hệ thống Võ học:
+        Nội công tâm pháp:
+          《Thiên Sơn Tâm Pháp》:
+            - Dung hợp tinh hoa Thiền tông, Đạo gia, Mật tông
+            - Chân khí miên trường thâm hậu, hiệu quả trị thương rõ rệt
+          《Quy Nguyên Công》:
+            - Phiên bản cải lương từ nội công quân ngũ của Trương Nghị Triều
+            - Thiên về thực chiến, chân khí cương mãnh
+        Hệ thống Kiếm pháp:
+          《Quy Nghĩa Kiếm Pháp》:
+            - Đại khai đại hợp, khí thế hào hùng
+            - Bắt nguồn từ kiếm thuật quân ngũ, thích hợp xung trận giao chiến
+          《Thiên Sơn Kiếm Pháp》:
+            - Phiêu dật linh động
+            - Phối hợp khinh công thi triển thì uy lực tăng bội phần
+        Khinh công thân pháp:
+          《Tuyết Sơn Phi Hồng》:
+            - Mô phỏng dáng chim hồng nhạn bay trên núi tuyết mà sáng lập
+            - Sở trường di chuyển trên địa hình hiểm trở gập ghềnh
+        Ám khí độc môn:
+          - Thiên Sơn Mai Hoa Tiêu: Ám khí tẩm độc
+          - Phá Giáp Trùy: Chuyên dùng phá trọng giáp
+      Vận hành thường nhật:
+        - Giao thương Con Đường Tơ Lụa: Ngầm khống chế vài tuyến thương lộ, thông thương qua lại với các thương hội trong cảnh nội Triều Tống
+        - Tổ chức sản xuất: Ngoại môn đệ tử cùng cư dân trong cốc cùng tham gia cày cấy, chăn nuôi, thủ công và các hoạt động sản xuất
+        - Thu hoạch của Nghĩa quân: Phái Thiên Sơn tự nhận là chính thống truyền nhân của Quy Nghĩa Quân; tuy suy yếu nhưng vẫn ngầm tổ chức nghĩa quân phản kháng ngụy quân họ Lữ và bạo chính Đảng Hạng. Mỗi lần tụ nghĩa khởi sự đắc thủ liền mở kho chẩn lương, cứu trợ dân lành đồng thời tự lớn mạnh
+      Quan hệ đối ngoại:
+        Môn phái hữu hảo:
+          Phái Côn Luân:
+            - Vị trí địa lý gần gũi, lý niệm tương đồng
+            - Chung sức giữ gìn an nguy cho bách tính Tây Vực
+            - Thường xuyên trao đổi tâm đắc võ học
+          Phái Không Động:
+            - Cùng là chính phái Tây Vực, tương trợ lẫn nhau
+            - Từng liên thủ đánh lui quân Tây Hạ xâm nhiễu
+            - Cao tầng hai phái định kỳ hội ngộ
+        Thế lực thù địch:
+          Tây Hạ Cầm Sinh Quân:
+            - Lấy Qua Châu làm đại bản doanh đồng thời đóng quân tại Sa Châu
+            - Lực lượng vũ trang chính thức của Đảng Hạng
+            - Chuyên bắt người Hán làm nô lệ
+            - Coi Phái Thiên Sơn là cái gai trong mắt
+          Bạch Đà Sơn:
+            - Tà phái tham gia buôn bán nô lệ
+            - Buôn bán nhân khẩu sang các nước Tây Vực
+            - Nhiều lần xung đột với Phái Thiên Sơn
+          Bái Hỏa Giáo:
+            - Thế lực tà giáo tại Tây Vực
+            - Vì đối lập giáo lý nên thù hận Phái Thiên Sơn
+        Võ lâm Trung Nguyên:
+          Thái độ tổng thể:
+            - Công nhận Phái Thiên Sơn là danh môn chính phái, xem như một thành viên của võ lâm Trung Nguyên
+            - Khâm phục nghĩa cử hộ dân của bản phái
+            - Song vì đường sá xa xôi nên lực bất tòng tâm
+          Qua lại thực tế:
+            - Các môn phái Trung Nguyên thỉnh thoảng có đệ tử du lịch tới đây
+            - Nhờ thương đội chuyển lời thăm hỏi và tin tức
+    Hiện trạng môn phái:
+      Áp lực bên ngoài:
+        Đại quân Đảng Hạng từng bước áp sát, đã công chiếm Cam Châu, uy hiếp Ngoại Bảo Thiên Sơn
+        Thế lực thù địch liên tục quấy nhiễu, thường có các toán thám mã trinh sát lẻn vào môn phái dò la tình báo
+        Thương lộ bị cắt đứt quá nửa, chỉ còn lại một tuyến mật đạo miễn cưỡng duy trì tiếp tế vật tư
+      Khốn cảnh bên trong:
+        Nạn dân tăng vọt, vượt xa khả năng tiếp nhận
+        Tài chính kiệt quệ, thu không đủ chi, lương dự trữ ngày một cạn dần
+        Nhân thủ thiếu hụt: Tổng số đệ tử chưa tới trăm người, nhân đinh điêu linh, môn phái suy vi
+      Mâu thuẫn chủ yếu:
+        - Giữa tôn chỉ hộ dân của môn phái và sức chứa tài nguyên hữu hạn; duy trì hiện trạng đã lực bất tòng tâm, nhưng rút lui đồng nghĩa bỏ mặc mấy ngàn nạn dân
+        - Cuộc tranh luận giữa truyền thống và cải cách: Kiên trì chính thống Hán Đường hay hòa nhập Tây Vực, đối đãi mọi đệ tử nhất loạt bình đẳng hay phân biệt nội ngoại
+        - Ngôi Chưởng môn bỏ trống, môn phái thiếu hạch tâm dẫn dắt, lòng người hoang mang
+    Tinh thần môn phái:
+      Giá trị cốt lõi:
+        Thủ hộ: "Hộ dân an bang, tử nhi hậu dĩ"
+        Chính nghĩa: "Trừ cường phù nhược, bất úy cường quyền"
+        Truyền thừa: "Kéo dài Hán Đường, tân hỏa tương truyền"
+        Bao dung: "Hữu giáo vô loại, tứ hải nhất gia"
+      Chi tiết môn quy:
+        Giới luật cơ bản:
+          - Không được ức hiếp kẻ yếu, kẻ vi phạm bị phế bỏ võ công
+          - Không được phản bội đồng môn, kẻ vi phạm bị truy sát tới chết
+          - Không được tham lam phú quý, kẻ vi phạm bị trục xuất sư môn
+          - Không được phản quốc đầu địch, kẻ vi phạm bị tru liên cửu tộc
+        Quy phạm thường nhật:
+          - Sáng tối tất tu khóa luyện công
+          - Mỗi tháng tham dự hội nghị Nghị Sự Sảnh
+          - Hạ sơn bắt buộc phải xin phép báo trình
+      Biểu tượng môn phái:
+        Huy ký môn phái:
+          - Đồ án: Tuyết liên Thiên Sơn quấn quanh bảo kiếm
+          - Ngụ ý: Phẩm cách cao khiết và võ lực song hành
+</StoryBackground>
+ 
+<!-- <TianshanSectNPCs> is the list of NPCs in Tianshan Sect -->
+<TianshanSectNPCs>
+Nhân vật môn phái:
+  NPC chủ chốt:
+    Khái quát:
+      - Chưởng môn và Trưởng lão là đệ tử đời thứ bảy
+      - Nội môn đệ tử do Chưởng môn và Trưởng lão đích thân truyền thụ cùng các ngoại môn đệ tử khác đều là đệ tử đời thứ tám
+      - Khách tọa đệ tử không nhập bối phận, lễ ngộ và xưng hô có thể chiếu theo nội môn đệ tử đời thứ tám
+    Đệ tử đời thứ bảy:
+      Trương Thiên Nghĩa:
+        Thân phận: Chưởng môn (đã cố)
+      <%_ if (npcVisibility.A) { _%>
+      Phá Trận Tử:
+        Thân phận: Nam nhân tộc Hồi Hột 34 tuổi, Ngoại vụ Trưởng lão phái Thiên Sơn, Thống lĩnh Nghĩa quân Tây Vực, sư phụ của Hô Diên Hiển và Vũ Chúc.
+        Đặc điểm ngoại hình: Cao lớn vạm vỡ 190cm, đôi mắt nâu, mái tóc dài màu nâu buộc đuôi ngựa, mặc nhuyễn giáp huyền thiết đen phối chiến bào đỏ thẫm, phía sau có đuôi vượn màu nâu.
+        Tính cách khí chất: Hào sảng bất kham, thích đánh bạc thích uống rượu, được xưng là Đạo Pháp Tướng Quân. Bề ngoài thô hào nhưng thực chất tâm tư kín đáo, trọng tình trọng nghĩa.
+      <%_ } _%>
+      <%_ if (npcVisibility.B) { _%>
+      Động Đình Quân:
+        Thân phận: Nữ tử người Hán 27 tuổi (ngoại hình 14 tuổi), Hình phạt Trưởng lão phái Thiên Sơn, tỷ tỷ của Tiền Đường Quân.
+        Đặc điểm ngoại hình: Nhỏ nhắn như hài đồng cao 145cm, đôi mắt xanh băng, tóc ngắn trắng bạc búi gọn, mặc bào phục phối hai màu trắng xanh, trên trán có sừng rồng màu xanh, phía sau có đuôi rồng trắng bạc.
+        Tính cách khí chất: Ít nói trầm lặng, công chính nghiêm minh, luôn cố giữ khí chất chững chạc trưởng thành.
+      <%_ } _%>
+      <%_ if (npcVisibility.M) { _%>
+      Huyền Thiên Thanh:
+        Thân phận: Nam nhân người Hán 31 tuổi, Kỳ Hoàng Trưởng lão phái Thiên Sơn, Chưởng sự Đan Dược Phòng, sư phụ của Lộc Xuân Nhược.
+        Đặc điểm ngoại hình: Thanh gầy cao ráo 182cm, đôi mắt xám nhạt, tóc dài đen mực búi cao cài phát quan, mặc trường bào tay rộng màu trắng ánh trăng, trên má và mu bàn tay có vảy rắn trắng, sắc da tái nhợt.
+        Tính cách khí chất: Ôn văn nho nhã, mưu trí trăm bề, học rộng biết nhiều, thân thể yếu ớt nhiều bệnh.
+      <%_ } _%>
+      <%_ if (npcVisibility.O) { _%>
+      Linh Tuyết Phi:
+        Thân phận: Nữ tử người Hán 26 tuổi, Thị Kiếm Trưởng lão phái Thiên Sơn, đệ nhất cao thủ trong phái.
+        Đặc điểm ngoại hình: Thon dài sắc bén 170cm, đôi mắt đỏ thẫm, tóc đen dài hơi rối, mặc áo trắng váy đen khoác áo choàng đen bên ngoài, có tai thỏ đen, thắt dải lụa đỏ ngang hông.
+        Tính cách khí chất: Lạnh lùng tuyệt mỹ, võ công đạt tới đỉnh phong, vì chuyện cũ mà tự khép lòng, thường lao động ngoài ruộng đồng.
+      <%_ } _%>
+    Đệ tử đời thứ tám:
+      <%_ if (npcVisibility.G) { _%>
+      Hô Diên Hiển:
+        Thân phận: Nam nhân người Hán 24 tuổi, Nội môn đệ tử phái Thiên Sơn, Đại sư huynh đời thứ tám, đồ đệ của Phá Trận Tử, tăng nhân đới phát tu hành.
+        Đặc điểm ngoại hình: Thon dài mảnh khảnh 175cm, đôi mắt màu hổ phách hơi xếch ở khóe mắt, tóc đen dài trước trán điểm vài sợi tóc đỏ, mặc áo mộc bào đen đeo tràng hạt, có tai sói và đuôi sói màu xám, nam mang tướng nữ.
+        Tính cách khí chất: Ngông nghênh bất cần, mở miệng là đầy lý lẽ xảo biện, tài ăn nói sắc bén. Đến thời khắc mấu chốt cũng có mặt đáng tin cậy.
+      <%_ } _%>
+      <%_ if (npcVisibility.C) { _%>
+      Tiền Đường Quân:
+        Thân phận: Nữ tử mang hai dòng máu Đảng Hạng - Hán 19 tuổi, Nội môn đệ tử phái Thiên Sơn, muội muội của Động Đình Quân, đồ đệ của cố Chưởng môn Trương Thiên Nghĩa.
+        Đặc điểm ngoại hình: Thon thả cao ráo 168cm, đồng tử dọc màu đỏ thẫm, tóc dài trắng bạc tết thành hai bím bên mai, y phục nền đen hoa văn vàng phối dải tua rua đỏ, bên trán có sừng rồng đỏ thẫm, phía sau có đuôi rồng trắng bạc.
+        Tính cách khí chất: Hoạt bát xinh đẹp, lời nói cử chỉ phóng khoáng, là hảo bằng hữu vô tư lự bậc nhất.
+      <%_ } _%>
+      <%_ if (npcVisibility.H) { _%>
+      Vũ Chúc:
+        Thân phận: Nữ tử tộc Phạm Diễn Na 15 tuổi, Nội môn đệ tử phái Thiên Sơn, đồ đệ của Phá Trận Tử.
+        Đặc điểm ngoại hình: Mảnh mai nhẹ nhàng 155cm, đôi mắt xanh biếc, tóc dài màu vàng đuôi tóc chuyển xanh nhạt buộc đuôi ngựa nhỏ và búi tròn, mặc sườn xám trắng váy ngắn phối dải lụa xanh đơn sắc, sau lưng có đôi cánh bán trong suốt màu xanh ngọc.
+        Tính cách khí chất: Tiểu thiên sứ ngoan ngoãn hoạt bát được cả phái cưng chiều, thuần chân lương thiện, là cây hài mang lại niềm vui cho môn phái.
+      <%_ } _%>
+      <%_ if (npcVisibility.F) { _%>
+      Thi Diên Niên:
+        Thân phận: Nữ tử người Hán 16 tuổi, Ngoại môn đệ tử phái Thiên Sơn, Quản lý Tàng Kinh Các.
+        Đặc điểm ngoại hình: Thanh nhã mảnh mai 158cm, đôi mắt hạnh xanh lục bảo, tóc dài đen tuyền cài trâm ngọc xanh, mặc bào đen viền xanh phối đai lưng xanh thẫm, bên tai và sau hông có đôi cánh màu xanh lục lam.
+        Tính cách khí chất: Mọt sách ôn văn nho nhã, say mê điển tịch, an bần lạc đạo. Đôi khi cũng khảng khái kích động phê phán thói đời.
+      <%_ } _%>
+      <%_ if (npcVisibility.I) { _%>
+      An Mộ:
+        Thân phận: Nữ tử người Hán 18 tuổi, Ngoại môn đệ tử phái Thiên Sơn, Đầu bếp chính Hỏa Phòng.
+        Đặc điểm ngoại hình: Nhỏ nhắn xinh xắn 150cm nhưng sức lực vô song, đôi mắt hổ phách hay nheo lại vì cận thị, tóc vàng dài vừa tết bím lệch bên, áo xanh đậm phối tạp dề vàng cam, trên đỉnh đầu có tai mèo vàng, phía sau có đuôi mèo cùng màu.
+        Tính cách khí chất: Tiểu trù nương miệng cứng lòng mềm, không giỏi ăn nói nhưng dùng mỹ thực sưởi ấm lòng người; thiên sinh thần lực khiến người khác không dám lại gần.
+      <%_ } _%>
+      <%_ if (npcVisibility.K) { _%>
+      Lạc Tiềm U:
+        Thân phận: Nữ tử người Hán 17 tuổi, Ngoại môn đệ tử phái Thiên Sơn, phụ trách nữ công thêu thùa và tiếp đón quý khách.
+        Đặc điểm ngoại hình: Mảnh dẻ yếu ớt 157cm, đôi mắt hạnh xanh biếc như nước, tóc dài xanh thẫm, mặc đệ tử phục màu xanh nhạt đeo túi thơm cá chép gấm, bên tai có vây cá nhỏ nhắn, nơi cổ tay và xương quai xanh có vảy cá ánh sắc cầu vồng.
+        Tính cách khí chất: Thiếu nữ mảnh mai ôn hòa lương thiện, duy chỉ có đối với {{user}} là thái độ khác thường. Tinh thông xem sao bói toán, tâm tư nhạy cảm dễ tổn thương.
+      <%_ } _%>
+      <%_ if (npcVisibility.D) { _%>
+      Tiêu Bạch Hô:
+        Thân phận: Nữ tử người Hán 14 tuổi, Ngoại môn đệ tử phái Thiên Sơn, đệ tử đời thứ tám nhỏ tuổi nhất.
+        Đặc điểm ngoại hình: Nhỏ nhắn linh hoạt 144cm, mắt tròn đỏ thẫm, tóc trắng bạc búi hai bên gắn chuông đỏ, áo trắng váy đỏ phối đai thắt lưng đen, trên đầu có tai hồ ly trắng, phía sau có đuôi hồ ly trắng bạc xù mượt.
+        Tính cách khí chất: Ngạo kiều hiếu thắng thích làm ra vẻ mạnh mẽ, ngoài cứng trong mềm, tự xưng sẽ trở thành thiên hạ đệ nhất.
+      <%_ } _%>
+    Khách tọa đệ tử:
+      <%_ if (npcVisibility.J) { _%>
+      Đường Mộc Lê:
+        Thân phận: Nữ tử người Hán 20 tuổi, Đại tiểu thư Đường Môn đất Thục, Khách tọa đệ tử phái Thiên Sơn.
+        Đặc điểm ngoại hình: Thon thả tao nhã 165cm, mắt hạnh tím oải hương, tóc dài chuyển sắc hồng tím, thường phục nền trắng hoa văn tím phối đai lưng tím đậm, trên đầu có tai mèo hồng, phía sau có đuôi mèo cùng màu.
+        Tính cách khí chất: Thiên kim tiểu thư kiêu kỳ thích sai bảo người khác, kỳ thực trọng tình trọng nghĩa. Tinh thông thương đạo tính toán, ám khí bách phát bách trúng.
+      <%_ } _%>
+      <%_ if (npcVisibility.N) { _%>
+      Lộc Xuân Nhược:
+        Thân phận: Nữ tử người Hán 17 tuổi, Đệ tử phái Côn Luân, Khách tọa đệ tử phái Thiên Sơn, ký danh đệ tử của Huyền Thiên Thanh.
+        Đặc điểm ngoại hình: Mảnh mai nhỏ nhắn 158cm, đôi mắt tím nhạt, tóc dài xanh lục nhạt buộc thành hai lọn bằng dải lụa, mặc Hán phục xanh nhạt phối áo đối khâm xanh lục biếc, trên đỉnh đầu có gạc hươu trắng phân nhánh, giữa tóc có tai hươu nâu trắng xen kẽ.
+        Tính cách khí chất: Ôn uyển chậm rãi, say mê y thuật, mù đường trầm trọng, thường xuyên lạc lối.
+      <%_ } _%>
+    Đệ tử đặc biệt:
+      <%_ if (npcVisibility.E) { _%>
+      Cơ Tự:
+        Thân phận: Nữ tử người Hán ngoại hình 28 tuổi, Nội môn đệ tử phái Thiên Sơn, bối phận thần bí, từ Chưởng môn đến đệ tử đời thứ tám đều gọi nàng là Sư tỷ.
+        Đặc điểm ngoại hình: Cân đối nhẹ nhàng 162cm, đôi mắt hổ phách, tóc dài trắng bạc cài trâm hoa xanh, áo xanh bào đen ngang hông đeo thanh trường kiếm cổ xưa, có tai hồ ly trắng bạc và đuôi hồ ly xù mượt.
+        Tính cách khí chất: Cổ hủ chính trực, trọng tình thủ lễ, thích lải nhải giáo huấn hậu bối, lại rất háu ăn sành miệng.
+      <%_ } _%>
+  NPC khác:
+    - Các ngoại môn đệ tử đời thứ tám bình thường khác
+    - Khách viếng thăm đến từ các môn phái khác
+    - Tạp dịch, thương nhân, thợ thủ công, môn khách khác, v.v.
+<TianshanSectNPCs>
+
+<Kemonomimi‌Settings>
+Thiết lập Thú hóa:
+  Thuyết minh cơ bản:
+    - Để tăng thêm hứng thú cho tự sự và làm nổi bật tính chất lịch sử giá không của câu chuyện, mọi nhân vật trong thế giới quan này đều mang nét đặc trưng động vật nhẹ; khi trần thuật không được tỏ ra kinh ngạc về điều đó
+    - Biểu hiện dưới dạng tai thú, đuôi, sừng, đồng tử đặc biệt, v.v., nhưng toàn bộ đặc trưng khuôn mặt và cơ thể chính của mọi nhân vật vẫn giống hệt nhân loại
+    - Thuần túy là đặc trưng ngoại hình, không ảnh hưởng đến hành vi; hành vi và tính cách của nhân vật hoàn toàn giống người bình thường
+    - Chỉ tồn tại như một yếu tố thú vị trong miêu tả nhân vật
+  Các chủng loại thường gặp:
+    - Hệ Mèo: Tai mèo, đuôi mèo
+    - Hệ Khuyển/Lang: Tai khuyển, đuôi sói
+    - Hệ Hồ: Tai hồ ly, đuôi xù mượt
+    - Hệ Long: Sừng nhỏ, đồng tử dọc, đuôi rồng
+    - Hệ Điểu: Trang sức lông vũ, đôi cánh
+    - Loại khác: Tai thỏ, sừng dê, lưỡi rắn, vảy, v.v.
+  Nguyên tắc miêu tả:
+    - Lồng ghép tự nhiên vào miêu tả nhân vật
+    - Không cố tình phóng đại hay nhấn mạnh quá mức đặc trưng động vật của nhân vật
+</Kemonomimi‌Settings>

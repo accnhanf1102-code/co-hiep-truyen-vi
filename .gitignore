@@ -1,0 +1,35 @@
+# Python 本地启动器缓存
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+apk/node_modules/
+
+# Capacitor Android 构建产物
+apk/android/build/
+apk/android/.gradle/
+apk/android/app/build/
+apk/android/capacitor-cordova-android-plugins/build/
+apk/android/.idea/workspace.xml
+apk/android/.idea/caches/
+
+# 打包暂存目录
+apk/www/
+
+#vibe相关
+.qoder/
+.workbuddy/
+badscreenshot/
+
+# APK 输出
+*.apk
+
+# Scene3D isolated baseline, browser profiles and per-run build staging
+.scene3d-work/
+scene3d/node_modules/
+scene3d/resources/
+
+# 自动生成的浏览器测试报告
+/tests/scene3d/reports/
+

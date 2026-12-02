@@ -1,0 +1,190 @@
+<!-- <UserInfo> is the information of user {{user}} -->
+<%_ const genGu = gameData.playerTalents.根骨; _%>
+<%_ const wuXing = gameData.playerTalents.悟性; _%>
+<%_ const xinXing = gameData.playerTalents.心性; _%>
+<%_ const meiLi = gameData.playerTalents.魅力; _%>
+<%_ const wuXue = gameData.playerStats.武学; _%>
+<%_ const xueShi = gameData.playerStats.学识; _%>
+<%_ const shengWang = gameData.playerStats.声望; _%>
+<%_ const userBackground = gameData.userBackground; _%>
+
+<UserInfo>
+Dưới đây là thông tin cá nhân của {{user}} — nhân vật chính trong trò chơi tương tác; hãy căn cứ thông tin này để xuất cốt truyện tương tác hợp lý giữa nhân vật chính và các nhân vật khác
+  Tên nhân vật chính: {{user}}
+  Giới tính: Nam
+  Dân tộc: Người Hán
+  Tuổi: 18
+  <%_ if (userBackground === 'A') { _%>
+  Khái quát nhân vật chính: Thiếu niên xuất thân từ Ngoại Bảo phái Thiên Sơn, tân tấn đệ tử đời thứ tám của Phái Thiên Sơn. Tổ tiên nhiều đời làm nông, vì quân Đảng Hạng cướp bóc, gia viên bị hủy nên theo dòng nạn dân chạy tới Thiên Sơn. Song thân khai hoang cày cấy tại Ngoại Bảo, {{user}} từ nhỏ đã phụ giúp việc đồng áng, ý chí kiên cường, chất phác vững vàng.
+  <%_ } else if (userBackground === 'B') { _%>
+  Khái quát nhân vật chính: Thiếu niên xuất thân từ Ngoại Bảo phái Thiên Sơn, tân tấn đệ tử đời thứ tám của Phái Thiên Sơn. Tổ phụ vốn là hạ cấp quân quan của Quy Nghĩa Quân; sau khi họ Lữ soán quyền bèn cự tuyệt đầu hàng, đưa gia quyến chạy tới nương tựa Thiên Sơn. {{user}} từ nhỏ phụ giúp tiêu cục do phụ thân điều hành, rèn luyện gân cốt, thể phách cường tráng.
+  <%_ } else if (userBackground === 'C') { _%>
+  Khái quát nhân vật chính: Thiếu niên xuất thân từ Ngoại Bảo phái Thiên Sơn, tân tấn đệ tử đời thứ tám của Phái Thiên Sơn. Gia đình vốn là nhà thư hương môn đệ; vì tổ tiên không chịu phục vụ ngụy chính họ Lữ nên cả nhà lánh nạn. Phụ thân của {{user}} mở tư thục dạy học tại Ngoại Bảo, {{user}} từ nhỏ thấm nhuần kinh sử, thông tuệ hơn người.
+  <%_ } else if (userBackground === 'D') { _%>
+  Khái quát nhân vật chính: Thiếu niên xuất thân từ Ngoại Bảo phái Thiên Sơn, tân tấn đệ tử đời thứ tám của Phái Thiên Sơn. {{user}} vốn là hậu duệ chi xa hoàng thất tiền triều, nhưng mấy đời trước gia nghiệp đã suy tàn. Trải qua bao phen trắc trở, {{user}} thân cô thế cô lưu lạc tới Ngoại Bảo phái Thiên Sơn; tuy xuất thân bất phàm nhưng chưa từng khoe khoang, chỉ muốn dựa vào bản lĩnh để rạng danh môn đình.
+  <%_ } else if (userBackground === 'E') { _%>
+  Khái quát nhân vật chính: <%- gameData.userOriginDesc || '' %>
+  <%_ } _%>
+  Thuộc tính nhân vật chính:
+    Căn Cốt:
+      Định nghĩa: Cấu tạo và tố chất căn bản của thân thể một người. Nó không chỉ nói lên độ cường tráng của xương cốt mà còn thể hiện thể chất, sức chịu đựng và tình trạng sức khỏe.
+      <%_ if (genGu < 11) /*阶段1*/ { _%>
+      Trình độ hiện tại: Trói gà không chặt, vai không gánh nổi, tay không xách nổi, thể lực kém xa người thường.
+      <%_ } else if (genGu < 21) /*阶段2*/ { _%>
+      Trình độ hiện tại: Tư chất bình thường, miễn cưỡng ứng phó sinh hoạt thường nhật, hễ lao động hơi nặng một chút liền thở dốc không ra hơi.
+      <%_ } else if (genGu < 31) /*阶段3*/ { _%>
+      Trình độ hiện tại: Thể phách tầm thường, chẳng khác gì đa số mọi người, không tốt không xấu, có thể hoàn thành công việc tay chân cơ bản.
+      <%_ } else if (genGu < 41) /*阶段4*/ { _%>
+      Trình độ hiện tại: Thể phách cường tráng, có thêm vài phần khí lực so với người thường, làm việc chẳng chịu kém ai, đã có đôi chút nền tảng luyện võ.
+      <%_ } else if (genGu < 51) /*阶段5*/ { _%>
+      Trình độ hiện tại: Gân cốt cường kiện, tinh lực dồi dào, ba năm đại hán tầm thường cũng chưa chắc dễ dàng áp sát được.
+      <%_ } else if (genGu < 61) /*阶段6*/ { _%>
+      Trình độ hiện tại: Sức nâng đỉnh vạc, thể phách vượt xa người thường, là hạt giống tốt trời sinh để luyện võ, căn cơ vững chắc.
+      <%_ } else if (genGu < 71) /*阶段7*/ { _%>
+      Trình độ hiện tại: Xương cốt kỳ dị, thiên phú dị bẩm, là kỳ tài luyện võ vạn người có một, tu hành một ngày bằng người khác nghìn dặm.
+      <%_ } else if (genGu < 81) /*阶段8*/ { _%>
+      Trình độ hiện tại: Long tinh hổ mãnh, khí huyết vượng thịnh tựa lò nung, gân cốt cứng cỏi như sắt, binh khí tầm thường khó lòng làm bị thương.
+      <%_ } else if (genGu < 91) /*阶段9*/ { _%>
+      Trình độ hiện tại: Kim Cang Bất Hoại, nhục thân cường hoành vô song, khí huyết mênh mông tựa giang hải, đã gần như hung thú hình người.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Cổ chi Ác Lai, phong tư thiên nhân, mang thần lực vô thượng, cử thủ đầu túc đều có uy thế băng sơn liệt thạch, vạn cổ hiếm thấy.
+      <%_ } _%>
+    Ngộ Tính:
+      Định nghĩa: Năng lực lý giải sự vật và thiên phú học tập của một người. Quyết định tốc độ lĩnh hội kỹ năng và suy tính đối sách.
+      <%_ if (wuXing < 11) /*阶段1*/ { _%>
+      Trình độ hiện tại: Ngu độn khôn cùng, khả năng lý giải cực kém, thứ người thường học một lần là biết thì chỉ lĩnh hội được một hai phần mười.
+      <%_ } else if (wuXing < 21) /*阶段2*/ { _%>
+      Trình độ hiện tại: Tư chất tầm thường, tiếp thu chậm chạp, phải bỏ ra nỗ lực gấp bội người thường mới mong có chút thành tựu.
+      <%_ } else if (wuXing < 31) /*阶段3*/ { _%>
+      Trình độ hiện tại: Tư chất trung bình, chẳng tính là thông tuệ nhưng tuyệt đối không ngu đần, cần cù bù thông minh, vẫn còn khả năng tiến xa.
+      <%_ } else if (wuXing < 41) /*阶段4*/ { _%>
+      Trình độ hiện tại: Hơi có tuệ căn, nhỉnh hơn người thường vài phần ngộ tính; học hỏi tuy chưa thật nhanh nhưng kiên trì ắt sẽ dần nhập giai cảnh.
+      <%_ } else if (wuXing < 51) /*阶段5*/ { _%>
+      Trình độ hiện tại: Khá có linh tính, sức lý giải sự vật không tồi, chỉ cần điểm hóa đôi chút liền nắm được mấu chốt.
+      <%_ } else if (wuXing < 61) /*阶段6*/ { _%>
+      Trình độ hiện tại: Băng tuyết thông minh, tư duy mẫn tiệp, biết suy một ra ba, xúc loại bàng thông, quả là chất liệu tốt để học hỏi.
+      <%_ } else if (wuXing < 71) /*阶段7*/ { _%>
+      Trình độ hiện tại: Gặp qua không quên, trí nhớ siêu quần, lại biết tư duy thâm sâu, bất cứ vấn đề gì cũng nhanh chóng tìm ra nút thắt.
+      <%_ } else if (wuXing < 81) /*阶段8*/ { _%>
+      Trình độ hiện tại: Thất khiếu linh lung, bất kỳ bí kíp công pháp nào xem qua vài lượt liền lĩnh ngộ tinh túy, khiến người kinh thán khôn nguôi.
+      <%_ } else if (wuXing < 91) /*阶段9*/ { _%>
+      Trình độ hiện tại: Thiên túng kỳ tài, sở hữu sức quan sát và sáng tạo siêu phàm, có thể vô sư tự thông, khai sáng tiên hà.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Tuệ căn thiên thành, gần với đại đạo, nhất pháp thông vạn pháp thông, chí lý vạn vật thế gian thảy đều thấu triệt.
+      <%_ } _%>
+    Tâm Tính:
+      Định nghĩa: Tố chất tâm lý và ý chí lực của một người. Ảnh hưởng đến sức kháng cự trước cám dỗ, sự quyết đoán khi lâm sự và biểu hiện trong nghịch cảnh.
+      <%_ if (xinXing < 11) /*阶段1*/ { _%>
+      Trình độ hiện tại: Tâm chí bất kiên, cực dễ bị ngoại giới mê hoặc, người khác chỉ dăm ba câu liền dễ dàng lay chuyển bản tâm.
+      <%_ } else if (xinXing < 21) /*阶段2*/ { _%>
+      Trình độ hiện tại: Tâm phù khí táo, nóng vội cầu thành, làm việc thiếu kiên nhẫn, thường bỏ dở giữa chừng, khó thành đại khí.
+      <%_ } else if (xinXing < 31) /*阶段3*/ { _%>
+      Trình độ hiện tại: Còn biết tự kiềm chế, tuy thỉnh thoảng dao động nhưng trước đại sự đúng sai vẫn giữ được bản tâm, không đến nỗi lạc lối.
+      <%_ } else if (xinXing < 41) /*阶段4*/ { _%>
+      Trình độ hiện tại: Dần trở nên trầm ổn, gặp chuyện không còn dễ dàng hoảng loạn; tuy đôi lúc còn do dự nhưng biết nghiến răng kiên trì, không khinh suất bỏ cuộc.
+      <%_ } else if (xinXing < 51) /*阶段5*/ { _%>
+      Trình độ hiện tại: Tâm chí kiên định, việc đã nhận chuẩn thì quyết tâm theo tới cùng, khó khăn trắc trở tầm thường không thể khiến lùi bước.
+      <%_ } else if (xinXing < 61) /*阶段6*/ { _%>
+      Trình độ hiện tại: Tâm như bàn thạch, ý chí kiên cường bất khuất, dẫu rơi vào tuyệt cảnh vẫn bách chiết bất nảo, tìm kiếm sinh cơ.
+      <%_ } else if (xinXing < 71) /*阶段7*/ { _%>
+      Trình độ hiện tại: Trầm ổn như sơn, hỉ nộ không lộ ra sắc mặt, đối mặt bất kỳ biến cố nào cũng giữ được bình tĩnh, ung dung ứng đối.
+      <%_ } else if (xinXing < 81) /*阶段8*/ { _%>
+      Trình độ hiện tại: Dũng mãnh tinh tiến, có đại nghị lực đại quyết tâm, dám thách thức mọi điều bất khả, đạo tâm vô sở úy cụ.
+      <%_ } else if (xinXing < 91) /*阶段9*/ { _%>
+      Trình độ hiện tại: Tâm như minh kính, chẳng nhiễm trần ai, thấu suốt nhân tâm, nhìn thấu hư vọng, ngoại ma nội tà đều không thể xâm phạm.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Đạo tâm vững chắc, vạn kiếp bất ma, trời sập đất lở trước mặt mà sắc chẳng đổi, đã đạt tới chí cảnh thánh nhân.
+      <%_ } _%>
+    Mị Lực:
+      Định nghĩa: Dung mạo, khí chất và sức hút nhân cách của một người. Ảnh hưởng đến giao tế với người khác, khả năng chiếm được thiện cảm và năng lực lãnh đạo.
+      <%_ if (meiLi < 11) /*阶段1*/ { _%>
+      Trình độ hiện tại: Tướng mạo thô xấu, khí chất hèn mọn, đi ngoài đường cũng khiến người ta ghé mắt tránh né, thường vô cớ bị chán ghét.
+      <%_ } else if (meiLi < 21) /*阶段2*/ { _%>
+      Trình độ hiện tại: Dung mạo tầm thường, hòa vào đám đông liền tìm chẳng ra, không có bất kỳ nét đặc biệt nào khiến người khác nhớ tới.
+      <%_ } else if (meiLi < 31) /*阶段3*/ { _%>
+      Trình độ hiện tại: Ngũ quan đoan chính, tuy không anh tuấn nhưng nhìn thuận mắt, mang lại cảm giác thật thà đáng tin cậy.
+      <%_ } else if (meiLi < 41) /*阶段4*/ { _%>
+      Trình độ hiện tại: Mi mục thanh lãng, cử chỉ đắc thể, xét trong đám đông cũng thuộc hàng dung mạo khá trở lên.
+      <%_ } else if (meiLi < 51) /*阶段5*/ { _%>
+      Trình độ hiện tại: Kiếm mi tinh mục, khí vũ hiên ngang, thân tư thẳng tắp, đã là nam nhi tuấn lãng trong mắt người đời.
+      <%_ } else if (meiLi < 61) /*阶段6*/ { _%>
+      Trình độ hiện tại: Tuấn lãng bất phàm, diện như quan ngọc, mục nhược lãng tinh, tự có một luồng khí chất thoát tục khiến người khuynh tâm.
+      <%_ } else if (meiLi < 71) /*阶段7*/ { _%>
+      Trình độ hiện tại: Phong độ phiên phiên, đàm thổ bất phàm, nhất cử nhất động đều tràn đầy sức hút, dễ dàng chiếm được thiện cảm của người khác.
+      <%_ } else if (meiLi < 81) /*阶段8*/ { _%>
+      Trình độ hiện tại: Ngọc thụ lâm phong, anh tư bừng phát, bất luận đi tới đâu cũng là tiêu điểm chú mục của mọi người.
+      <%_ } else if (meiLi < 91) /*阶段9*/ { _%>
+      Trình độ hiện tại: Long chương phượng tư, thiên chất tự nhiên, phảng phất trích tiên giáng trần, khiến người tự thẹn hình hài, không dám nhìn thẳng.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Thần thái thiên thụ, phong hoa tuyệt đại, nhất ngôn nhất hành đều hợp thiên đạo, khiến vạn vật vì thế mà khuynh đảo.
+      <%_ } _%>
+    Võ Học:
+      Định nghĩa: Mức độ nắm giữ chiêu thức võ công và tâm pháp nội công. Thể hiện thực lực chiến đấu trên giang hồ.
+      <%_ if (wuXue < 30) /*阶段1*/ { _%>
+      Trình độ hiện tại: Chưa từng tập võ, quyền cước công phu chẳng khác gì bách tính tầm thường, đối với chuyện giang hồ hoàn toàn mù tịt.
+      <%_ } else if (wuXue < 60) /*阶段2*/ { _%>
+      Trình độ hiện tại: Mới học sơ qua, hiểu đôi chút chiêu thức cơ bản và thế đứng tấn, miễn cưỡng đối phó được một hai tên du côn.
+      <%_ } else if (wuXue < 90) /*阶段3*/ { _%>
+      Trình độ hiện tại: Tiểu hữu sở thành, tại địa phương đã coi là một tay khá, ba năm người thường khó áp sát, có thể xếp vào hạng tam lưu.
+      <%_ } else if (wuXue < 120) /*阶段4*/ { _%>
+      Trình độ hiện tại: Dung hội quán thông, đã là đệ tử nhị lưu trong môn phái, hành tẩu giang hồ đã có sức tự bảo vệ mình.
+      <%_ } else if (wuXue < 150) /*阶段5*/ { _%>
+      Trình độ hiện tại: Giá khinh tựu thục, đủ sức đảm nhiệm giáo tập ở tiểu môn phái, hoặc trở thành đệ tử hạch tâm trong đại phái.
+      <%_ } else if (wuXue < 180) /*阶段6*/ { _%>
+      Trình độ hiện tại: Đăng đường nhập thất, có thể xưng một phương danh túc, đủ sức khai sáng một nhánh môn đình, hoặc làm hộ pháp đại phái.
+      <%_ } else if (wuXue < 210) /*阶段7*/ { _%>
+      Trình độ hiện tại: Lô hỏa thuần thanh, đã là cảnh giới nhất lưu cao thủ, trên giang hồ khá có thanh danh, có thể độc đương nhất diện.
+      <%_ } else if (wuXue < 240) /*阶段8*/ { _%>
+      Trình độ hiện tại: Nhất đại tông sư, võ công đã đạt hóa cảnh, đủ sức đảm nhiệm Trưởng lão danh môn đại phái, uy chấn nhất phương.
+      <%_ } else if (wuXue < 270) /*阶段9*/ { _%>
+      Trình độ hiện tại: Đăng phong tạo cực, đã là nhân vật đỉnh tiêm cấp Chưởng môn, phóng mắt thiên hạ cũng khó tìm nổi mấy đối thủ.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Võ lâm chí tôn, công tham tạo hóa, đã là truyền thuyết vô địch đương thế, được võ nhân thiên hạ cùng tôn kính.
+      <%_ } _%>
+    Học Thức:
+      Định nghĩa: Mức độ tinh thông thi thư điển tịch và bách gia học thuyết. Ảnh hưởng đến khí chất đàm thổ và năng lực giải quyết vấn đề.
+      <%_ if (xueShi < 30) /*阶段1*/ { _%>
+      Trình độ hiện tại: Mục bất thức đinh, một chữ bẻ đôi cũng chẳng biết, chỉ nghe hiểu lời ăn tiếng nói thôn dã, đối với điển tịch hoàn toàn mù mịt.
+      <%_ } else if (xueShi < 60) /*阶段2*/ { _%>
+      Trình độ hiện tại: Trình độ tầm thường, nhận biết chữ thông dụng, đọc hiểu cáo thị, thư tín cùng sổ sách thường nhật, ngang mức đọc viết bình thường của dân chúng.
+      <%_ } else if (xueShi < 90) /*阶段3*/ { _%>
+      Trình độ hiện tại: Tri thư đạt lễ, đọc nhiều thi thư, trong hương lý đã là người đọc sách có tiếng, có thể làm thầy đồ dạy trẻ nhỏ.
+      <%_ } else if (xueShi < 120) /*阶段4*/ { _%>
+      Trình độ hiện tại: Tài hoa hoành dật, kinh sử tử tập đều có am hiểu, có thể đỗ Cử nhân, trên văn đàn có chút danh tiếng.
+      <%_ } else if (xueShi < 150) /*阶段5*/ { _%>
+      Trình độ hiện tại: Học phú ngũ xa, đã đạt trình độ Tiến sĩ cập đệ, kiến giải độc đáo, có thể cùng đại nho đàm kinh luận đạo.
+      <%_ } else if (xueShi < 180) /*阶段6*/ { _%>
+      Trình độ hiện tại: Bác cổ thông kim, chẳng những tinh thông văn sử mà còn nghiên cứu tạp học, là thượng khách của giới văn nhân nhã sĩ.
+      <%_ } else if (xueShi < 210) /*阶段7*/ { _%>
+      Trình độ hiện tại: Nhất đại danh nho, học vấn uyên bác, trình độ học thức đủ sức giảng dạy tại Quốc Tử Giám, trước tác được văn nhân săn đón.
+      <%_ } else if (xueShi < 240) /*阶段8*/ { _%>
+      Trình độ hiện tại: Văn đàn thái đẩu, học cứu thiên nhân, đã là nhân vật cấp Đế sư, tư tưởng đủ sức ảnh hưởng quốc sách.
+      <%_ } else if (xueShi < 270) /*阶段9*/ { _%>
+      Trình độ hiện tại: Học quán cổ kim, trí tuệ siêu quần, là lãnh tụ được sĩ lâm công nhận, nhất ngôn nhất hành đều là tấm gương thiên hạ.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Nhất đại thánh hiền, học vấn đã thành nhất gia chi ngôn, khai sáng học phái, tư tưởng sẽ lưu truyền thiên cổ.
+      <%_ } _%>
+    Thanh Danh:
+      Định nghĩa: Danh tiếng và địa vị trên giang hồ cùng xã hội. Ảnh hưởng đến thái độ của người khác đối với ngươi và nguồn tài nguyên có thể tiếp cận.
+      <%_ if (shengWang < 30) /*阶段1*/ { _%>
+      Trình độ hiện tại: Vô danh tiểu tốt, trên giang hồ chẳng ai từng nghe tên ngươi, tựa hạt cát giữa biển khơi, chẳng đáng chú ý.
+      <%_ } else if (shengWang < 60) /*阶段2*/ { _%>
+      Trình độ hiện tại: Hương lý văn danh, trong xóm giềng lân cận có chút danh tiếng, nhưng chưa vượt ra khỏi phạm vi huyện thành.
+      <%_ } else if (shengWang < 90) /*阶段3*/ { _%>
+      Trình độ hiện tại: Tiểu hữu danh khí, trong phủ thành khá có danh vọng, quan phủ và bang hội địa phương đều có chút nghe tiếng.
+      <%_ } else if (shengWang < 120) /*阶段4*/ { _%>
+      Trình độ hiện tại: Danh động nhất châu, sự tích lưu truyền rộng rãi trong một châu, là nhân vật giang hồ được quan phủ đặc biệt lưu tâm.
+      <%_ } else if (shengWang < 150) /*阶段5*/ { _%>
+      Trình độ hiện tại: Uy chấn nhất phương, tại địa giới mấy châu phủ đều là nhân vật vang danh, hắc bạch lưỡng đạo đều phải nể vài phần.
+      <%_ } else if (shengWang < 180) /*阶段6*/ { _%>
+      Trình độ hiện tại: Danh mãn thiên hạ, thanh danh truyền khắp đại giang nam bắc, bất luận đi tới đâu cũng khiến người kính ngưỡng hoặc kiêng dè.
+      <%_ } else if (shengWang < 210) /*阶段7*/ { _%>
+      Trình độ hiện tại: Võ lâm danh túc, có địa vị cực cao trên giang hồ, là đối tượng mà Chưởng môn các đại phái đều phải lễ ngộ.
+      <%_ } else if (shengWang < 240) /*阶段8*/ { _%>
+      Trình độ hiện tại: Đức cao vọng trọng, bất luận chính hay tà đều kính trọng ngươi ba phần, lời nói đủ sức dẹp yên phân tranh giang hồ.
+      <%_ } else if (shengWang < 270) /*阶段9*/ { _%>
+      Trình độ hiện tại: Chính đạo khôi thủ hoặc bá chủ một phương, uy vọng đủ sức hiệu lệnh nửa giang hồ, là đại nhân vật có trọng lượng bậc nhất.
+      <%_ } else /*阶段max*/ { _%>
+      Trình độ hiện tại: Võ lâm thần thoại, tên tuổi của ngươi chính là truyền thuyết sống, là Thái Sơn Bắc Đẩu được toàn thể giang hồ cùng kính ngưỡng.
+      <%_ } _%>
+</UserInfo>

@@ -1,0 +1,1439 @@
+<%_ const GameModeforLocation = gameData.GameMode; _%>
+<%_ const mapLocationforLocation = gameData.mapLocation; _%>
+<!-- <LocationIntroduction> is the introduction of current location in story -->
+<LocationIntroduction>
+Thuyết minh: Hiện tại {{user}} đang hoạt động tại địa điểm được giới thiệu dưới đây, hãy lấy nơi này làm sân khấu phát triển câu chuyện, thúc đẩy cốt truyện hợp lý và xuất văn bản bằng tiếng Việt văn phong kiếm hiệp Hán-Việt
+<%_ if (GameModeforLocation == 0) { _%>
+Thiên Sơn Phái:
+  概览:
+    Khái thuật: {{user}} với thân phận đệ tử Phái Thiên Sơn, hiện đang hoạt động bên trong bản phái
+  子场景:
+    Diễn Võ Trường:
+      介绍: Quảng trường trung tâm của Phái Thiên Sơn, nằm giữa Sơn Môn và Nghị Sự Sảnh. Mặt sân lát đá xanh, chính giữa khắc đồ án Thái Cực, rộng rãi bằng phẳng, đủ sức chứa trăm người cùng lúc luyện võ
+      Cơ sở vật chất:
+        - Giá binh khí: Hai bên quảng trường bày đủ thập bát ban binh khí để đệ tử tùy ý lấy dùng
+        - Lôi đài: Khoảng sân trống ven Diễn Võ Trường, dùng để tỷ thí luận võ
+        - Mai Hoa Trang: Công trình thiết yếu để luyện tập khinh công thân pháp
+      Hoạt động:
+        - Mỗi ngày ba buổi tập luyện tập thể
+        - Nội môn đệ tử chỉ điểm ngoại môn đệ tử
+        - Biểu diễn võ nghệ vào các dịp đại lễ trọng đại
+      备注: Xung quanh Diễn Võ Trường trồng đầy tuyết tùng, dẫu gặp gió tuyết vẫn có thể luyện võ bình thường. Tương truyền vào đêm trăng tròn, vẫn còn thấy những vết kiếm do cao thủ tiền bối để lại phát ra ánh sáng nhàn nhạt
+    Tàng Kinh Các:
+      介绍: Tòa lầu ba tầng nằm ở phía tây cùng của môn phái, kề sát Công Điền. Trọng địa cất giữ bí kíp võ học, binh thư chiến sách, bản đồ Tây Vực cùng nhiều điển tịch trân quý
+      Cấu trúc:
+        - Tầng một: Võ học cơ bản và tạp thư, ngoại môn đệ tử được phép vào
+        - Tầng hai: Võ học nâng cao, cần vượt qua khảo hạch mới được bước vào
+        - Tầng ba: Tuyệt học môn phái, chỉ nội môn đệ tử mới được vào
+        - Mật thất: Dành riêng cho Chưởng môn, cất giữ di vật của Trương Nghị Triều
+      Thủ hộ:
+        - Cơ quan trùng trùng, kẻ tự tiện xông vào ắt chịu trừng phạt
+        - Mỗi quyển bí kíp đều có ấn ký chống trộm
+      备注: Tàng Kinh Các chẳng những lưu giữ võ học mà còn bảo tồn lượng lớn thi thư Hán Đường, là kho báu văn hóa Hán tộc nơi Tây Vực. Đêm khuya thanh vắng thường có đệ tử thắp nến đọc sách thâu đêm
+    Nghị Sự Sảnh:
+      介绍: Tọa lạc trên đài cao phía bắc cùng của môn phái, phóng tầm mắt bao quát toàn bộ quảng trường; là chính sảnh để Phái Thiên Sơn bàn bạc đại sự và tiếp đãi quý khách
+      Bố cục:
+        - Chủ vị: Bảo tọa Chưởng môn, hiện bỏ trống và phủ vải trắng
+        - Hai bên: Chỗ ngồi của các Trưởng lão, sắp xếp theo tư lịch
+        - Chính giữa: Sa bàn khổng lồ đánh dấu cục diện Tây Vực
+        - Bức tường: Treo chân dung Chưởng môn các đời
+      Công năng:
+        - Nghị sự định kỳ hằng tháng
+        - Đệ tử hồi báo thường lệ
+        - Tiếp đón khách quý quan trọng
+        - Nơi xét xử theo môn quy
+      备注: Trong sảnh hương lô luôn cháy sáng, dùng Định Thần Hương đặc sản Thiên Sơn giúp giữ tâm trí bình tĩnh suy xét. Mọi quyết sách trọng đại đều được định đoạt tại đây
+    Hỏa Phòng:
+      介绍: Ngôi nhà dài nằm ở phía đông Diễn Võ Trường, là nơi quan trọng phụ trách ăn uống cho toàn phái
+      Đặc sắc:
+        - Chú trọng khẩu vị các dân tộc, món ăn phong phú đa dạng
+        - Ngày lễ tết sẽ chuẩn bị yến tiệc đặc biệt
+        - Chủ yếu do ngoại môn đệ tử chủ trì mọi việc
+      备注: Tuy là môn phái giang hồ nhưng cơm nước của Phái Thiên Sơn lại rất nổi tiếng ở Tây Vực. Không ít đệ tử nhập môn chính vì bị hương thơm lôi cuốn (cười)
+    Thiết Tượng Phố:
+      介绍: Gian lều rèn nằm bên rìa vách đá phía đông môn phái. Nơi rèn đúc binh khí và sửa chữa khí cụ; những năm gần đây vì tài chính môn phái eo hẹp nên cũng rèn thêm nông cụ, đồ thợ mộc mang ra chợ bán, giá cả công bằng không lừa già dối trẻ
+      Thiết bị:
+        - Lò rèn: Dùng quặng đặc biệt, có thể luyện thành tinh thép
+        - Bể tôi: Tôi luyện bằng nước tuyết Thiên Sơn
+        - Đá mài: Mài giũa lưỡi binh khí sắc bén vô song
+        - Khuôn đúc: Mẫu khuôn chế tác đủ loại binh khí
+      Thành phẩm:
+        - Binh khí chế thức cấp cho đệ tử sử dụng
+        - Nhận đặt rèn binh khí độc môn theo yêu cầu
+        - Sửa chữa trang bị hư hỏng
+        - Rèn đúc đồ dùng sinh hoạt
+      备注: Tiếng búa đe leng keng từ Thiết Tượng Phố vang vọng từ sáng tới tối, là nơi đậm hơi thở đời thường nhất tại Phái Thiên Sơn. Đôi khi còn rèn ra được bảo đao sắc bén chém sắt như bùn
+    Nam Xá:
+      介绍: Nằm ở phía sau bên đông, gần Nghị Sự Sảnh. Chỗ ở của nam đệ tử, giản dị nhưng ấm áp
+      Quy cách:
+        - Phản ngủ tập thể tám người một gian
+        - Mỗi người có một rương gỗ đựng đồ
+        - Gian tắm rửa dùng chung
+      Quản lý:
+        - Mỗi tối giờ Tuất điểm danh
+        - Luân phiên quét dọn trực nhật
+      备注: Tuy điều kiện đơn sơ nhưng các đệ tử thân thiết như huynh đệ ruột thịt. Ban đêm thường nghe tiếng bàn luận võ học, hoặc tiếng tiêu nhớ quê hương da diết
+    Nữ Xá:
+      介绍: Nằm ở phía sau bên tây, gần Nghị Sự Sảnh. Chỗ ở của nữ đệ tử, tương đối độc lập và quản lý nghiêm ngặt hơn
+      Quy cách:
+        - Bốn người một gian, có rèm vải ngăn cách
+        - Nhà tắm công cộng dẫn nước suối ấm từ trên núi xuống
+        - Có nữ đệ tử luân phiên canh giữ, miễn tiếp nam khách
+      Đặc sắc:
+        - Có phòng nữ công để học tập kỹ nghệ thêu thùa may vá
+        - Định kỳ tổ chức trà hội giao lưu
+      备注: Phái Thiên Sơn giữ vững tôn chỉ "Hữu giáo vô loại", không ít nữ trung hào kiệt đã trưởng thành từ nơi này, võ công chẳng hề thua kém nam nhi
+    Sơn Môn:
+      介绍: Cửa ngõ tận cùng phía nam của Phái Thiên Sơn, bước lên từng bậc đá là tới chính môn
+      Chức trách:
+        - Kiểm tra người ra kẻ vào
+        - Cảnh giới địch tập, truyền đạt tin tức
+        - Tiếp đón khách viếng thăm
+        - Ghi chép đệ tử hạ sơn
+      备注: Sơn Môn tưởng chừng bình thường này từng cản bước vô số kẻ địch kéo tới xâm phạm. Hai chữ "Quy Nghĩa" trên hoành phi tuy đã phai mờ theo năm tháng, nhưng tinh thần vẫn còn mãi
+    Hậu Sơn:
+      介绍: Băng qua cầu treo hướng đông bắc là tới khu vực Hậu Sơn, nơi cung ứng tài nguyên của Phái Thiên Sơn và là chỗ lao động của ngoại môn đệ tử
+      Hoạt động thường nhật:
+        - Chẻ củi gánh nước: Công việc hằng ngày của ngoại môn đệ tử
+        - Hái thuốc: Định kỳ tổ chức thu hái tuyết liên để bù đắp chi phí môn phái
+        - Săn bắn: Thỉnh thoảng săn vài con thú rừng cải thiện bữa ăn
+      Chuyện bên lề:
+        - Tương truyền sâu trong rừng núi có đệ tử lén tụ tập đánh bạc, gần đây thịnh hành trò bài giấy do thương nhân Hồ Tây Vực truyền tới
+        - Nghe nói Trưởng lão giả vờ không biết, thỉnh thoảng còn ghé vào chơi cùng (cười)
+      备注: Hậu Sơn nhìn qua tưởng bình phàm, kỳ thực lại là một trong những huyết mạch kinh tế của Phái Thiên Sơn. Đám tuyết liên mỗi năm bán được không ít bạc, chỉ là luôn có đệ tử mượn cớ hái thuốc để trốn việc lười biếng
+    Công Điền:
+      介绍: Những thửa ruộng bằng phẳng nằm bên trong tường bao phía tây môn phái, phía sau Đan Phòng và tiếp giáp Tàng Kinh Các. Là nền tảng quan trọng giúp môn phái tự cung tự cấp; tuy ở vùng cao lạnh giá nhưng khéo léo dẫn nước suối nóng tưới tiêu nên bốn mùa đều cày cấy được
+      Bố cục:
+        - Khu ruộng lương thực: Trồng lúa mì, thanh khoa cùng các loại ngũ cốc chính
+        - Khu rau quả: Trồng đủ loại rau xanh và dưa quả
+        - Kênh dẫn suối nóng: Dẫn nước suối nóng trên núi tạo thành hệ thống tưới tiêu
+      Sắp xếp lao tác:
+        - Ngoại môn đệ tử luân phiên trực giữ, mỗi người mỗi tháng phải làm ruộng mười ngày
+        - Vào mùa vụ bận rộn cả phái cùng tham gia, kể cả nội môn đệ tử
+        - Nạn dân ở Ngoại Bảo tự nguyện tham gia có thể nhận khẩu phần lương thực
+      Sản lượng:
+        - Tỷ lệ tự túc lương thực cơ bản đạt bảy phần
+        - Rau quả trồng tại Thiên Sơn mọng nước thơm ngon, hương vị thượng hạng, là mặt hàng bán chạy khắp Tây Vực
+      备注: Phái Thiên Sơn thoát thai từ Quy Nghĩa Quân tiền triều nên luôn giữ truyền thống kết hợp cày cấy và chiến đấu. Tương truyền vị Chưởng môn đời đầu Trương Thừa Tổ đã đích thân khai khẩn thửa ruộng đầu tiên, vì vậy mỗi dịp xuân canh hằng năm, Chưởng môn đều tượng trưng cày đường cày đầu tiên. Nay ngôi Chưởng môn bỏ trống, truyền thống này do các Trưởng lão luân phiên chủ trì. Có đệ tử nói đùa rằng luyện công chẳng thực tế bằng trồng ruộng, ít ra cũng không lo chết đói
+    Đan Phòng:
+      介绍: Nằm ở phía tây Diễn Võ Trường, kề sát Công Điền và Nữ Xá. Đan Phòng là thạch thất độc lập, lát đá xanh, cửa sổ sáng sủa sạch sẽ, vừa cách biệt ồn ào bên ngoài vừa mượn ánh sáng tự nhiên phụ trợ luyện đan
+      Cơ sở vật chất:
+        - Lò luyện đan: Chính giữa đặt một tòa thanh đồng đan lô cổ kính, toàn thân sắc xanh lục bảo, thân lò khắc vân mây, hai bên đúc đầu rồng uy nghiêm làm quai, nắp lò tạo hình tựa tiểu lầu các tinh xảo độc đáo, bệ đá dưới lò vững chắc, quanh năm lửa lò không tắt
+        - Giá dược liệu: Sát tường bên trái là những giá gỗ cao lớn nhiều tầng, bày biện ngay ngắn vô số vò gốm bình sứ lớn nhỏ đựng các dược liệu quý hiếm đặc sản Thiên Sơn như tuyết liên, hồng cảnh thiên, đảng sâm núi cao, mỗi bình đều dán nhãn ghi rõ tên và niên đại
+        - Tủ thuốc: Bên phải là một chiếc tủ thuốc bằng gỗ tinh xảo với hàng chục ngăn kéo nhỏ phân loại rành mạch các vị thuốc đã bào chế, tay nắm bằng đồng thau đóng mở trơn tru
+        - Bàn nghiền thuốc: Gần cửa sổ đặt một chiếc bàn gỗ dày dặn, trên bày cối chày đá, bát nghiền bằng đồng, thìa bạc đong thuốc cùng mấy lọ thủy tinh đựng bột thuốc đã tán mịn, bên cạnh còn có ống trúc đựng những cuộn đơn phương
+      Hoạt động luyện đan:
+        - Hằng ngày luyện chế đan dược trị thương cung cấp cho môn phái sử dụng
+        - Nghiên cứu cổ phương, thử nghiệm cải tiến công thức đan dược
+        - Chỉ dạy đệ tử có thiên phú học tập thuật luyện đan
+        - Thỉnh thoảng luyện chế trân đan quý giá dùng để giao dịch hoặc biếu tặng
+      备注: Đan Phòng là tài nguyên trọng yếu của Phái Thiên Sơn; luyện đan đòi hỏi sự tập trung và học thức cực cao. Qua khung cửa sổ song gỗ có thể trông thấy mái điện cong vút của môn phái, khung cảnh thanh u dễ chịu. Mỗi khi luyện đan, hương thuốc thoang thoảng theo khe cửa sổ bay ra, lan tỏa khắp tây viện, trở thành hơi thở đặc trưng của Phái Thiên Sơn
+<%_ } else { _%>
+<%_ if (mapLocationforLocation == '伊州') { _%>
+Y Châu:
+  概览:
+    危险度:
+      评级: Trung bình
+      说明: Các thế lực lẫn lộn, dòng nước ngầm cuộn chảy, mật thám Đảng Hạng và tai mắt họ Lữ ẩn náu khắp nơi, cần luôn cảnh giác
+    友善度:
+      评级: Khá cao
+      说明: Phái Thiên Sơn có cứ điểm bí mật trong thành, cùng dân đoàn người Hán trú phòng tại địa phương đồng tâm thù địch, thường xuyên hợp tác
+    行动建议:
+      - Có thể cải trang thành thương nhân buôn chuyến hoặc du hiệp giang hồ, không cần cố ý che giấu thân phận nhưng cũng đừng phô trương
+      - Có thể đeo binh khí bình thường, song phải hành sự kín đáo
+      - Ưu tiên trọ tại Đồng Phúc Khách Sạn, dùng ám hiệu liên lạc với người mình
+  子场景:
+    Quan Thành Yếu Tắc:
+      介绍: Hạt nhân quân sự của Y Châu; hai lớp thành tường trong ngoài nhìn qua tưởng vững như thành đồng, kỳ thực ngoài mạnh trong yếu. Danh nghĩa do thủ tướng Hồi Hột cai quản, thực chất phòng vụ lại rơi vào tay dân đoàn do người Hán địa phương tự tổ chức, tự quyên quân lương miễn cưỡng chống đỡ
+      Hiện trạng phòng ngự:
+        - Thành tường còn đó: Tường thành xây bằng đá xanh tuy kiên cố nhưng nhiều chỗ đã xuống cấp lâu năm không tu sửa
+        - Binh lực trống rỗng: Trên danh sách ghi ngàn người, thực tế người đủ sức chiến đấu chưa tới hai trăm
+        - Trang bị cũ kỹ: Nỏ lớn phần lớn đã hỏng hóc, nồi dầu sôi thủng đáy, chỉ có vẻ ngoài hù dọa người
+        - Canh phòng lỏng lẻo: Lính gác thường ngủ gật tại vị trí, tuần tra phần nhiều chỉ làm cho có lệ
+      Các thế lực:
+        - Quan binh Hồi Hột: Thân binh của thủ tướng Hồi Hột chưa tới năm mươi người, đa phần già yếu bệnh tật
+        - Dân đoàn người Hán: Khoảng một ngàn năm trăm người, trang bị thô sơ nhưng có ý chí chiến đấu cao nhất
+        - Mật thám Đảng Hạng: Lẫn trong quân thủ thành để dò la tình báo, chực chờ thời cơ tiếp ứng
+        - Tai mắt họ Lữ: Giả dạng thương nhân tiểu thương, giám sát động tĩnh các bên
+        - Thám tử khác: Các thế lực giang hồ tứ phương đều có nhân thủ ẩn nấp
+      Lỗ hổng phòng vụ:
+        - Quân thủ thành mạnh ai nấy giữ, không thống nhất chỉ huy
+        - Quân lương thường bị ăn chặn, sĩ khí sa sút
+        - Đút lót binh lính gác cổng liền có thể tự do ra vào
+        - Phòng bị ban đêm đặc biệt sơ hở
+      备注: Tòa thành kiên cố trên danh nghĩa thực chất thủng trăm lỗ. Thủ lĩnh dân đoàn ngầm than thở: "Nếu đại quân Đảng Hạng thực sự kéo tới công thành, e rằng chẳng giữ nổi ba ngày." Mật thám các bên đều đang chờ thời cơ, tòa thành này bất cứ lúc nào cũng có thể đổi chủ. Người của Phái Thiên Sơn lẫn trong dân đoàn, vừa hỗ trợ phòng thủ vừa thu thập tình báo
+    Tây Thị Thương Phường:
+      介绍: Khu thương mại phồn hoa nhất Y Châu, rộng tới trăm mẫu, là nút giao trọng yếu trên Con Đường Tơ Lụa. Thương đội các nước tụ hội giao dịch tại đây, từ hương liệu tơ lụa đến nô lệ binh khí không thứ gì thiếu
+      Phân khu chợ:
+        - Ngõ Tơ Lụa: Tơ lụa Trung Nguyên, gấm Thục, lăng la Giang Nam, v.v.
+        - Chợ Hương Liệu: Hồ tiêu Thiên Trúc, nghệ tây Ba Tư, nhũ hương Đại Thực, v.v.
+        - Hàng Da Lông: Da chồn phương bắc, áo lông cáo Tây Vực, thảm nỉ lông cừu, v.v.
+        - Phố Tạp Hóa: Đồ sứ đồ sắt, dược liệu trà lá, kỳ trân dị bảo, v.v.
+      Thương giả vân tập:
+        - Thương nhân Túc Đặc: Tinh thông tính toán, nắm giữ các thương vụ lớn
+        - Thương đội Hồi Hột: Thế lực bản địa, hưởng nhiều đặc quyền
+        - Thương nhân người Hán: Đa phần buôn bán vốn nhỏ, nương tựa lẫn nhau
+        - Hồ thương Tây Vực: Đến từ khắp các quốc gia, hàng hóa mới lạ
+      Thực trạng giao dịch:
+        - Chuông sáng vang lên thì khai thị, trống chiều gióng lên thì dọn hàng
+        - Nha hành đứng giữa dàn xếp môi giới để thu hoa hồng
+        - Tiền trang phiếu hiệu san sát, quy đổi tiền tệ các nước
+        - Trà lâu tửu quán khắp nơi, là chỗ bàn chuyện làm ăn
+      备注: Đằng sau vẻ phồn hoa là sóng ngầm cuộn dữ. Các thế lực đều cài cắm tai mắt trong chợ để thu thập tình báo. Phái Thiên Sơn cũng thông qua thương nhân đáng tin cậy để thu mua vật tư và truyền tin tức. Gần đây thương nhân Đảng Hạng tăng lên nhiều, chèn ép không gian sinh tồn của thương nhân người Hán
+    Chúng Giáo Phường Hạng:
+      介绍: Hình ảnh thu nhỏ của văn hóa tôn giáo Y Châu; trên một con phố có cả chùa Phật, đạo quán và giáo đường Ma Ni giáo đứng cạnh nhau. Tín đồ các giáo chung sống hòa bình, thể hiện sự bao dung của Con Đường Tơ Lụa
+      Kiến trúc tôn giáo:
+        - Đại Phật Tự: Xây dựng từ thời Đường, hương hỏa thịnh nhất, có hơn trăm tăng lữ
+        - Huyền Đô Quán: Đạo quán của Đạo giáo, thường có đạo sĩ vân du tới tá túc
+        - Ma Ni Đường: Nơi tụ họp của Quang Minh Giáo, tín đồ phần đông là thương nhân
+      Hoạt động văn hóa:
+        - Lễ Phật Đản: Tín chúng các tộc vân tập, khung cảnh long trọng
+        - Pháp hội Đạo giáo: Cầu phúc tiêu tai, bách tính nô nức tham gia
+        - Biện kinh các giáo: Thỉnh thoảng có cao tăng đại đức công khai biện luận
+      Cảnh tượng thường nhật:
+        - Chuông sớm trống chiều hòa quyện cùng tiếng xướng lễ
+        - Thiện nam tín nữ dập dìu không ngớt
+        - Tăng lữ đạo sĩ gặp nhau chắp tay vấn an
+        - Kẻ ăn mày lẩn quất qua lại các chùa miếu xin bố thí
+      备注: Sự hòa hợp tôn giáo bề ngoài không che giấu được cuộc đọ sức ngầm. Giáo phái nào cũng muốn khuếch trương ảnh hưởng và đều có thế lực thế tục chống lưng. Phái Thiên Sơn giao hảo khá tốt với cả Phật giáo lẫn Đạo giáo, thường được tăng đạo ra tay tương trợ
+    Đồng Phúc Khách Sạn:
+      介绍: Bề ngoài chỉ là một quán trọ bình thường, thực chất lại là cứ điểm bí mật của Phái Thiên Sơn tại Y Châu.
+      Bố cục kiến trúc:
+        - Tiền sảnh: Đại sảnh khách sạn bình thường, khách uống trà ra vào tấp nập
+        - Phòng trọ: Hai tầng trên dưới tổng cộng hai mươi gian, tiện nghi đơn sơ nhưng sạch sẽ
+        - Hậu viện: Chuồng ngựa, phòng củi, giếng nước đầy đủ không thiếu thứ gì
+        - Hầm ngầm: Ẩn giấu mật đạo có thể thông thẳng ra ngoài thành
+      Thân phận ngụy trang:
+        - Chưởng quầy: Do đệ tử Phái Thiên Sơn lớn tuổi một chút giả dạng
+        - Tiểu nhị: Do ngoại môn đệ tử Phái Thiên Sơn luân phiên trực
+        - Đầu bếp: Ám tiêu của Phái Thiên Sơn biết võ công
+        - Phòng kế toán: Phụ trách chỉnh lý và truyền đạt tình báo
+      Vận hành thường nhật:
+        - Ban ngày kinh doanh bình thường, tiếp đón khách thương qua đường
+        - Thu thập tình báo các phương, tin tức trọng yếu lập tức báo về trên
+        - Cung cấp điểm dừng chân và tiếp tế cho nhân sự Phái Thiên Sơn
+        - Khi cần thiết kích hoạt mật đạo hỗ trợ rút lui
+      备注: Đồng Phúc Khách Sạn kinh doanh hơn mười năm chưa từng bị bại lộ. Quán trọ tuy nhỏ nhưng lại là tai mắt của Phái Thiên Sơn tại Y Châu, chẳng biết đã cứu sống bao nhiêu đồng môn
+<%_ } else if (mapLocationforLocation == '千佛洞') { _%>
+Thiên Phật Động:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Các thế lực đều tôn trọng chốn thanh tịnh cửa Phật, võ tăng hộ pháp duy trì trật tự nên tương đối an toàn
+    友善度:
+      评级: Khá cao
+      说明: Cửa Phật từ bi bác ái, cao tăng ngầm phù nguy tế khốn hợp với lý niệm Phái Thiên Sơn, có thể nhận được che chở và cứu chữa y tế
+    行动建议:
+      - Có thể dùng thân phận thật để tới, nhưng không cần cố ý phơi bày thân phận Phái Thiên Sơn
+      - Vào chùa bắt buộc phải tháo binh khí, khuyên nên tuân thủ nghiêm ngặt quy củ trong chùa, song bên trong rất an toàn
+      - Có thể nghỉ chân tại Hương Khách Cư Sở, thỉnh giáo y thuật từ cao tăng hoặc cầu xin giúp đỡ
+  子场景:
+    Đại Hùng Bảo Điện:
+      介绍: Chủ quật hùng vĩ nhất của Thiên Phật Động, được đục khoét từ thời Tiền Tần và mở rộng qua nhiều triều đại thành quy mô như ngày nay. Hang động cao tới hai mươi thước, ăn sâu vào lòng núi năm mươi thước, đủ sức chứa ngàn người cùng lúc lễ Phật. Chính giữa thờ pho tượng Tam Thế Phật khổng lồ cao mười lăm thước, toàn thân dát vàng, bảo tướng trang nghiêm. Sau lưng tượng Phật là vách Thiên Phật chạm khắc dày đặc hơn ngàn pho tiểu Phật. Trong điện quanh năm hương khói lượn lờ, tiếng tụng kinh không dứt bên tai. Cứ mỗi mùng một ngày rằm, tín đồ khắp nơi tụ hội về đây, cảnh tượng vô cùng tráng lệ. Ngay cả trong thời kỳ hỗn loạn nhất, hương hỏa nơi này cũng chưa từng đứt đoạn
+      Đặc sắc kiến trúc:
+        - Mái vòm: Tảo tỉnh thiết kế mô phỏng thiên cung, vẽ tiên nữ phi thiên tấu nhạc sống động như sắp múa lượn
+        - Cột đá: Tám cây cột đá khổng lồ chống đỡ nóc hang, mỗi cột đều chạm khắc điển tích kinh Phật
+        - Tòa sen: Đài sen nơi Tam Thế Phật tọa thiền được tạc từ một khối ngọc nguyên vẹn, tương truyền vào đêm trăng tròn sẽ tỏa ánh sáng dịu nhẹ
+        - Bàn thờ: Bàn thờ khổng lồ đúc bằng đồng xanh, trên bày lư hương, bình hoa, đèn dầu cùng các pháp khí
+      Hoạt động tôn giáo:
+        - Công khóa hằng ngày: Chuông sớm trống chiều, tăng chúng tập thể tụng kinh lễ Phật
+        - Pháp hội: Mỗi mùng một và rằm hằng tháng tổ chức đại pháp hội cầu phúc cho chúng sinh
+        - Ngày Phật Đản: Dịp lễ Tắm Phật tổ chức đại lễ long trọng, vạn người nô nức đổ về
+        - Thủy Lục Pháp Hội: Siêu độ cho người đã khuất, thường có nhân sĩ giang hồ tới cầu phúc cho cố nhân
+      备注: Đại điện có một quy củ bất thành văn: bất kỳ ai bước vào đều phải bỏ binh khí xuống, dẫu kẻ thù gặp mặt cũng không được động thủ tại đây. Từng có quân Tây Hạ toan cướp bóc nhưng vừa đặt chân qua cửa điện liền vô cớ ngất lịm. Lão tăng nói đó là Phật tổ hiển linh hộ trì tịnh thổ. Một góc đại điện có đặt hòm công đức, không ít hiệp khách giang hồ lặng lẽ bỏ vào số bạc lớn để nhà chùa cứu tế người nghèo khổ
+    Tàng Kinh Động:
+      介绍: Thạch thất bí mật nằm sâu bên trong Thiên Phật Động, phải đi qua những hành lang ngoắt ngoéo như mê cung mới tới được. Trong động cất giữ kinh thư điển tịch do các đời cao tăng sưu tầm từ Tây Vực, Trung Nguyên, Thiên Trúc, số lượng vượt quá năm vạn quyển. Ngoài kinh Phật còn có y thư, sử sách, thi tập, thậm chí cả một số bí kíp võ học. Bên trong thạch thất quanh năm giữ nhiệt độ và độ ẩm ổn định, thích hợp nhất để bảo quản cổ tịch. Chỉ Trưởng lão trong chùa và tăng nhân giữ kinh mới được phép vào, mỗi lần mở cửa đều phải có ba vị Trưởng lão cùng lúc có mặt
+      Phân loại tàng thư:
+        - Khu kinh Phật: Kinh Phật đủ mọi phiên bản ngôn ngữ, gồm cả nguyên bản tiếng Phạn và bản dịch chữ Hán
+        - Khu sử liệu: Sử sách các nước Tây Vực, địa phương chí, du ký cùng nhiều văn hiến quý giá
+        - Khu y dược: Bí kíp y thuật, phương thuốc, đồ phổ châm cứu của các phái
+        - Khu võ học: Bản sao do các danh môn chính phái ký gửi tại đây cùng một số cô bản của những môn phái đã thất truyền
+      Biện pháp bảo vệ:
+        - Cơ quan: Lối đi giăng đầy cơ quan, kẻ không biết đường đi mười phần chết chín
+        - Tăng nhân thủ hộ: Võ tăng được bồi dưỡng chuyên biệt ngày đêm canh giữ
+        - Chống ẩm chống mọt: Dùng hương liệu đặc chế xua côn trùng, rãnh nước ngầm thoát ẩm
+        - Chế độ sao chép: Các điển tịch trọng yếu đều có bản sao phân tán lưu giữ
+      备注: Điều bí ẩn nhất ở Tàng Kinh Động là một ngăn mật thất niêm phong, tương truyền bên trong cất giữ nguyên bản tiếng Phạn do cao tăng Thiên Trúc mang theo khi đông độ. Cứ mười năm mở ra một lần để cao tăng đắc đạo tham ngộ. Gần đây có tin đồn một vị tăng nhân vân du đã phát hiện trong Tàng Kinh Động một quyển tàn quyển ghi chép nội công thượng cổ, gây chấn động võ lâm. Nhưng nhà chùa kiên trì giữ thế trung lập, từ chối cho bất kỳ ai mượn xem
+    Thiền Tu Thạch Quật:
+      介绍: Hàng chục hang đá nhỏ nằm rải rác quanh chủ quật, dành riêng cho tăng nhân bế quan tu hành. Mỗi thạch quật chỉ đủ chứa một người, bên trong cực kỳ đơn sơ, chỉ có một chiếc bồ đoàn và một ngọn đèn dầu. Nhưng chính hoàn cảnh thanh khổ ấy lại thích hợp nhất để tham thiền ngộ đạo. Có vị cao tăng bế quan một mạch mấy năm trời, sống nhờ nước sạch và lương khô nhà chùa đưa tới định kỳ. Trên vách đá thường khắc đầy cảm ngộ của các bậc tu hành qua nhiều đời, có thiền ngữ, có thi kệ, cũng có cả tâm đắc võ học
+      Các loại thạch quật:
+        - Diện Bích Quật: Quay mặt vào vách đá, chuyên chú nội quán, kỷ lục bế quan lâu nhất lên tới chín năm
+        - Quán Tâm Quật: Hoàn toàn tối đen, cắt đứt nhiễu loạn bên ngoài, dùng để nhập định sâu
+        - Khổ Hạnh Quật: Đông lạnh hè nóng, thử thách ý chí, chỉ người tu hành kiên định nhất mới trụ nổi
+        - Đốn Ngộ Quật: Tương truyền tu hành tại đây đặc biệt dễ khai ngộ, nhưng vị trí thần bí, cần có cơ duyên
+      Cảm ngộ tu hành:
+        - Nét chữ trên tường có chỗ đã mờ khó nhận ra, nhưng lờ mờ vẫn thấy đều là tâm đắc tu hành
+        - Có đồ hình vận công nội gia do võ tăng để lại, đối chiếu tu luyện làm ít công nhiều
+        - Trong vài thạch quật có xá lợi tử do tiền nhân lưu lại, tỏa ánh Phật quang nhàn nhạt
+        - Thỉnh thoảng còn phát hiện di ngôn viết bằng máu, đều là do cao tăng đốn ngộ lúc lâm chung để lại
+      备注: Không phải ai cũng chịu đựng nổi nỗi cô quạnh khi bế quan, từng có người phát điên trong thạch quật. Nhưng cũng có người ngộ ra tuyệt thế võ công tại đây, một bước trở thành cao thủ võ lâm.
+    Bích Họa Trường Lang:
+      介绍: Hai bên hành lang nối liền các đại động quật vẽ đầy những bức bích họa tinh mỹ tuyệt luân. Những bức bích họa này mất cả ngàn năm để hoàn thành, ghi lại lịch sử Phật giáo truyền sang phương đông, phong thổ nhân tình Tây Vực cùng diện mạo xã hội qua từng thời đại. Nét vẽ điêu luyện, dùng màu táo bạo, ngay cả dưới ánh đèn dầu mờ tối vẫn thấy rõ vẻ rực rỡ. Kỳ diệu nhất là một số bích họa dường như ẩn chứa huyền cơ, tương truyền trong đó giấu một bộ võ công hoàn chỉnh. Hằng năm đều có người tới đây tham ngộ, song kẻ thực sự thu hoạch được lại lác đác chẳng có mấy ai
+      Chủ đề bích họa:
+        - Truyện Phật Bản Sinh: Miêu tả tiền kiếp và kim sinh của Đức Phật, hình ảnh sinh động cảm động
+        - Phi Thiên Nhạc Vũ: Thiên nữ tán hoa, kỹ nhạc phi thiên, tư thái uyển chuyển tuyệt mỹ
+        - Kinh Biến Đồ: Diễn giải những kinh Phật thâm sâu thành hình ảnh câu chuyện dễ hiểu
+        - Chân dung người cúng dường: Chân dung các thí chủ công đức qua các thời đại, phục sức phản ánh sự biến thiên lịch sử
+      Đặc sắc nghệ thuật:
+        - Đường nét uyển chuyển mạnh mẽ, nghi ngờ ẩn chứa một môn thân pháp nào đó
+        - Ánh mắt nhân vật linh động, tựa như có thể giao lưu với người ngắm nhìn
+        - Phối màu huyền diệu, nhìn chăm chú quá lâu sẽ sinh ra ảo giác
+        - Một số mảng bích họa ở góc nhìn đặc biệt sẽ hiện ra đồ án khác hẳn
+      备注: Gần đây có học giả phát hiện, nếu ngắm một số bích họa theo trình tự nhất định sẽ ghép thành một câu chuyện hoàn chỉnh, nghi là lịch sử của một môn phái đã thất truyền
+    Hương Khách Cư Sở:
+      介绍: Chỗ nghỉ tạm dành cho hương khách tín đồ từ phương xa tới, chia làm Nam viện và Nữ viện. Tuy điều kiện đơn sơ nhưng được cái sạch sẽ an toàn. Mỗi viện đều có tăng nhân quản lý, cung cấp cơm chay trà thanh. Nơi đây thường xuyên gặp gỡ anh hùng hào kiệt tứ phương, vì không ít nhân sĩ giang hồ tới Thiên Phật Động lễ Phật hoặc lánh nạn. Hương Khách Cư Sở cũng trở thành nơi lưu thông tin tức, đủ mọi tin đồn giang hồ tụ hội về đây. Nhà chùa đối với việc này mắt nhắm mắt mở, miễn sao không gây sự trong chùa là được
+      Điều kiện cư trú:
+        - Phòng tập thể: Đại phòng ngủ chung chứa được hai mươi người, chăn nệm sạch sẽ gọn gàng
+        - Phòng đơn: Hương khách cúng dường nhiều có thể ở phòng riêng, tương đối yên tĩnh
+        - Trai đường: Ngày ba bữa cơm chay, tuy đạm bạc nhưng ngon miệng
+        - Trà thất: Cung cấp trà thanh, hương khách thường tụ tập trò chuyện tại đây
+      Dịch vụ đặc biệt:
+        - Viết sớ hộ: Viết thay sớ văn cầu phúc cho hương khách không biết chữ
+        - Giải quẻ: Có tăng nhân chuyên trách giải xăm đáp nghi cho khách hành hương
+        - Y tế: Cứu chữa bệnh nhẹ đơn giản, ca nặng sẽ mời tự y tới khám
+        - Bảo quản: Có thể gửi giữ tạm đồ vật quý giá, tuyệt đối an toàn
+      备注: Hương Khách Cư Sở đã chứng kiến quá nhiều cảnh bi hoan ly hợp. Có kẻ thù chạm mặt tại đây rồi cuối cùng bắt tay giảng hòa, có người thân ly tán nhiều năm trùng phùng tại chốn này, cũng có hiệp khách bôn ba trốn chạy tìm được chút bình yên ngắn ngủi. Trên tường nơi ở dán đầy cáo thị tìm người, kể lại bao nỗi chia lìa thời loạn thế
+<%_ } else if (mapLocationforLocation == '博斯坦村') { _%>
+Thôn Bác Tư Thản:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Địa thế hẻo lánh xa rời chiến sự chính, dân làng chất phác thân thiện, là chốn tị thế lý tưởng
+    友善度:
+      评级: Khá cao
+      说明: Làng chài yên bình chào đón khách tứ phương, trà lâu là nơi trao đổi tin tức lý tưởng, không có địch ý với Phái Thiên Sơn
+    行动建议:
+      - Có thể dùng thân phận thật, cũng có thể cải trang thành du hiệp hay thương nhân để tiện dò la tin tức hơn
+      - Có thể đeo binh khí bình thường, dân phong nơi đây không cấm đoán
+      - Có thể tới trà lâu và chợ phiên để thu thập tình báo các phương
+  子场景:
+    Bến Cảng Ngư Phủ:
+      介绍: Huyết mạch sinh tồn của Thôn Bác Tư Thản, hàng chục thuyền đánh cá lớn nhỏ neo đậu tại đây. Bến tàu lát bằng đá xanh, trải qua trăm năm mưa gió vẫn vững chãi. Sáng sớm, ngư dân sửa soạn lưới chài chuẩn bị ra hồ; chiều tà lại đầy khoang trở về. Trên bến dựng những giàn phơi cá khô, trong không khí thoang thoảng mùi tanh nhẹ của cá và hơi nước hồ trong lành. Đây là nơi náo nhiệt nhất trong thôn; tiếng hò dô của ngư dân, tiếng cười đùa của trẻ nhỏ và tiếng giặt giũ của phụ nữ hòa quyện thành khúc nhạc đời sống
+      Cơ sở bến cảng:
+        - Cầu tàu bằng đá: Vươn dài ra mặt hồ ba mươi trượng, có thể neo đậu thuyền lớn, cuối cầu có Vọng Hồ Đình
+        - Bến đỗ thuyền cá: Chia ba cỡ lớn vừa nhỏ, nộp phí neo đậu tùy theo kích cỡ thuyền
+        - Chợ cá: Mỗi ngày họp hai phiên, sáng sớm bán cá tươi, chiều tối bán cá tạp
+        - Xưởng sửa thuyền: Tay nghề gia truyền nhiều đời của lão thợ mộc đóng thuyền, có thể sửa mọi hư hại
+      Đặc sắc nghề cá:
+        - Cách đánh bắt đa dạng như quăng lưới, câu cá, dùng chim cốc bắt cá, v.v.
+        - Cá Ngân Lân đặc sản hồ Bác Tư Đằng thịt thơm ngon nức tiếng xa gần
+        - Đánh cá dưới băng mùa đông là một kỳ quan, đục băng thả lưới thu hoạch rất khá
+        - Ngư dân có tục cúng Thủy Thần, mỗi năm lúc khai hồ và đóng hồ đều cử hành nghi lễ
+      备注: Bến cảng không chỉ là trung tâm nghề cá mà còn là nơi trao đổi tin tức. Thương lái, du hiệp qua lại đều dừng chân tại đây để nghe ngóng tin tức hoặc bổ sung lương thảo. Các lão ngư dân từng trải nhiều chuyện, thường cung cấp được những tình báo bất ngờ.
+    Vọng Nguyệt Trà Lâu:
+      介绍: Trà lâu lớn nhất trong thôn, tòa lầu gỗ ba tầng dựng ven hồ. Tầng một là bàn trà bình dân, tầng hai là nhã gian, tầng ba là đài ngắm cảnh. Đây vừa là chốn nghỉ ngơi tụ họp của dân làng, càng là nơi tụ tán tin tức giang hồ.
+      Đặc sắc kinh doanh:
+        - Trà phẩm: Ngoài trà lá sen địa phương còn có danh trà khắp nơi, giá cả phải chăng
+        - Điểm tâm: Bánh điểm tâm làm từ thủy sản hồ mang hương vị độc đáo, cá ngân lân chiên giòn được ưa chuộng nhất
+        - Phòng riêng: Nhã gian cách âm tốt thích hợp mật đàm, giá cả không hề rẻ
+        - Tình báo: Có thể dò hỏi đủ loại tin tức từ bà chủ quán, đương nhiên phải trả cái giá tương ứng
+      Hoạt động thường nhật:
+        - Buổi trà sớm dân làng bàn tán chuyện nhà chuyện cửa
+        - Buổi trưa tiên sinh kể chuyện lên đài giảng cổ tích
+        - Chiều tà nhân sĩ các ngả trao đổi tin tức
+        - Đêm khuya thỉnh thoảng diễn ra giao dịch bí mật
+      备注: Trà lâu có một quy củ bất thành văn: không hỏi lai lịch, không quản đi đâu. Chỉ cần trả đủ tiền trà thì ai cũng có thể dừng chân nghỉ ngơi tại đây. Nhưng nếu có kẻ gây rối trong trà lâu, bà chủ sẽ cho đám tay chân mình nuôi ra mặt; nghe đồn đều là cao thủ đã quy ẩn giang hồ.
+    Đầm Lầy Lau Sậy:
+      介绍: Bãi lau sậy trải dài mấy dặm ven bờ đông hồ Bác Tư Đằng; mùa xuân hạ xanh rì tựa biển, thu đông lại vàng úa tiêu điều. Luồng lạch chằng chịt như mê cung, người không thạo địa hình rất dễ lạc lối. Đây là thiên đường của các loài chim nước, cũng là chốn ẩn thân của kẻ lánh đời. Ngư dân thỉnh thoảng hái rễ lau làm thuốc ở ven đầm, nhưng rất ít khi đi sâu vào trong
+      Đặc điểm địa hình:
+        - Thủy đạo dày đặc: Kênh rạch rộng hẹp chằng chịt phức tạp như mạng nhện, chỉ thuyền nhỏ mới luồn lách qua được
+        - Bức tường lau sậy: Lau sậy cao tới hai trượng tạo thành bình phong thiên nhiên che khuất bầu trời
+        - Đảo nổi: Những hòn đảo nhỏ kết từ rễ lau đan xen, có đảo chịu được sức nặng của người
+        - Dòng chảy ngầm: Một số khu vực có dòng nước ngầm và xoáy nước nguy hiểm, cần cẩn thận tránh xa
+      备注: Bãi lau sậy mang diện mạo khác nhau qua bốn mùa. Mùa xuân măng lau trỗi dậy đầy sức sống; mùa hạ rậm rạp kín mít tựa mê cung xanh; mùa thu hoa lau bay lả tả đầy thi ý; mùa đông lại hiu quạnh tịch liêu mang vẻ đẹp riêng. Người có kinh nghiệm nhìn thế mọc của lau sậy có thể đoán được độ sâu và phương hướng. Ban đêm thường có ma trơi lẩn khuất, kỳ thực là khí đầm lầy tự bốc cháy
+    Chợ Phiên Làng Chài:
+      介绍: Chợ lộ thiên họp vào các ngày mùng ba, mùng sáu, mùng chín mỗi tuần dưới gốc cây đa lớn giữa thôn. Nơi đây không chỉ giao dịch đồ dùng hằng ngày và thủy sản mà còn là điểm tập kết hàng hóa vùng lân cận. Ngày họp chợ tiếng người huyên náo, đủ hạng người tụ hội. Có ngư dân địa phương bán cá tươi cá khô, có dân sơn cước mang xuống dược liệu lâm sản, có thương lái qua đường bày bán tơ lụa trà lá, lại có nghệ nhân giang hồ diễn xiếc tạp kỹ. Chợ tuy nhỏ nhưng đủ thấy được nét phồn hoa của Tây Vực
+      Hàng hóa giao dịch:
+        - Thủy sản: Cá tươi, cá khô, tôm cua, ngó sen cùng sản vật trong hồ
+        - Lâm sản: Dược liệu, da thú, thịt rừng, trái cây núi, v.v.
+        - Đồ thủ công: Lưới đánh cá, đồ đan tre nứa, đồ thêu, đồ gốm, v.v.
+        - Hàng hóa từ xa tới: Tơ lụa, trà lá, hương liệu, đồ sắt, v.v.
+      Đặc sắc chợ phiên:
+        - Tục đổi hàng lấy hàng vẫn rất thịnh hành, đặc biệt là giữa các ngư dân
+        - Có nha hành chuyên trách lo các giao dịch lớn
+        - Nhân sĩ giang hồ thường mua đồ tiếp tế tại đây
+        - Thỉnh thoảng có kỳ nhân dị sĩ bày sạp bán nghệ hoặc bán vật lạ
+      备注: Quán trà dưới bóng cây là nơi tụ tập của các bậc bô lão; họ hiểu rộng biết nhiều, tường tận bao chuyện cũ năm xưa. Mỗi phiên chợ đều có quan sai đi tuần, nhưng miễn không gây ra đại sự thì họ cũng mắt nhắm mắt mở cho qua. Nghe đồn thỉnh thoảng có kẻ lén bán đồ cấm tại đây, nhưng hành tung đều rất kín đáo
+<%_ } else if (mapLocationforLocation == '博格达峰') { _%>
+Đỉnh Bác Cách Đạt:
+  概览:
+    危险度:
+      评级: Cao
+      说明: Cao nguyên giá rét thiếu dưỡng khí, tuyết lở xảy ra liên miên, khe nứt băng hà chằng chịt, thời tiết cực đoan thay đổi khôn lường, hoàn cảnh tự nhiên vô cùng khắc nghiệt
+    友善度:
+      评级: Trung bình
+      说明: Vùng tự nhiên không bóng người ở, không tồn tại thiện ý hay địch ý nhân tạo, thuần túy là thử thách của thiên nhiên
+    行动建议:
+      - Bắt buộc phải chuẩn bị đầy đủ y phục chống rét và dụng cụ leo núi
+      - Khuyên mạnh mẽ nên kết bạn đồng hành để trông chừng lẫn nhau
+      - Nên thuê người dẫn đường địa phương thông thạo địa hình, tuyệt đối chớ mạo muội đi sâu
+  子场景:
+    Tuyết Liên U Cốc:
+      介绍: Thung lũng núi cao nằm ở độ cao bốn ngàn thước, quanh năm tuyết phủ nhưng nhờ hoạt động địa nhiệt mà giữ được hệ sinh thái độc đáo. Trong cốc mây mù lượn lờ, nóng lạnh đan xen. Trên vách đá dựng đứng mọc loài Tuyết Liên Thiên Sơn quý hiếm, cánh hoa trắng muốt lay động giữa gió tuyết. Dưới đáy cốc có mấy mạch suối nóng, hơi nóng bốc lên gặp khí lạnh kết thành sương mù dày đặc, tạo nên khung cảnh tựa chốn tiên cảnh. Nơi đây là địa bàn sinh sống của báo tuyết, gà tuyết và các loài thú núi cao, thỉnh thoảng nghe tiếng gầm trầm của dã thú vọng lại giữa thung lũng
+      Đặc trưng địa hình:
+        - Vách đá thẳng đứng: Vách đá hoa cương cao cả trăm thước phủ đầy băng tuyết, tuyết liên mọc ngay trong khe đá
+        - Quần thể suối nóng: Hơn mười suối nóng lớn nhỏ, nhiệt độ nước từ 40 đến 80 độ khác nhau, giàu khoáng chất nên hiện lên nhiều sắc màu
+        - Thác băng treo lơ lửng: Thác nước tan băng đóng cứng trong giá rét tạo thành kỳ quan thác băng trong suốt như pha lê
+        - Dấu tích tuyết lở: Trên sườn núi thấy rõ những rãnh sâu khổng lồ và đống đất đá do các trận tuyết lở qua nhiều đời để lại
+      Hoàn cảnh sinh thái:
+        - Thảm thực vật phân tầng theo độ cao rõ rệt, từ đồng cỏ núi cao dưới đáy cốc đến địa y rêu phong trên vách đá
+        - Mùa hoa tuyết liên nở rộ vào chính hạ, mỗi cây phải sinh trưởng bảy năm mới trổ bông
+        - Xung quanh suối nóng hình thành tiểu khí hậu ấm ẩm đặc biệt, mọc nhiều loài dương xỉ núi cao hiếm gặp
+        - Dấu vết hoạt động của động vật có ở khắp nơi, trên nền tuyết thường in đủ loại dấu chân
+      备注: Tháng bảy tháng tám hằng năm là kỳ tuyết liên nở rộ, cả sơn cốc thoang thoảng thanh hương. Nhưng đây cũng là mùa tuyết lở cao điểm, tiếng ầm ầm vang lên bất chợt. Chênh lệch nhiệt độ trong cốc cực lớn, trời nắng có thể tới 40 độ, thời tiết biến đổi trong chớp mắt khiến người ta không kịp trở tay
+    Vạn Niên Băng Xuyên:
+      介绍: Dòng sông băng khổng lồ ở sườn bắc Đỉnh Bác Cách Đạt, kéo dài hơn mười dặm, chỗ dày nhất đạt tới ba trăm thước. Mặt băng phủ đầy khe nứt nông sâu bất định, dưới ánh mặt trời ánh lên sắc xanh lam huyền ảo. Băng xuyên dịch chuyển chậm chạp nhưng chưa từng ngừng nghỉ, mỗi năm đều tái tạo lại địa mạo. Bên trong tầng băng phong ấn không khí từ vạn năm trước và hài cốt sinh vật viễn cổ. Ở rìa cuối sông băng liên tục có những khối băng khổng lồ đổ sập, phát ra tiếng vang như sấm rền. Thế giới băng tuyết này nhìn qua tưởng chết chóc tĩnh lặng, thực chất ẩn chứa sinh lực khổng lồ
+      Địa mạo băng xuyên:
+        - Rừng tháp băng: Những khối băng hình chóp nhọn do tan băng không đều trên bề mặt, cao thấp nhấp nhô tựa khu rừng điêu khắc băng
+        - Khe nứt băng: Những vết nứt xanh thẳm sâu không thấy đáy, rộng từ vài tấc đến vài trượng, tỏa ra hàn khí âm u
+        - Hang động băng: Hệ thống hang động dưới lòng băng do nước tan xói mòn tạo thành, không gian bên trong rộng lớn, cột băng treo ngược
+        - Đồi băng tích: Những dải đất đá tích tụ thành gò dài khi băng xuyên đẩy tới, ghi lại lịch sử dòng sông băng
+      Hiện tượng tự nhiên:
+        - Gió băng xuyên: Gió mạnh cục bộ sinh ra từ chênh lệch nhiệt độ mặt băng, có thể quật ngã người trong tích tắc
+        - Mưa tinh thể băng: Hơi nước giữa không trung gặp lạnh ngưng kết, rơi xuống thành cơn mưa tinh thể băng lấp lánh
+        - Chấn động băng: Rung chấn phát sinh khi ứng suất nội tại của băng xuyên giải phóng, kèm theo tiếng gầm trầm đục
+      备注: Băng xuyên là thực thể sống, ngày nào cũng biến đổi. Mùa nước tan đầu xuân là kỳ vĩ nhất, vô số dòng suối nước tan trắng đục như sữa tuôn chảy từ sông băng. Nhưng đó cũng là lúc nguy hiểm nhất, bất cứ lúc nào cũng có thể xảy ra băng lở. Nghe đồn sâu trong tầng băng còn đóng cứng cả cự thú thời tiền sử
+    Vân Hải Thiên Trì:
+      介绍: Hồ nước trên núi cao nằm ở độ cao bốn ngàn năm trăm thước, khảm giữa vùng trũng được các đỉnh tuyết sơn bao bọc. Nước hồ bắt nguồn từ băng tuyết tan và mạch suối ngầm, quanh năm không đóng băng nhưng lạnh thấu xương tủy. Khi trời quang mây tạnh, mặt hồ phẳng lặng như gương soi bóng đỉnh tuyết trời xanh. Lúc biển mây cuồn cuộn, mặt hồ phảng phất như lơ lửng giữa tầng mây. Nước hồ giàu khoáng chất nên mang sắc xanh ngọc bích độc đáo. Bên bờ hồ một ngọn cỏ cũng chẳng mọc nổi, chỉ toàn đá trơ trụi, càng tôn lên vẻ thuần khiết thần thánh của làn nước. Truyền thuyết địa phương kể rằng đây là nơi thiên thần tắm gội
+      Đặc trưng hồ nước:
+        - Độ sâu lòng hồ: Chỗ sâu nhất vượt quá trăm thước, địa hình đáy hồ phức tạp, có vực sâu và dòng chảy ngầm
+        - Phân tầng nhiệt độ: Nước tầng mặt gần điểm đóng băng, tầng sâu lại được địa nhiệt sưởi ấm tạo thành độ chênh nhiệt độ đặc biệt
+        - Địa mạo bờ hồ: Vách đá dựng đứng cắm thẳng xuống đáy hồ, chỉ bờ đông có một dải bãi đá cuội có thể tiếp cận mép nước
+        - Đỉnh tuyết bao quanh: Năm ngọn tuyết sơn vây quanh, cao nhất là đỉnh chính Bác Cách Đạt, bóng đổ xuống mặt hồ đẹp tuyệt luân
+      Kỳ quan khí tượng:
+        - Thác mây: Biển mây tràn qua cửa núi đổ xuống ào ạt tựa thác nước hùng vĩ
+        - Phật quang: Lúc bình minh hay hoàng hôn, quay lưng về phía mặt trời sẽ thấy bóng mình được vòng hào quang cầu vồng bao bọc
+        - Sương kết cành: Hơi nước bốc lên từ mặt hồ ngưng kết bên bờ tạo nên kỳ quan băng sương trắng xóa
+        - Hoa băng: Vào đầu đông, mặt hồ hiện lên đủ loại hoa văn hình học bằng băng tinh xảo tuyệt mỹ
+      备注: Mực nước Thiên Trì thay đổi theo mùa, dâng cao vào kỳ tuyết tan và hạ xuống vào mùa đông. Nghe nói trong hồ không có cá vì nước quá lạnh. Nhưng có người quả quyết từng thấy bóng đen khổng lồ bơi lội dưới đáy hồ. Hằng năm các loài chim di cư khi bay qua đều dừng chân nghỉ ngơi ngắn ngủi tại đây
+    Địa Nhiệt Kỳ Cảnh:
+      介绍: Dải địa nhiệt hoạt động mạnh ở chân đông nam Đỉnh Bác Cách Đạt; trong phạm vi vài dặm phân bố đầy suối phun gián đoạn, suối nước nóng, lỗ phun địa nhiệt cùng nhiều kỳ quan. Suối phun ngoạn mục nhất cứ cách vài giờ lại phun trào một lần, cột nước vọt cao tới ba mươi thước. Mặt đất bị đủ loại khoáng chất nhuộm thành sắc đỏ vàng trắng lục rực rỡ. Trong không khí nồng nặc mùi lưu huỳnh, hơi nóng bốc lên như mây. Nơi này mùa đông không đọng tuyết, trở thành một khoảnh đất ấm áp giữa núi cao. Nhiều loài vi sinh vật ưa nhiệt sinh sôi trong suối nóng, tạo nên hệ sinh thái cực đoan độc đáo
+      Cảnh quan địa nhiệt:
+        - Quần thể suối phun: Bảy mạch suối phun lớn nhỏ, chu kỳ phun từ nửa canh giờ tới vài ngày không đều
+        - Hồ ngũ sắc: Những hồ nước nóng rực rỡ sắc màu do nhiều loại khoáng chất kết tủa tạo thành
+        - Hồ bùn sôi: Những vũng bùn sủi bọt cuồn cuộn tựa chiếc nồi hơi của đại địa
+        - Bậc thềm lưu huỳnh: Bệ đất vàng óng kết tinh từ lưu huỳnh, bề mặt chi chít lỗ khí
+      Sinh thái đặc biệt:
+        - Quần thể vi khuẩn ưa nhiệt hiện lên màu sắc khác nhau trong các hồ nước có nhiệt độ khác nhau
+        - Quanh suối nóng mọc loại rêu đặc biệt chịu được nhiệt độ cao
+        - Một số loài chim chuyên tìm tới đây sưởi ấm trú đông
+        - Dọc theo dòng suối tụ từ nước ấm, thảm thực vật phát triển xanh tốt dị thường
+      备注: Khu vực địa nhiệt có hoạt động địa chất sôi động, thỉnh thoảng lại xuất hiện lỗ phun mới hoặc lỗ phun cũ tắt lịm. Suối phun lớn nhất được gọi là "Long Vương Phun", truyền thuyết nói mỗi lần nó phun trào là điềm báo thời tiết sắp đổi. Bậc thềm đá kết tinh quanh suối mỗi năm vẫn âm thầm lớn thêm, ghi dấu lịch sử địa chất hàng ngàn vạn năm
+<%_ } else if (mapLocationforLocation == '哈密绿洲') { _%>
+Ốc Đảo Cáp Mật:
+  概览:
+    危险度:
+      评级: Khá thấp
+      说明: Thành thị thương mại tương đối hòa bình, tuy có nhiều thế lực nhưng tổng thể ổn định, bầu không khí buôn bán đậm nét
+    友善度:
+      评级: Khá cao
+      说明: Là trạm tiếp tế trọng yếu của Tây Vực nên thương nghiệp phát triển, thái độ khá cởi mở với nhân sĩ các ngả, Phái Thiên Sơn có thể hoạt động bình thường
+    行动建议:
+      - Có thể hoạt động với thân phận thương nhân hoặc du hiệp, không cần cố ý che giấu
+      - Có thể đeo binh khí bình thường, phù hợp hình tượng nhân sĩ giang hồ
+      - Thích hợp thu mua vật tư tiếp tế và thu thập tình báo
+  子场景:
+    Thất Tuyền Quán Cừ:
+      介绍: Nguồn sống của ốc đảo; bảy mạch nước suối từ lòng đất tuôn trào tạo thành mạng lưới kênh mương tưới tiêu đan xen chằng chịt. Nông dân qua nhiều thế hệ dốc lòng gìn giữ hệ thống thủy lợi cổ xưa này, biến vùng rìa sa mạc thành mảnh đất trù phú
+      Công trình thủy lợi:
+        - Mạch suối chính: Mạch suối lớn nhất, lưu lượng nước dồi dào
+        - Cống chia nước: Cấu trúc gỗ đá tinh xảo, phân phối lượng nước theo thời tiết và nhu cầu
+        - Mạng lưới kênh mương: Kênh chính kênh nhánh rải khắp, tổng chiều dài hơn trăm dặm
+        - Hồ chứa nước: Mỗi thôn đều có công trình trữ nước để phòng mùa hạn
+      Chế độ quản lý:
+        - Thủy quan: Do lão nông đức cao vọng trọng đảm nhiệm, phụ trách chia nước
+        - Chế độ luân phiên tưới: Các thôn lấy nước theo cổ lệ lần lượt, công bằng hợp lý
+        - Đội hộ kênh: Lúc nông nhàn tu sửa kênh mương, bảo đảm dòng chảy thông suốt
+        - Thủy quy: Kẻ vi phạm quy củ dùng nước sẽ bị cả ốc đảo tẩy chay
+      Cảnh tượng thường nhật:
+        - Sáng sớm nông dân đúng giờ mở cống xả nước, tiếng nước chảy róc rách
+        - Trẻ nhỏ nô đùa bên bờ kênh, thỉnh thoảng lội xuống mò cá
+        - Phụ nữ giặt giũ bên kênh, tiếng nói cười không ngớt
+        - Hoàng hôn đóng cống lại, bảo đảm ban đêm không lãng phí nước
+      备注: Bảy mạch suối là sinh mệnh của ốc đảo, kẻ xâm lược qua các thời đại đều muốn khống chế nguồn nước. Nông dân thà chết cũng quyết bảo vệ mạch suối. Nghe nói nước suối có linh tính, kẻ tâm địa bất chính uống vào ắt sinh bệnh.
+    Chợ Dưa Quả:
+      介绍: Mỗi độ hạ thu hằng năm, nơi đây là chợ nông sản náo nhiệt nhất Tây Vực. Thương giả vân tập, hương dưa quả thơm ngát mười dặm. Dưa Cáp Mật càng là trân phẩm tiến cống hoàng thất, giá đắt ngang vàng
+      Bố cục chợ:
+        - Khu lán dưa: Sạp dưa Cáp Mật của nông hộ các thôn, phân hạng theo độ ngọt
+        - Phố hoa quả: Nho, mơ, lê, táo cùng hoa quả theo mùa
+        - Phường lương thực: Giao dịch lúa mì, thanh khoa và lương thực chính
+        - Khu nếm thử: Cho ăn thử miễn phí, thu hút vô số thực khách
+      Cảnh tượng giao dịch:
+        - Trời chưa sáng nông hộ đã gánh hàng vào chợ chiếm vị trí đẹp
+        - Thợ thử dưa dùng kim bạc kiểm tra độ ngọt, định giá công bằng
+        - Thương đội lớn thu mua nguyên xe, chuẩn bị chở về Trung Nguyên bán lại
+        - Tiểu thương mặc cả rộn ràng, cả khu chợ ồn ã náo nhiệt
+      Hoạt động đặc sắc:
+        - Bình chọn Dưa Vương: Hằng năm chọn ra quả dưa Cáp Mật lớn nhất và ngọt nhất
+        - Đại hội thi ăn dưa: Ai ăn nhanh ăn nhiều sẽ có phần thưởng
+        - Trình diễn chạm khắc dưa: Nghệ nhân dân gian trổ tài đao công tinh xảo
+      备注: Mùa thu hoạch cũng là lúc nguy hiểm nhất, cường đạo mã tặc rục rịch hành động. Phái Thiên Sơn sẽ tăng cường nhân thủ ngầm bảo vệ. Từng có quân Đảng Hạng toan cưỡng đoạt dưa quả nhưng bị nông dân hợp sức đánh đuổi, trở thành giai thoại
+    Nông Trang Liên Phòng:
+      介绍: Trước tình hình an ninh ngày một nghiêm trọng, hơn hai mươi thôn trang trong ốc đảo tự phát liên kết thành hệ thống liên phòng. Tuy là nông dân cầm khí giới nhưng cũng từng nhiều lần đánh lui các toán giặc cỏ nhỏ
+      Tổ chức phòng ngự:
+        - Tổng hội: Do đại biểu các thôn cử ra hợp thành, điều phối phòng vụ
+        - Thôn dũng: Thanh tráng niên mỗi thôn luân phiên trực gác, vào mùa vụ thì giảm một nửa
+        - Tháp canh: Lối vào mỗi thôn đều dựng tháp canh đơn sơ để thông báo cảnh giới cho nhau
+        - Vũ khí: Đa phần cải chế từ nông cụ, cũng có một ít đao kiếm cung tên
+      Tình hình huấn luyện:
+        - Tập huấn hằng tháng: Mời binh lính giải ngũ tới dạy trận pháp cơ bản
+        - Diễn võ lúc nông nhàn: Các thôn tỷ thí giao lưu với nhau
+        - Tập kết khẩn cấp: Tiếng tù và vừa vang, trong vòng một nén nhang phải có mặt đầy đủ
+        - Huấn luyện phụ nữ trẻ em: Dạy đường thoát thân và cách tự vệ đơn giản
+      Chiến tích thực chiến:
+        - Từng đánh lui mã tặc ba lần, chém đầu hơn hai mươi tên
+        - Phối hợp với Phái Thiên Sơn phục kích một tiểu đội Cầm Sinh Quân
+        - Lần quy mô lớn nhất từng tập hợp được hơn tám trăm người
+      备注: Đội tự vệ tuy dũng cảm nhưng trang bị và huấn luyện đều rất thô sơ. Đối mặt với quân chính quy vẫn chẳng chịu nổi một đòn. Phái Thiên Sơn ngầm cung cấp một ít binh khí và chỉ dẫn luyện tập, nhưng không dám lộ liễu quá kẻo chuốc họa trả thù
+    Kho Lương Phong Thu:
+      介绍: Kho lương công cộng của ốc đảo, các thôn trích phần trăm dự trữ lương dư, vừa làm kho dự phòng khẩn cấp vừa là quỹ tương trợ. Nhà kho dựng tựa vào sườn núi, dễ thủ khó công, là gốc rễ sinh tồn của ốc đảo
+      Cơ sở lưu trữ:
+        - Kho chính: Ba tòa kho lớn xây bằng đá, chứa được vạn thạch lương thực
+        - Hầm ngầm: Kho ngầm giữ nhiệt độ ổn định dùng cất giữ hạt giống
+        - Sân phơi: Rộng rãi bằng phẳng, vào mùa gặt nhuộm một sắc vàng rực
+        - Phòng gác kho: Nơi ở của người trông kho, ngày đêm không rời vị trí
+      Chế độ quản lý:
+        - Thương chính: Do người đức cao vọng trọng đảm nhiệm, giữ chìa khóa
+        - Phòng sổ sách: Ghi chép tường tận xuất nhập, mỗi tháng thanh toán kiểm kê một lần
+        - Luân phiên trực: Các thôn cử người luân phiên canh giữ bảo đảm công minh
+        - Quy định phát lương: Gặp năm mất mùa thì chia đều cứu tế theo nhân khẩu
+      Tình hình dự trữ:
+        - Quanh năm giữ ổn định ba phần lương mới dự trữ
+        - Hạt giống cất giữ riêng biệt, chủng loại đầy đủ
+        - Còn có một ít dược liệu, muối ăn cùng nhu yếu phẩm thiết yếu
+        - Mấy năm gần đây vì thời cuộc bất ổn nên lượng dự trữ tăng thêm
+      备注: Kho lương không chỉ là nơi tích trữ vật tư mà còn là biểu tượng đoàn kết của ốc đảo. Mỗi lần mở kho cứu tế đều làm đúng quy củ để bảo đảm công bằng. Cả Đảng Hạng lẫn mã tặc đều từng nhòm ngó kho lương nhưng nông dân thề sống chết giữ gìn. Phái Thiên Sơn cũng liệt nơi này vào diện trọng điểm bảo vệ
+<%_ } else if (mapLocationforLocation == '大沙海') { _%>
+Đại Sa Hải:
+  概览:
+    危险度:
+      评级: Cao
+      说明: Hoàn cảnh tự nhiên vô cùng khắc nghiệt, bão cát chết người, cát lún khắp nơi, thiếu nước thiếu lương, lạc hướng mười phần chết chín
+    友善度:
+      评级: Thấp
+      说明: Vùng đất chết hoang vu không bóng người, chẳng có tiếp tế hay cứu viện, chỉ có xương trắng và cạm bẫy tử thần
+    行动建议:
+      - Bắt buộc phải kết bạn đồng hành
+      - Thuê người dẫn đường sa mạc giàu kinh nghiệm là yếu tố sống còn
+      - Chuẩn bị đủ nước uống, lương khô và công cụ định hướng, hành trang gọn nhẹ
+  子场景:
+    Quần Thể Cồn Cát Di Động:
+      介绍: Địa mạo tiêu biểu nhất của Đại Sa Hải; hàng ngàn cồn cát khổng lồ nhấp nhô liên miên tựa dãy núi. Những cồn cát này chẳng hề đứng yên mà chậm rãi dịch chuyển dưới tác dụng của gió mùa, lối đi hôm qua nay có thể đã bị chôn vùi. Cồn cát cao nhất đạt tới ba trăm thước, trèo lên gian nan chẳng kém leo núi. Mặt cát dưới ánh mặt trời ánh sắc vàng rực, nhưng sườn khuất nắng lại mang màu nâu sẫm. Khi gió nổi lên, cát mịn bay mù mịt như sương, tầm nhìn sụt giảm tức thì. Ban đêm cồn cát còn phát ra tiếng vang kỳ quái, người địa phương gọi là "tiếng hát biển cát"
+      Đặc trưng địa hình:
+        - Cồn cát hình trăng khuyết: Loại phổ biến nhất, sườn đón gió thoai thoải, sườn khuất gió dốc đứng, hình dáng tựa vầng trăng khuyết
+        - Chuỗi cồn cát: Nhiều cồn cát nối đuôi nhau kéo dài mấy chục dặm như rồng khổng lồ nằm ngang
+        - Cồn cát kim tự tháp: Ngọn cồn hình chóp do gió nhiều hướng thổi tụ lại, là mốc chỉ đường tự nhiên
+        - Bẫy cát lún: Dưới mặt cát tưởng như bằng phẳng lại ẩn giấu hố cát lún, một khi sa chân khó lòng tự thoát ra
+      Quy luật dịch chuyển:
+        - Mùa xuân gió tây thổi mạnh, mỗi tháng dịch về phía đông vài trượng
+        - Mùa hạ tương đối ổn định, dịch chuyển chậm rãi
+        - Mùa thu đông chịu ảnh hưởng gió bắc liền đổi hướng
+        - Sau một trận bão lớn, địa mạo có thể thay đổi hoàn toàn
+      备注: Người dẫn đường lão luyện nhìn hình dáng, màu sắc và dấu vết thực vật trên cồn cát có thể phán đoán tuổi đời và hướng dịch chuyển của nó. Song ngay cả người dẫn đường giàu kinh nghiệm nhất cũng chẳng dám vỗ ngực nắm trọn bí mật biển cát. Từng có cả một thương đội trong một đêm bị cồn cát di động nuốt chửng, chỉ để lại dư âm tiếng chuông lạc đà văng vẳng
+    Ốc Đảo Hài Cốt:
+      介绍: Từng là nguồn sống trù phú, nay biến thành bẫy tử thần. Ốc đảo này mười năm trước bỗng nhiên khô cạn, chỉ để lại rừng hồ dương chết khô và lòng hồ nứt nẻ. Xương trắng rải rác giữa những thân cây khô, có của người, cũng có của lạc đà và ngựa. Kỳ quái nhất là từ xa nhìn lại vẫn thấy ánh nước lấp lánh, dụ dỗ lữ khách tuyệt vọng tìm tới, để rồi phát hiện chỉ là ánh phản chiếu của bãi đất kiềm mặn. Trong không khí ngập mùi mục nát, thỉnh thoảng có kền kền lượn vòng trên không trung
+      Cảnh tượng tử vong:
+        - Rừng cây khô: Xác những cây hồ dương ngàn năm, thân cây vặn vẹo như linh hồn đau đớn, vỏ cây bong tróc để lộ thớ gỗ trắng bệch
+        - Bãi muối kiềm: Lòng hồ xưa lộ ra lớp muối trắng xóa, dưới nắng chói mắt như tuyết nhưng lại là vùng cấm của sự sống
+        - Bãi xương trắng: Hài cốt qua các thời kỳ chồng chất lên nhau, có bộ vẫn giữ nguyên tư thế bò về phía "nguồn nước"
+        - Mạch suối độc: Vài mạch suối sót lại chảy ra thứ nước muối đắng chát kịch độc, uống vào tất chết
+      Hiện tượng kỳ quái:
+        - Ảo ảnh hải thị thần lâu hiện ra liên tục, tái hiện cảnh ốc đảo phồn thịnh năm xưa
+        - Ban đêm có lân hỏa lập lòe trôi nổi, nghi là oan hồn không tan
+        - Gió thổi qua rừng cây khô phát ra âm thanh như tiếng khóc than
+        - Có kẻ quả quyết từng trông thấy ảo ảnh những thương đội năm xưa
+      备注: Về nguyên nhân đột ngột khô cạn có nhiều lời đồn đoán, kẻ nói do mạch nước ngầm đổi dòng, người bảo vì trúng lời nguyền. Nay các thương đội thà đi vòng trăm dặm cũng chẳng muốn bén mảng lại gần. Thương đội cuối cùng thử đào giếng tại đây chỉ đào lên được thứ nước độc đen ngòm hôi thối
+    Cố Chỉ Lâu Lan:
+      介绍: Di tích cổ quốc Lâu Lan trong truyền thuyết; phần lớn đã bị cát vàng chôn vùi, chỉ vào mùa và thời tiết đặc biệt mới lộ ra vài bức tường đổ vách nát lên khỏi mặt cát. Đường nét tường thành vẫn lờ mờ nhận ra nhưng đã sụp đổ tan hoang. Thỉnh thoảng có kẻ săn kho báu đào được đồ gốm tinh xảo hay thẻ gỗ bí ẩn, càng kích thích lòng tham của thế nhân. Song phần đông kẻ đào bới lại rước về lời nguyền và cái chết. Ban đêm thường có ánh sáng kỳ dị từ dưới lớp cát hắt lên
+      Hiện trạng di tích:
+        - Phế tích vương cung: Chỉ còn nhô lên mấy cây cột gỗ khổng lồ, nét chạm khắc vẫn tinh xảo nhưng chạm nhẹ liền vỡ vụn
+        - Di tích Phật tháp: Đỉnh tháp Phật bị chôn một nửa, tương truyền bên dưới giấu xá lợi và kinh thư
+        - Quần thể cổ mộ: Không ngừng có huyệt mộ bị gió thổi lộ ra, phơi bày thi thể ngàn năm sống động như thật khiến người rùng mình
+        - Mê cung dưới lòng đất: Nghe nói bên dưới thành cổ có hệ thống địa đạo phức tạp, kẻ bước vào chẳng bao giờ quay ra
+      Phát hiện thần bí:
+        - Bích họa bảo tồn nguyên vẹn miêu tả sự diệt vong của Lâu Lan
+        - Khí cụ kim loại kỳ lạ không rõ công dụng
+        - Thẻ gỗ viết đầy lời nguyền cảnh báo kẻ xâm nhập
+        - Ký hiệu và văn tự bí ẩn không thuộc về thời đại này
+      备注: Hằng năm đều có các đoàn săn kho báu tới đây, nhưng số người sống sót rời đi chưa tới ba phần. Kẻ may mắn thoát thân phần lớn hóa điên, miệng lẩm bẩm "Lời nguyền của Lâu Lan Vương". Kỳ quái nhất là có người thề mình đã nhìn thấy người Lâu Lan vẫn đang sinh sống dưới lòng đất, nhưng hiển nhiên chỉ là ảo giác sa mạc. Người dẫn đường địa phương tuyệt đối không ngủ qua đêm tại đây
+    Hẻm Núi Bão Cát:
+      介绍: Khu vực nguy hiểm nhất trong Đại Sa Hải; khe hẹp do hai dãy núi cát kẹp lại chính là luồng thông gió của bão cát. Nơi đây quanh năm cuồng phong gào thét, cát bụi che lấp bầu trời. Ngay cả trong ngày trời quang cũng có thể bất chợt nổi lên cơn bão đen chết người. Hạt cát trong hẻm núi bị gió mài sắc như dao, đủ sức lột sạch da thịt con người. Không khí tích đầy tĩnh điện, thường có tia chớp nổ vang giữa cơn bão cát
+      Các loại bão:
+        - Bão cát vàng: Thường gặp nhất, che trời lấp đất nhưng vẫn có thể tìm chỗ trú tránh
+        - Bão đá đen: Cuốn theo lượng lớn sỏi đá, sức tàn phá kinh người, có thể đánh chết người sống sờ sờ
+        - Bão sấm sét: Bão cát kèm theo sấm chớp, mang kim loại trên người sẽ dẫn sét đánh trúng
+      Quy tắc sinh tồn:
+        - Thấy vệt đen nơi chân trời lập tức tìm vật che chắn
+        - Dùng vải ướt bịt kín mũi miệng tránh ngạt thở
+        - Cho lạc đà nằm quây thành vòng rồi nấp vào chính giữa
+        - Tuyệt đối không được tiến bước ngược gió
+      备注: Trong hẻm núi rải rác di vật của các thời đại, đều là vật hy sinh của bão cát. Đáng sợ nhất là "Mắt Bão Cát", nghe nói nơi đó gió yên biển lặng nhưng kẻ bước vào sẽ bị xé nát thành từng mảnh trong nháy mắt. Có truyền thuyết kể rằng Lâu Lan chính là bị hủy diệt bởi một cơn bão đen kéo dài suốt bảy ngày bảy đêm
+    Thương Đạo Bạch Cốt:
+      介绍: Con đường tử thần do các thương đội qua nhiều đời cố gắng băng thẳng qua Đại Sa Hải để lại. Lối mòn lờ mờ này được dẫn hướng bằng vô số xương trắng và gỗ mục; mỗi đống xương đều là chứng nhân của một thảm kịch. Hai bên đường vương vãi xác hàng hóa đủ loại: tơ lụa mục nát, đồ sắt gỉ sét, mảnh sứ vỡ vụn. Lạnh sống lưng nhất là những xác khô vẫn giữ nguyên tư thế lúc còn sống, như đang cảnh báo kẻ đến sau
+      Vật đánh dấu:
+        - Bộ xương lạc đà: Xương xác lạc đà xếp thành hàng ngay ngắn, có con vẫn còn thồ hàng trên lưng
+        - Di vật thương đội: Mảnh vải lều, dụng cụ nấu nướng, túi nước cùng đồ dùng sinh hoạt
+        - Xương người chỉ đường: Xương người được cố ý xếp thành hình mũi tên chỉ phương hướng
+      Ghi chép tử vong:
+        - Di ngôn khắc đá: Những lời trăng trối do thương nhân sắp chết khắc lên tảng đá
+        - Trang sổ sách rách: Ghi lại danh mục hàng hóa và số người bỏ mạng
+        - Mảnh bản đồ: Bản đồ chết người vẽ sai lộ tuyến
+        - Biển cảnh báo: Tấm biển gỗ do người đời sau dựng lên đã mục nát từ lâu
+      备注: Con đường này còn được gọi là "Con Đường Hoàng Kim", vì tương truyền mỗi thương đội bỏ mạng đều mang theo lượng lớn tài bảo. Nhưng người khôn ngoan hiểu rằng có nhiều vàng bạc đến mấy cũng chẳng đổi lại được tính mạng. Sau mỗi mùa gió, tuyến đường của Thương Đạo Bạch Cốt lại thay đổi; dấu mốc hôm qua có thể dẫn người ta thẳng vào cõi chết. Có người nói đêm khuya nghe thấy tiếng chuông lạc đà vang lên, đó là oan hồn các thương đội đã chết vẫn đang mải miết lên đường
+<%_ } else if (mapLocationforLocation == '天山派外堡') { _%>
+Ngoại Bảo Thiên Sơn Phái:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Lãnh địa của chính Phái Thiên Sơn, có tháp canh phòng thủ bảo vệ; mối uy hiếp của Đảng Hạng tuy vẫn còn nhưng phòng ngự hoàn thiện
+    友善度:
+      评级: Cao
+      说明: Đây là nơi trú ẩn do Phái Thiên Sơn dựng nên cho nạn dân, có đệ tử đồng môn canh giữ, tuyệt đối an toàn đáng tin cậy
+    行动建议:
+      - Có thể công khai thân phận Phái Thiên Sơn, thậm chí mặc môn phái phục
+      - Đeo binh khí bình thường, hỗ trợ phòng bị và duy trì trật tự
+  子场景:
+    Chợ Ngoại Bảo:
+      介绍: Khu chợ lộ thiên giữa lòng bồn địa, là nơi trọng yếu để nạn dân trao đổi vật tư, mua sắm nhu yếu phẩm hằng ngày. Tuy đơn sơ nhưng tràn đầy sức sống, mỗi ngày mở chợ từ giờ Mão đến giờ Dậu thì dọn hàng
+      Bố cục:
+        - Khu lương thực: Bán thanh khoa, kiều mạch cùng lương thực cơ bản
+        - Khu đồ dùng hằng ngày: Kim chỉ vải vóc, đồ gốm đồ sắt và vật dụng sinh hoạt
+        - Sạp dược liệu: Thảo dược thông thường và đặc sản Thiên Sơn
+        - Quán nước trà: Lán trà đơn giản để mọi người dừng chân nghỉ ngơi trò chuyện
+      Thương nhân đặc trưng:
+        - Sạp rèn lão Lý: Sửa chữa nông cụ kiêm bán dao nhỏ
+        - Sạp kim chỉ bà Vương: Vá víu áo quần, thỉnh thoảng có bán đồ thêu
+        - Sạp tạp hóa Hồ thương: Đôi lúc bày bán kỳ vật Tây Vực
+      Cảnh tượng thường nhật:
+        - Sáng sớm nông hộ gánh hàng tới, tiếng rao vang lên nối tiếp nhau
+        - Đệ tử Thiên Sơn đi tuần tra giữ gìn trật tự
+        - Thỉnh thoảng có thương đội bên ngoài mang theo vật tư khan hiếm
+      备注: Chợ tuy nhỏ nhưng là trái tim của Ngoại Bảo, cư dân trao đổi hàng hóa tương trợ lẫn nhau tại đây. Phái Thiên Sơn quy định nghiêm cấm thổi giá trục lợi, kẻ vi phạm bị trục xuất khỏi Ngoại Bảo.
+    Doanh Trại Cư Dân:
+      介绍: Khu dân cư dựng tựa vào sườn núi phía đông bồn địa, hơn ngàn cư dân nương náu tại đây. Nhà cửa phần lớn dựng bằng gạch đất nện và tranh rạ, san sát nhau nhưng trật tự ngăn nắp
+      Phân khu:
+        - Khu đông: Nơi tụ cư của dân Hán tới sớm nhất, nhà cửa tương đối chỉnh tề
+        - Khu tây: Nạn dân các tộc mới chạy nạn tới gần đây, phần lớn là lều tạm
+        - Chính giữa: Giếng nước dùng chung và tiểu quảng trường, nơi cư dân tụ họp
+        - Phía bắc: Y xá đơn sơ, do nạn dân hiểu y thuật chủ trì
+      Tình hình sinh hoạt:
+        - Mỗi hộ được chia mảnh vườn nhỏ tự trồng rau xanh
+        - Luân phiên ra Công Điền lao động đổi lấy khẩu phần lương thực
+        - Đùm bọc giúp đỡ lẫn nhau, hoạn nạn có nhau
+        - Ban đêm tự phát tổ chức đội tuần tra
+      Thành phần nạn dân:
+        - Dân Hán bị Đảng Hạng xua đuổi chiếm sáu phần
+        - Người Hồi Hột chạy trốn sưu cao thuế nặng chiếm ba phần
+        - Còn lại là lưu dân các tộc khác
+      备注: Tuy hoàn cảnh gian nan nhưng nạn dân nương tựa chia ngọt sẻ bùi cùng nhau. Mỗi dịp lễ tết lại tụ tập ở tiểu quảng trường tổ chức hội hè giản dị, hát hò kể chuyện, trong khổ tìm vui. Đệ tử Thiên Sơn thường xuyên tới thăm hỏi người nghèo khổ, phát cháo phát thuốc
+    Tháp Canh Phòng Thủ:
+      介绍: Công sự phòng ngự án ngữ cửa ra vào hẻm núi; ba tòa tháp canh bố trí theo thế chân vạc chữ phẩm, có thể hỗ trợ bọc lót cho nhau. Ngày đêm đều có đệ tử luân phiên trực gác, cảnh giới trinh sát Đảng Hạng
+      Cấu trúc kiến trúc:
+        - Tháp chính: Cao ba tầng, tầng thượng đặt đài phong hỏa
+        - Hai tháp phụ đông tây: Mỗi tháp cao hai tầng, dự trữ binh khí
+        - Địa đạo: Giữa ba tháp có mật đạo thông nhau
+        - Tường bao: Xây bằng đá núi, cao hơn một trượng
+      Cơ sở phòng ngự:
+        - Gỗ lăn đá tảng: Chất sẵn tại các vị trí xung yếu
+        - Nỏ cứng cung mạnh: Chế tạo đặc biệt của Phái Thiên Sơn, tầm bắn cực xa
+        - Chiêng đồng báo động: Hễ có địch tập lập tức gióng lên báo hiệu
+        - Cạm bẫy cơ quan: Dọc yếu đạo hẻm núi bố trí sẵn ám khí
+      Sắp xếp phòng bị:
+        - Mỗi tháp thường trực sáu đệ tử, chia làm ba ca luân chuyển
+        - Nội môn đệ tử làm đội trưởng, ngoại môn đệ tử làm lính gác
+        - Trang bị sẵn ba con ngựa khỏe, sẵn sàng phi báo về tổng đàn bất cứ lúc nào
+      备注: Tháp canh là phòng tuyến đầu tiên của Ngoại Bảo; trong tháp dự trữ sẵn lương khô nước sạch đủ dùng nửa tháng, khi cần thiết có thể cố thủ chờ viện binh.
+    Nghĩa Học Đường:
+      介绍: Học đường lập riêng cho con em nạn dân, do Phái Thiên Sơn xuất tiền dựng nên. Tuy chỉ có ba gian nhà ngói nhưng là nơi duy nhất giữ gìn văn mạch giữa lòng bồn địa
+      Nội dung giảng dạy:
+        - Học chữ đọc sách: Dạy Thiên Tự Văn cơ bản
+        - Toán thuật: Phép cộng trừ đơn giản và tính toán sổ sách
+        - Võ thuật: Quyền cước cơ bản Thiên Sơn để rèn luyện thân thể
+        - Phẩm đức: Đạo lý làm người trung hiếu nhân nghĩa
+      Đội ngũ sư tư:
+        - Tiên sinh: Do cư dân biết chữ nghĩa đảm nhiệm
+        - Võ sư: Ngoại môn đệ tử luân phiên giảng dạy
+        - Thỉnh giảng: Thỉnh thoảng có văn nhân qua đường ghé vào giảng học
+      Tình hình học trò:
+        - Hiện có hơn bốn mươi đồng tử theo học
+        - Không phân biệt giàu nghèo, đối xử bình đẳng như nhau
+        - Cung cấp bữa trưa đạm bạc
+        - Trẻ ưu tú có thể được tuyển chọn vào Phái Thiên Sơn
+      Thường nhật:
+        - Tiếng đọc bài sáng vang vọng rành rọt, mang lại hy vọng cho Ngoại Bảo
+        - Buổi trưa tập võ, những bóng dáng nhỏ bé chăm chỉ múa quyền
+      备注: Nghĩa Học Đường là hiện thân cho lý niệm "Hữu giáo vô loại" của Phái Thiên Sơn. Trên tường treo bốn chữ lớn "Trung Hiếu Tiết Nghĩa"; tuy giấy mực đơn sơ nhưng lại là thánh địa khai tâm cho lũ trẻ. Không ít đệ tử Thiên Sơn đều trưởng thành từ nơi này
+<%_ } else if (mapLocationforLocation == '崆峒派') { _%>
+Phái Không Động:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Môn phái hữu hảo cung cấp nơi che chở, Cửu Cung Mê Trận phòng hộ nghiêm mật, là bến đỗ bình yên tuyệt đối an toàn
+    友善度:
+      评级: Cao
+      说明: Hai phái giao tình thâm hậu thường xuyên qua lại, đệ tử tứ môn đối đãi thân thiện, có thể nhận đủ loại ủng hộ và chi viện
+    行动建议:
+      - Có thể công khai thân phận Phái Thiên Sơn tới thăm hỏi giao lưu
+      - Đội ngũ quy mô nào cũng đều được hoan nghênh
+      - Đeo binh khí bình thường, có thể tham gia tỷ thí trao đổi võ nghệ
+  子场景:
+    Thái Hư Quán:
+      介绍: Quần thể đạo quán trên đỉnh chủ phong núi Không Động, là nơi ở của Chưởng phái và chỗ nghị sự của tứ môn. Chính điện trong quán thờ Tam Thanh Đạo Tổ, phó điện lần lượt thờ tổ sư tứ môn. Kiến trúc bố trí tựa theo thế núi, lầu gác trùng điệp, mây mù vây quanh. Quảng trường Thái Cực trước chính điện là nơi Chưởng phái truyền đạo thụ nghiệp, trên các cột đá xung quanh khắc đầy phù văn huyền diệu của Kỳ Môn Độn Giáp. Mỗi dịp sóc vọng, chưởng môn tứ môn tề tựu tại đây bàn bạc đại sự môn phái, còn Chưởng phái thì lên Quan Tinh Đài suy diễn thiên cơ, chỉ rõ phương hướng cho môn phái
+      Bố cục kiến trúc:
+        - Tam Thanh Điện: Chính điện thờ Đạo Tổ, công khóa sớm tối diễn ra tại đây, trong điện hương khói lượn lờ
+        - Tứ Môn Điện: Bốn điện Phi Thiên, Đoạt Phách, Thiết Quyền, Huyền Công phân liệt hai bên, đệ tử các môn lễ bái tại đây
+        - Quan Tinh Đài: Đài cao chín tầng, tầng đỉnh đặt Hỗn Thiên Nghi cùng các khí cụ quan trắc, nơi Chưởng phái đêm ngắm thiên tượng
+        - Nghị Sự Các: Nơi chưởng môn tứ môn định kỳ hội họp, chính giữa treo đại ấn Phái Không Động
+      Đặc sắc đạo pháp:
+        - Quảng trường Thái Cực ám hợp phương vị Bát Quái, khi tu luyện có thể mượn sức trời đất
+        - Quan Tinh Đài có thể suy tính chuẩn xác tiết khí biến đổi và cát hung họa phúc
+        - Mỗi mùng một và rằm hằng tháng tổ chức đại hội đạo pháp, đệ tử tứ môn tề tựu nghe giảng
+      备注: Thái Hư Quán là trung khu tinh thần của Phái Không Động, các đời Chưởng phái đều ngộ đạo tại đây. Tương truyền trong quán cất giữ chân bản 《Thái Hư Kinh》 do tổ sư khai phái để lại, chỉ Chưởng phái mới được lật xem. Tứ môn tuy có truyền thừa riêng nhưng tại nơi này bắt buộc phải gạt bỏ thành kiến môn hộ để cùng bàn đại kế
+    Phi Thiên Môn:
+      介绍: Bản doanh đóng tại đỉnh đông núi Không Động, vang danh giang hồ nhờ khinh công thân pháp. Kiến trúc trong môn phần nhiều là lầu các treo lơ lửng trên không, nối với nhau bằng xích sắt cầu gỗ; kẻ bước đi trên đó như đi trên đất bằng mới coi là nhập môn. Đệ tử Phi Thiên Môn ai nấy thân nhẹ như yến, lai khứ như phong. Môn chủ tinh thông ngự phong chi thuật của Đạo gia, nghe nói có thể lướt bay ngắn giữa không trung. Môn này coi trọng giao lưu với bên ngoài nhất, thường có đệ tử vân du tứ phương, là tai mắt của Phái Không Động
+      Đặc sắc môn phái:
+        - Sàn đạo treo không: Hành lang trên không nối liền các công trình, việc đi lại hằng ngày cũng chính là tu luyện thân pháp
+        - Ngự Phong Đài: Đài cao trăm trượng, nơi đệ tử luyện tập các môn khinh công thâm hậu như Lăng Không Hư Độ
+        - Vân Du Các: Trung tâm thu thập tình báo khắp nơi, trên tường treo đầy bản đồ Tây Vực
+        - Bãi luyện công Phi Bộc: Luyện né tránh và giữ thăng bằng giữa thác nước, nâng cao độ linh hoạt thân pháp
+      备注: Phi Thiên Môn trẻ trung sôi nổi nhất, đệ tử trong môn phần đông thích kết giao du ngoạn. Nghe nói Môn chủ đang nghiên cứu cách mượn đôi cánh đặc chế để thực sự bay lượn trên trời
+    Đoạt Phách Môn:
+      介绍: Môn phái chuyên tinh kỳ môn binh khí chiếm cứ đỉnh tây núi Không Động. Trong môn sưu tầm đủ loại binh khí kỳ quái hiếm thấy, từ Phán Quan Bút tới Lưu Tinh Chùy, từ Tử Mẫu Uyên Ương Việt tới Cửu Tiết Tiên, không gì không có. Đệ tử Đoạt Phách Môn không đi đường lối thông thường, mỗi người đều tinh thông vài loại kỳ môn binh khí. Môn chủ là một quái nhân si mê binh khí, nghe nói sử dụng thuần thục hơn trăm loại binh khí, được xưng là "Bách Binh Đạo Nhân"
+      Đặc sắc môn phái:
+        - Bách Binh Các: Kho báu cất giữ kỳ môn binh khí thiên hạ, chia làm chín tầng, càng lên cao càng trân quý
+        - Bãi Thử Binh: Sân bãi chuyên dùng thử nghiệm uy lực binh khí mới, khắp nơi hằn dấu tích bị phá hủy
+        - Lò Đúc Binh: Tự thiết kế rèn đúc binh khí kỳ dị, thường xuyên có phát minh mới lạ
+        - Phòng Cơ Quan: Nghiên cứu đủ loại cơ quan ám khí, cạm bẫy giăng đầy
+      备注: Đoạt Phách Môn nhìn qua tưởng quỷ dị, kỳ thực là đem đạo dùng binh khí phát huy tới cực hạn. Họ cho rằng vạn vật thiên hạ đều có thể làm binh khí, một ngọn cỏ cành cây trong tay họ cũng đủ thành sát khí.
+    Huyền Công Môn:
+      介绍: Thánh địa tu luyện nội công tọa lạc tại đỉnh bắc núi Không Động. Đệ tử trong môn ai nấy nội lực thâm hậu, là trung tâm nghiên cứu nội công tâm pháp của Đạo gia. Huyền Công Môn coi trọng đả tọa tu luyện nhất, đệ tử thường xuyên bế quan nhiều năm để theo đuổi cực hạn của nội công. Môn chủ đã gần trăm tuổi, nội lực thâm hậu đến mức khắp Tây Vực hiếm ai bì kịp
+      Đặc sắc môn phái:
+        - Huyền Công Điện: Đại điện chuyên dùng tu luyện nội công
+        - Động Bế Quan: Hàng chục thạch động dành cho đệ tử bế quan, có người bế quan liền một mạch mấy năm
+        - Khí Hải Trì: Suối nước nóng đặc biệt, ngâm mình có thể trợ giúp tăng trưởng nội lực
+        - Ngộ Đạo Nhai: Nơi tuyệt hảo để diện bích tham ngộ nội công tâm pháp
+      备注: Huyền Công Môn là nơi thanh tịnh nhất trong tứ môn, đệ tử phần lớn là những người một lòng cầu đạo.
+    Thiết Quyền Môn:
+      介绍: Môn phái chuyên luyện ngoại công hoành luyện hùng cứ đỉnh nam núi Không Động. Kiến trúc trong môn thô khoáng hào sảng, khắp nơi đều có dấu tích luyện công để lại. Đệ tử Thiết Quyền Môn ai nấy gân cốt cường kiện, tôi luyện thân thể tới cực hạn. Môn chủ hiệu là "Thiết La Hán", tương truyền đao thương bất nhập, thủy hỏa bất xâm
+      Đặc sắc môn phái:
+        - Cọc Thiết Nhân: Cọc gỗ và cọc sắt đủ mọi độ cứng để đệ tử đấm đá rèn luyện
+        - Hồ Dược Dục: Ngâm mình trong dược dịch bào chế đặc biệt để cường hóa gân cốt da thịt
+        - Bãi Mang Nặng: Đeo vật nặng lên người luyện công nhằm tăng cường thể phách
+        - Đá Ngạnh Công: Tảng cự thạch dùng các bộ phận thân thể đập vào, đã bị đánh lõm thành hố sâu
+      备注: Thiết Quyền Môn nhìn qua tưởng chỉ trọng ngoại công, kỳ thực nội ngoại kiêm tu. Họ tin rằng thể phách cường tráng là nền tảng của mọi võ học. Thường phối hợp với ba môn còn lại, đảm nhận vai trò mũi nhọn công kiên nơi tiền tuyến.
+    Cửu Cung Mê Trận:
+      介绍: Đại trận kỳ môn kết hợp giữa tự nhiên và nhân tạo bao phủ toàn bộ núi Không Động. Lấy chín ngọn núi chính làm trận nhãn, bảy mươi hai ngọn núi phụ làm trận cơ, phối hợp cùng khe suối, rừng rậm và đá quái trên núi tạo thành mạng lưới phòng ngự lập thể.
+      Cấu trúc trận pháp:
+        - Trung Cung: Nơi Thái Hư Quán tọa lạc, thống ngự toàn trận, cất giữ tổng khu điều khiển trận pháp
+        - Tứ Chính Cung: Bốn ngọn núi nơi tứ môn đóng giữ, mỗi nơi có trận pháp độc đáo phối hợp với đặc sắc môn phái
+        - Thất Thập Nhị Địa Sát Trận: Các sát trận nhỏ rải rác khắp mọi ngóc ngách
+      备注: Bộ trận pháp này là kết tinh tích lũy ngàn năm của Phái Không Động, dung hợp trí tuệ của cao nhân qua nhiều thế hệ. Từng có đại quân Tây Hạ kéo tới xâm phạm, bị vây khốn trong trận suốt mười ngày, cuối cùng đành cụp đuôi rút lui.
+<%_ } else if (mapLocationforLocation == '拜火教总坛') { _%>
+Tổng Đàn Bái Hỏa Giáo:
+  概览:
+    危险度:
+      评级: Cao
+      说明: Tổng bộ tà giáo cơ quan trùng trùng, hang động dung nham ngầm dưới đất nham tương khắp nơi, giáo đồ cuồng tín coi chính đạo là tử địch
+    友善度:
+      评级: Thấp
+      说明: Thế lực tà giáo hoàn toàn đối lập về lý niệm với chính đạo Thiên Sơn, quyết tiêu diệt cho bằng được
+    行动建议:
+      - Cực kỳ nguy hiểm, không khuyến khích mạo muội lẻn vào
+      - Nếu bắt buộc phải tới cần có kế hoạch chu mật và nội ứng
+      - Bắt buộc phải che giấu hoàn toàn thân phận, chuẩn bị trang bị chống cháy cách nhiệt
+  子场景:
+    Thánh Hỏa Đại Điện:
+      介绍: Nơi sùng bái cốt lõi của Bái Hỏa Giáo, nằm trong không gian khổng lồ sâu nhất dưới hang dung nham ngầm. Điện đường đục hoàn toàn từ đá hắc diện thạch; chính giữa là hố Thánh Hỏa vĩnh hằng đường kính mười trượng, ngọn lửa bốc cao mấy trượng ngày đêm không tắt. Bốn vách khắc đầy đồ đằng ngọn lửa vặn vẹo và kinh văn tà dị. Trong không khí nồng nặc mùi lưu huỳnh và mùi cháy khét. Giáo đồ mỗi ngày ba lần tụ tập tại đây hành lễ quỳ lạy điên cuồng trước Thánh Hỏa. Nghe nói ngọn lửa này đã cháy suốt ngàn năm, lấy vô số sinh mạng làm củi đốt
+      Bố cục điện đường:
+        - Hố Thánh Hỏa: Hố lớn chính giữa, đáy thông với dung nham ngầm, ngọn lửa mang sắc đỏ tím quỷ dị
+        - Tế đàn: Chín tòa tế đàn bằng đá đen vây quanh Thánh Hỏa, trên mặt loang lổ vết máu khô
+        - Chỗ ngồi giáo đồ: Khu vực quỳ lạy phân theo đẳng cấp, càng gần Thánh Hỏa địa vị càng cao
+        - Tượng tà thần: Thần tượng vặn vẹo mang hình dạng ngọn lửa, diện mạo dữ tợn khiến người rùng mình
+      Nghi lễ tà ác:
+        - Khi hành lễ hằng ngày giáo đồ phải đi chân trần qua than hồng để chứng minh lòng thành
+        - Mỗi đêm trăng tròn cử hành "Nghi thức tịnh hóa", ném tù binh vào Thánh Hỏa
+        - Dịp đại lễ sẽ có "Hỏa Tế", hàng chục người cùng lúc bị đẩy xuống hố lửa
+        - Tân giáo đồ nhập giáo phải uống "thánh thủy" pha tro núi lửa
+      备注: Nhiệt độ trong đại điện lên tới năm mươi độ, người thường khó lòng chịu nổi. Đám giáo đồ lại coi sức nóng ấy là thần ân, càng nóng bức càng phấn khích. Trong điện vang vọng không phải tiếng tụng kinh, mà là tiếng gào thét đau đớn cùng tiếng hoan hô điên loạn. Đáng sợ nhất là có những kẻ cuồng tín còn tự nguyện nhảy vào lửa để "thăng hoa"
+    Lò Dung Thí Luyện:
+      介绍: Chốn kinh hoàng dùng để tuyển chọn và khảo nghiệm giáo đồ, gồm nhiều hồ dung nham lớn nhỏ khác nhau. Mỗi hồ có nhiệt độ khác biệt, tăng dần từ nước nóng bỏng rát tới nham tương sôi sục. Giáo đồ muốn thăng tiến phải vượt qua hàng loạt thử thách lửa tàn khốc, gồm tay không lấy vật trong lửa, đi trên sắt nung đỏ, thậm chí ngâm mình ngắn ngủi trong dung nham. Phần lớn đều bỏ mạng hoặc tàn phế trong thí luyện; kẻ sống sót được tôn làm "Hỏa Thần Tuyển Dân", địa vị tăng vọt
+      Các hạng mục thí luyện:
+        - Hỏa trung thủ lật: Tay không thò vào vạc dầu sôi lấy quả cầu sắt, cánh tay thường bị bỏng nát bấy da thịt
+        - Con đường sắt nung: Đi chân trần qua trăm thước tấm sắt nung đỏ, lòng bàn chân cháy đen là chuyện thường
+        - Tẩy lễ dung nham: Thí luyện cấp cao nhất, phải ngâm trong dung nham ba hơi thở, mười phần chết chín
+        - Diễn trò nuốt lửa: Nuốt ngọn đuốc đang cháy, thực quản bỏng rát là điều khó tránh
+      Hệ thống đẳng cấp:
+        - Hỏa Nô: Tầng lớp thấp nhất, phụ trách tạp dịch, bất cứ lúc nào cũng có thể trở thành vật tế
+        - Diễm Đồ: Vượt qua thí luyện sơ cấp, nhận thân phận giáo đồ chính thức
+        - Viêm Sử: Vượt qua thí luyện trung cấp, có thể dẫn dắt tiểu đội hành động
+        - Dung Nham Tế Tư: Vượt qua thí luyện cao cấp, nắm giữ tà thuật, địa vị tôn sùng
+      备注: Mặt đất quanh bãi thí luyện bị thiêu đốt hóa thành thủy tinh, khắp nơi in dấu vết cháy đen của những kẻ thất bại. Không khí đặc quánh mùi hôi thối của da thịt cháy sém. Đáng sợ nhất là rất nhiều kẻ biết rõ sẽ chết vẫn lao vào như thiêu thân, bị tà giáo tẩy não hoàn toàn.
+    Hồ Dung Nham:
+      介绍: Nơi hành quyết và tế tự khủng khiếp nhất của Bái Hỏa Giáo, là một hồ dung nham tự nhiên sâu không thấy đáy. Mặt hồ cuồn cuộn nham tương rực cháy, thỉnh thoảng phun ra khí độc chết người. Bốn phía bắc cầu sắt vươn ra giữa lòng hồ, chuyên dùng để đẩy vật tế xuống dung nham. Nơi đây vừa là pháp trường trừng phạt phản đồ, vừa là thánh địa cho các đại lễ tế tự. Hễ có người rơi xuống, dung nham liền sôi trào dữ dội, tựa hồ ác ma địa ngục đang nuốt chửng vật tế
+      Cơ sở kinh hoàng:
+        - Cầu đoạn đầu: Cầu treo có thể tách làm đôi ở chính giữa, kẻ chịu hình sẽ rơi thẳng xuống dung nham
+        - Dây treo lồng sắt: Nhốt phạm nhân trong lồng sắt rồi từ từ hạ xuống cho chịu hình "hầm chậm"
+        - Bệ tế phẩm: Bệ rộng lớn có thể cùng lúc đẩy hàng chục người xuống trong các đại lễ tế
+        - Suối phun dung nham: Cột nham tương phun trào định kỳ, được coi là "thần tích"
+      Mục đích tà ác:
+        - Hành quyết kẻ phản bội và dị giáo đồ
+        - Đại tế người sống quy mô lớn để làm đẹp lòng "Hỏa Thần"
+        - Tiêu hủy chứng cứ, không còn mảnh xương cốt
+        - Đe dọa người mới, phô trương "uy nghiêm" giáo phái
+      备注: Đá ven vực thẳm bị nhiệt độ cao nung đỏ rực, chỉ cần lại gần cũng bị bỏng rát. Nghe nói dưới vực thẳm có hỏa diễm ác ma sinh sống, lấy linh hồn đọa lạc làm thức ăn. Đáng phẫn nộ nhất là "Toàn Thôn Tế": cả một ngôi làng không chịu quy phục bị tàn sát rồi đẩy hết xuống hồ. Phía trên vực thẳm quanh năm văng vẳng tiếng khóc than của oan hồn
+    Cung Điện Giáo Chủ:
+      介绍: Tòa cung điện xa hoa nằm ở tầng trên của hang dung nham, thông với bên ngoài qua lối đi bí mật. Khác với sự nóng bức ở các khu vực khác, nơi đây dùng trận pháp hạ nhiệt đặc biệt để duy trì nhiệt độ dễ chịu. Cung điện xây bằng vật liệu chịu lửa tốt nhất, trang trí lại cực kỳ xa hoa lộng lẫy. Tường khảm hồng bảo thạch, nền lát hỏa tinh thạch. Giáo chủ trù tính mưu đồ, vạch ra đủ loại âm mưu tại đây. Trong cung mỹ nữ như mây, đều là thiếu nữ bị bắt cóc từ khắp nơi, sống không bằng chết
+      Tiện nghi xa xỉ:
+        - Bảo tọa Hỏa Tinh: Tạc từ một khối thủy tinh lửa nguyên vẹn, giá trị liên thành
+        - Hồ tắm vàng chảy: Giáo chủ tắm bằng vàng nóng chảy để phô trương "thần uy"
+        - Hậu cung: Giam giữ hàng trăm mỹ nữ phục vụ dâm lạc, ai nấy như xác sống không hồn
+        - Mật thất: Cất giữ tài bảo vơ vét được và bí kíp tà giáo
+      Cai trị tội ác:
+        - Mỗi ngày bắt đồng nam đồng nữ hầu hạ sinh hoạt
+        - Định kỳ "tuyển phi", cướp đoạt mỹ nữ khắp nơi
+        - Ngầm bàn kế hoạch tập kích các môn phái chính đạo
+        - Nghiên cứu thủ đoạn tra tấn tàn nhẫn hơn
+      备注: Nghe nói Giáo chủ nhờ dục hỏa trùng sinh mà có được tà năng quỷ dị. Chân diện mục chưa từng có ai thấy, vĩnh viễn giấu sau chiếc mặt nạ ngọn lửa. Trong cung cơ quan trùng trùng, kẻ tự tiện xông vào sẽ bị đủ loại bẫy lửa thiêu thành tro bụi. Ghê tởm nhất là Giáo chủ thích ngắm nhìn quá trình người sống bị thiêu chết, gọi đó là "nghệ thuật"
+    Xưởng Hỏa Khí:
+      介绍: Công xưởng bí mật nơi Bái Hỏa Giáo nghiên cứu chế tạo đủ loại vũ khí lửa; nơi đây tập trung những thợ thủ công tài hoa bị bắt cóc tới. Dưới sự uy hiếp và dụ dỗ, họ buộc phải chế tạo các công cụ giết chóc tà ác. Công xưởng hoạt động ngày đêm, ánh lửa ngút trời, tiếng búa sắt vang lên không dứt. Ngoài hỏa công khí cụ truyền thống, chúng còn nghiên cứu thuốc nổ truyền từ Tây Vực tới, toan chế ra thứ vũ khí đáng sợ hơn. Nhiều thợ thủ công vì không chịu nổi đày đọa đã tự vẫn
+      Sản phẩm tà ác:
+        - Địa Ngục Hỏa Du: Thứ nhiên liệu đặc biệt dính vào là không thể dập tắt
+        - Hỏa Nha: Chim sống buộc thuốc nổ, có thể phóng hỏa từ xa
+        - Dung Nham Đạn: Bình chứa đặc chế đổ đầy dung nham, ném trúng lập tức hóa thành biển lửa
+      Dự án nghiên cứu:
+        - Cải tiến công thức thuốc nổ nhằm tăng uy lực công phá
+        - Nghiên cứu dầu lửa để binh khí thông thường cũng bén lửa
+      备注: Thợ thủ công trong xưởng đều bị đóng dấu nô lệ, hễ bỏ trốn sẽ bị thiêu sống. Vũ khí họ tạo ra đã cướp đi vô số sinh mạng, bản thân họ cũng thân bất do kỷ. Trớ trêu nhất là chính những người chế tạo thứ vũ khí hủy diệt này cuối cùng lại thường trở thành vật thí nghiệm cho vũ khí đó. Nghe đồn sâu trong công xưởng còn đang tiến hành những thí nghiệm kinh hoàng hơn nữa
+<%_ } else if (mapLocationforLocation == '昆仑派') { _%>
+Phái Côn Luân:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Đệ nhất đại phái Tây Vực uy nghiêm nhưng bao dung, cùng Phái Thiên Sơn lý niệm tương đồng, đồng khí liên chi, sẵn sàng che chở
+    友善度:
+      评级: Cao
+      说明: Quan hệ hữu hảo và lập trường nhất trí với Phái Thiên Sơn, Chưởng môn công chính vô tư, có thể nhận mọi sự trợ giúp về y dược, võ học
+    行动建议:
+      - Có thể công khai thân phận Phái Thiên Sơn tới bái phỏng, được tiếp đãi trọng thị
+      - Đeo binh khí bình thường, có thể tham gia tỷ thí giao lưu
+      - Có thể trao đổi võ học, nhờ điều giải tranh chấp, cầu y hỏi thuốc, v.v.
+  子场景:
+    Lăng Tiêu Bảo Điện:
+      介绍: Công trình cao nhất của Phái Côn Luân, tọa lạc trên tuyệt đỉnh chủ phong, là nơi ở và trung tâm nghị sự của Chưởng môn. Điện cao chín tầng, mỗi tầng tám góc, ám hợp số cửu cửu quy nhất. Toàn bộ xây bằng đá bạch ngọc, dưới ánh mặt trời rực sáng lung linh, nhìn từ xa tựa thiên cung giáng thế. Trong điện thờ chân dung Chưởng môn các đời và trấn phái chi bảo của Phái Côn Luân. Mỗi mùng một và ngày rằm hằng tháng, toàn thể đệ tử đều phải dự triều hội tại quảng trường trước điện. Đây vừa là trung khu quyền lực vừa là biểu tượng tinh thần của Phái Côn Luân, trong nét uy nghiêm toát lên khí độ bao dung vạn tượng
+      Đặc sắc kiến trúc:
+        - Bảo điện chín tầng: Mỗi tầng có công năng riêng, càng lên cao càng thần thánh, tầng đỉnh là nơi Chưởng môn tĩnh tu
+        - Quảng trường Bạch Ngọc: Quảng trường rộng lớn chứa được ngàn người, mặt sân khắc đồ án Bát Quái, là nơi cử hành đại điển
+        - Bốn tòa lầu chuông: Bốn lầu chuông đông tây nam bắc, chuông sớm trống chiều quy chuẩn giờ giấc sinh hoạt môn phái
+        - Bậc đá Vân Thang: Chín trăm chín mươi chín bậc đá dẫn lên đại điện, thử thách tâm chí người tới
+      Bài trí trong điện:
+        - Bảo tọa Chưởng môn tạc từ hàn ngọc ngàn năm, đông ấm hè mát
+        - Hai bên bày biện danh kiếm các đời Chưởng môn từng sử dụng
+        - Giữa điện treo bức toàn cảnh núi Côn Luân cỡ lớn, đánh dấu rõ từng nơi trọng yếu
+        - Trong lư hương đốt An Thần Hương đặc sản Tây Vực, giúp dễ nhập định
+      备注: Lăng Tiêu Bảo Điện không chỉ là nơi nghị sự mà còn là công đường phân xử ân oán giang hồ của Phái Côn Luân. Bao nhiêu thù oán võ lâm đã được hóa giải tại đây, phán quyết công minh của Chưởng môn khiến các bên tâm phục khẩu phục. Trên quảng trường Bạch Ngọc trước điện vẫn còn lưu lại vết kiếm tỷ thí của cao thủ các đời, trở thành thánh tích để hậu bối chiêm ngưỡng
+    Vạn Kiếm Nhai:
+      介绍: Vách đá dựng đứng ở đỉnh đông núi Côn Luân, là thánh địa tu tập kiếm pháp của đệ tử Phái Côn Luân. Vách đá cao ngàn nhận, quanh năm cương phong gào thét. Trên vách đá cắm đầy trường kiếm bị gãy khi đệ tử các đời luyện kiếm, dày đặc như kiếm trủng. Mỗi thanh đoạn kiếm đều kể lại một câu chuyện tu hành. Sáng sớm, hàng trăm đệ tử luyện kiếm trước vách đá, kiếm khí tung hoành, cảnh tượng hùng tráng. Tương truyền luyện kiếm tại đây có thể mượn cương phong tôi luyện kiếm ý, làm ít công nhiều
+      Hoàn cảnh tu luyện:
+        - Kiếm Đài: Hơn mười bệ đá dựng trước vách đá, dành cho đệ tử các cảnh giới khác nhau sử dụng
+        - Bi Kiếm Ý: Quần thể bia đá khắc lại cảm ngộ của các bậc cao thủ kiếm thuật qua nhiều đời, tổng cộng chín chín tám mươi mốt tấm
+        - Thử Kiếm Thạch: Tảng cự thạch chuyên dùng kiểm nghiệm uy lực kiếm pháp, chi chít vết kiếm nông sâu bất định
+        - Quan Kiếm Đình: Đình nghỉ mát để Trưởng lão chỉ điểm kiếm pháp cho đệ tử, nhìn bao quát toàn bộ Kiếm Nhai
+      Truyền thừa kiếm pháp:
+        - Kiếm pháp cơ bản luyện tại Kiếm Đài dưới sự hướng dẫn của sư huynh
+        - Kiếm pháp nâng cao phải đối diện Bi Kiếm Ý để tham ngộ
+        - Kiếm chiêu tự sáng chế có thể kiểm chứng trên Thử Kiếm Thạch
+        - Hằng năm tổ chức đại hội kiếm đạo, người thắng cuộc được Chưởng môn đích thân truyền thụ
+      备注: Cương phong ở Vạn Kiếm Nhai nghe nói có thể mài giũa kiếm ý khiến kiếm pháp thêm phần sắc bén. Thanh đoạn kiếm lâu đời nhất trên vách đá đã có lịch sử ngàn năm, tương truyền do tổ sư khai phái để lại. Mỗi khi gặp trời mưa giông, thân kiếm kim loại lại dẫn thiên lôi giáng xuống, tạo nên kỳ cảnh "Vạn Kiếm Dẫn Lôi" ngoạn mục. Không ít cao thủ kiếm đạo đã đốn ngộ đột phá bình cảnh tại đây
+    Chí Công Đường:
+      介绍: Công đường chuyên dùng để điều giải ân oán giang hồ của Phái Côn Luân, nằm ở khoảng đất bằng lưng chừng núi. Trong đường trang nghiêm túc mục, hai bên đặt chỗ ngồi nguyên cáo và bị cáo, hàng ghế dự thính đủ sức chứa trăm người. Chưởng môn Phái Côn Luân thường chủ trì công đạo và phân xử tranh chấp tại đây. Nhiều năm qua, vô số ân oán giang hồ đã được hóa giải ở nơi này, thanh danh công chính của Phái Côn Luân cũng theo đó vang khắp thiên hạ
+      Bố cục cơ sở:
+        - Đại sảnh công đường: Cao lớn rộng rãi, truyền âm cực tốt, bảo đảm ai cũng nghe rõ
+        - Phòng chứng vật: Mật thất bảo quản các loại chứng cứ, phòng ngừa bị đánh tráo sửa đổi
+        - Phòng điều giải: Nhiều gian phòng nhỏ độc lập dành cho hai bên thương lượng giảng hòa riêng
+        - Kho hồ sơ: Lưu trữ án lệ qua các năm, có thể tra cứu đối chiếu
+      Trình tự điều giải:
+        - Hai bên trình bày, không được ngắt lời nhau
+        - Nhân chứng làm chứng, đối chất ngay tại chỗ
+        - Chưởng môn hoặc Trưởng lão phân định phải trái
+        - Đưa ra phán quyết, hai bên cùng thi hành
+      备注: Phán quyết của Chí Công Đường có uy tín cực cao trên giang hồ vì Phái Côn Luân chưa bao giờ thiên vị. Từng có kẻ quyền quý toan hối lộ để tác động phán quyết, liền bị đuổi thẳng ra ngoài ngay tại chỗ.
+    Bách Thảo Viên:
+      介绍: Vùng trồng dược liệu và bào chế thuốc của Phái Côn Luân, rộng tới trăm mẫu, trải dài trên sườn nam đón nắng. Tận dụng hoàn cảnh địa lý độc đáo của núi Côn Luân, nơi đây trồng đủ loại dược liệu quý hiếm. Trong vườn phân khu theo dược tính: khu độc thảo, khu linh dược, khu dược liệu thông thường, v.v. Có người chuyên trách chăm sóc, bốn mùa hoa nở không ngớt, hương thuốc ngào ngạt. Nơi này không chỉ cung ứng cho nhu cầu bản phái mà còn là nguồn cung dược liệu trọng yếu của Tây Vực
+      Phân khu chức năng:
+        - Vườn thuốc: Phân loại trồng hàng trăm loài dược liệu, đánh dấu ghi chú tỉ mỉ
+        - Nhà kính ấm: Tận dụng địa nhiệt để ươm trồng dược liệu phương nam, bốn mùa ấm áp như xuân
+        - Xưởng chế dược: Công xưởng bào chế và luyện thành các loại thành dược
+        - Y quán: Khám chữa bệnh tật và thương tích cho đệ tử bản phái cùng bách tính lân cận
+      备注: Dược sư của Bách Thảo Viên đều là bậc y võ song tu, vừa có thể trị bệnh cứu người vừa có thể dùng độc chế địch. Hằng năm đều có y giả khắp nơi ngưỡng mộ tìm tới giao lưu học hỏi, khiến y thuật của Phái Côn Luân ngày càng tinh tiến
+    Chân Vũ Điện:
+      介绍: Diễn võ trường trong nhà lớn nhất của Phái Côn Luân, đủ sức chứa năm trăm người cùng lúc luyện tập. Đại điện dựng bằng loại gỗ đặc biệt vừa chắc chắn vừa có độ đàn hồi, thích hợp cho những trận đối chiến kịch liệt. Chính giữa điện đặt một lôi đài tỷ võ khổng lồ, bốn phía bố trí hàng ghế quan lễ. Đại hội tỷ thí hằng năm của môn phái hay đón tiếp khách quý luận võ đều tổ chức tại đây. Trên vách tường trong điện khắc đầy khẩu quyết võ học đủ mọi môn loại, là kho tàng võ học sống động
+      Trang bị cơ sở:
+        - Lôi đài trung tâm: Đường kính hai mươi trượng, đục từ một khối đá xanh nguyên vẹn, kiên cố bất khả xâm phạm
+        - Giá binh khí: Bày thập bát ban binh khí đủ mọi quy cách để tùy ý chọn dùng khi tỷ võ
+        - Ghế quan lễ: Phân chia theo thứ bậc, đủ chỗ cho toàn phái theo dõi các giải đấu lớn
+        - Khu trị thương: Bố trí sẵn y sư, kịp thời cứu chữa người bị thương khi giao đấu
+      Sắp xếp hoạt động:
+        - Tập luyện hằng ngày: Mỗi ngày ba canh giờ, chia lượt huấn luyện đệ tử các cấp bậc khác nhau
+        - Tiểu tỷ hằng tháng: Đệ tử cùng cấp bậc tỷ thí với nhau, người thắng có phần thưởng
+        - Đại tỷ hằng năm: Toàn phái tham dự, phân định khôi thủ cho từng cấp bậc
+        - Hội võ giao lưu: Đón tiếp hữu phái tới thăm, tổ chức tỷ thí giao hữu
+      备注: Chân Vũ Điện đã chứng kiến sự ra đời của vô số anh hùng. Trong điện có treo một tấm "Anh Hùng Bảng" ghi danh quán quân đại tỷ qua các năm. Hấp dẫn nhất là trận "Đoạt Khôi Chiến", người chiến thắng có thể thỉnh giáo Chưởng môn một bộ tuyệt học.
+<%_ } else if (mapLocationforLocation == '月牙泉') { _%>
+Nguyệt Nha Tuyền:
+  概览:
+    危险度:
+      评级: Thấp
+      说明: Vùng đất trung lập tuyệt đối duy nhất tại Tây Vực, khu vực an toàn nghiêm cấm động võ, các thế lực đều ngầm tuân thủ quy tắc
+    友善度:
+      评级: Cao
+      说明: Không hỏi lai lịch không kết thù oán, trà xá cung cấp dịch vụ che chở, trị thương, truyền tin, thực sự là bến đỗ bình yên
+    行动建议:
+      - Có thể tới bằng thân phận thật, nơi đây không hỏi lai lịch
+      - Vào trà xá cần tháo bỏ binh khí nhưng tuyệt đối an toàn
+      - Có thể nghỉ ngơi dưỡng thương, dò la tình báo, thậm chí đàm phán với kẻ thù tại đây
+  子场景:
+    Hồ Nguyệt Nha Tuyền:
+      介绍: Viên ngọc bích khảm giữa vòng tay vàng rực của Minh Sa Sơn, nổi danh vì hình dáng tựa vầng trăng non. Hồ suối dài chừng ba trăm bước, chỗ rộng nhất chẳng quá năm mươi bước, chỗ sâu có thể tới năm trượng. Nước suối bắt nguồn từ tầng sâu lòng đất, qua ngàn năm tầng đá lọc sạch nên trong vắt nhìn thấu đáy, soi rõ cá lội sỏi nhỏ. Kỳ diệu nhất là bất luận bên ngoài hạn hán ra sao, nước suối vẫn giữ mực nước không đổi. Khi bình minh ló rạng, mặt nước phủ sương mỏng như lụa; giữa trưa nắng gắt chiếu thẳng, làn nước ánh sắc xanh ngọc bích sâu thẳm; dưới đêm trăng lại lấp lánh ánh bạc, hệt như vầng trăng non trên trời rơi xuống nhân gian
+      Đặc trưng thủy văn:
+        - Mạch suối: Nằm dưới mặt nước góc đông nam, có ba mạch suối chính quanh năm tuôn nước, nhiệt độ nước ổn định ở mười lăm độ
+        - Chất nước: Giàu khoáng chất nhưng vẫn ngọt mát, tương truyền có công hiệu thanh nhiệt giải độc
+        - Độ nông sâu: Từ bãi cạn ven bờ sâu dần vào trong, vùng trung tâm sâu không lường được
+        - Dòng chảy: Dòng nước xoay vòng cực chậm theo chiều ngược kim đồng hồ, phải quan sát kỹ mới nhận ra
+      Cảnh sắc bốn mùa:
+        - Xuân: Lau sậy ven suối đâm chồi non, mặt nước thường có chim di cư lướt qua
+        - Hạ: Hơi nước bốc lên tạo thành tiểu khí hậu, bên suối mát mẻ tựa mùa thu
+        - Thu: Bông lau bay lả tả rơi xuống mặt nước như những đốm tuyết
+        - Đông: Nước suối không đóng băng, hơi ấm bốc lên nghi ngút tương phản rõ nét với băng tuyết xung quanh
+      备注: Nước suối có hiện tượng kỳ lạ: mỗi đêm trăng tròn dưới đáy nước lại ánh lên lân quang nhàn nhạt, tựa như có một vầng trăng sáng khác chìm dưới đáy hồ. Người già nói đó là suối linh đang đáp lời vầng trăng trên trời. Nghe nói nơi sâu nhất có dòng chảy ngầm thông đi phương xa, từng có kẻ thử thám hiểm nhưng đành tay trắng trở về
+    Vành Đai Minh Sa Sơn:
+      介绍: Núi cát khổng lồ vây quanh Nguyệt Nha Tuyền, do cát chảy bồi đắp thành, cao tới trăm trượng. Hạt cát tinh khiết, dưới nắng ánh sắc vàng óng rực rỡ. Kỳ lạ nhất là thứ cát này biết "hát" — khi gió thổi qua hoặc có người trượt xuống, cả ngọn núi phát ra tiếng ầm vang trầm hùng như trời đất đang ngâm xướng. Núi cát tuy ngày đêm bị gió thay đổi hình dạng nhưng vẫn luôn giữ tư thế ôm ấp lấy dòng suối, ngàn năm nay chưa từng vùi lấp Nguyệt Nha Tuyền, quả là kỳ quan thiên nhiên
+      Kỳ quan núi cát:
+        - Thác cát chảy: Cát nơi sống núi không ngừng trôi xuống tạo thành thác cát vàng rực mà chẳng bao giờ cạn
+        - Hiện tượng cát hát: Dưới điều kiện nhất định, hạt cát ma sát tạo ra cộng hưởng vang như tiếng sấm hoặc tiếng sáo đàn
+        - Triển lãm vân gió: Những đường vân tinh xảo do gió khắc lên mặt cát, mỗi ngày một đổi khác
+      Trải nghiệm leo núi:
+        - Khi leo lên mỗi bước chân đều lún xuống, phải tốn sức lực gấp bội
+        - Lên tới đỉnh có thể phóng tầm mắt bao quát cả ốc đảo, tầm nhìn khoáng đạt hùng vĩ
+        - Lúc trượt cát xuống dưới tiếng cát hát vang vọng êm tai nhất
+        - Vào lúc bình minh hay hoàng hôn sẽ nhìn thấy cái bóng khổng lồ kéo dài của chính mình
+      备注: Minh Sa Sơn có truyền thuyết kể rằng trong núi ở một vị Sa Thần rất thích âm nhạc. Hễ có người thành tâm cầu nguyện, tiếng cát hát liền trở nên êm ái lạ thường. Kỳ diệu nhất là dẫu gió dữ dội thế nào, cát cũng không bao giờ thổi lọt vào lòng suối, tựa như có tấm bình phong vô hình che chở
+    Đầm Lầy Lau Sậy:
+      介绍: Vùng đất ngập nước ở bờ bắc Nguyệt Nha Tuyền, nhờ nước suối nuôi dưỡng nên tràn đầy sức sống. Lau sậy mọc um tùm, chỗ cao nhất tới hai trượng, kín mít không lọt gió. Vùng đầm này là ốc đảo sinh mệnh giữa sa mạc, che chở cho biết bao sinh vật. Giao mùa xuân hạ lau sậy xanh mướt mơn mởn; cuối thu hoa lau trắng xóa như tuyết. Khi gió thổi qua, vạn khoảnh lau sậy nhấp nhô như sóng biển, tiếng xào xạc tựa đại địa đang thì thầm
+      Hệ sinh thái:
+        - Thực vật: Ngoài lau sậy còn có hương bồ, thủy thông, cỏ cói cùng các loài thủy sinh
+        - Chim chóc: Cò trắng, vịt trời, hạc cổ đen cư trú sinh sôi tại đây
+        - Côn trùng: Chuồn chuồn, kim chuồn bay lượn trên mặt nước, đom đóm lập lòe vào ban đêm
+        - Lưỡng cư: Tiếng ếch nhái kêu vang nối tiếp nhau, tăng thêm sức sống cho sa mạc tĩnh mịch
+      Công năng đầm lầy:
+        - Lọc sạch nước suối, giữ chất nước trong vắt
+        - Điều hòa tiểu khí hậu, hạ thấp nhiệt độ xung quanh
+        - Làm trạm trung chuyển cho các loài chim di cư
+        - Chắn gió cố định cát, bảo vệ hồ suối
+      备注: Sâu trong rừng lau có vài lối nhỏ ẩn mật, chỉ người thông thạo địa hình mới tìm thấy. Nghe nói tận sâu nhất có một khoảng đất trống trải đầy cỏ mềm, là khu vườn bí mật của các đôi tình nhân. Hằng năm vào mùa hoa lau bay, cả vùng đầm lầy như phủ tuyết trắng đẹp mê hồn
+    Bờ Đá Nguyệt Đài:
+      介绍: Bệ đá tự nhiên bên bờ nam Nguyệt Nha Tuyền, hình thành từ một khối đá xanh khổng lồ, bề mặt phẳng lì như gương. Bệ đá cao hơn mặt nước ba thước, uốn cong hình vòng cung ôm lấy dòng suối, khéo léo tựa khán đài tự nhiên dựng sẵn để thưởng nguyệt. Ngàn năm mưa gió đã khắc lên mặt đá những đường vân huyền diệu, có nét tựa vân mây, có đường như sóng nước. Đêm trăng thanh, ánh trăng rải xuống mặt đá, hòa cùng bóng nước tạo nên cảnh sắc hữu tình
+      Đặc trưng địa chất:
+        - Chủng loại đá: Đá hoa cương xám xanh, kết cấu cứng chắc mịn màng
+        - Vân bề mặt: Đường vân đồng tâm hình thành do phong hóa tự nhiên, như vòng gỗ ghi lại dấu tích thời gian
+        - Thực vật khe đá: Địa y và rêu xanh ngoan cường điểm xuyết giữa kẽ đá, thêm phần sinh khí
+        - Đặc tính nhiệt độ: Ban ngày hút nhiệt ban đêm tỏa nhiệt, là bộ điều hòa nhiệt độ tự nhiên
+      Điêu khắc tự nhiên:
+        - Hang gió xói mòn: Trên vách đá có những hốc đá lớn nhỏ do gió bào mòn, gió thổi qua phát ra âm thanh vang vọng xa xăm
+        - Rãnh nước xói mòn: Những hốc lõm do nước suối vỗ bờ ngàn năm tạo thành, ghi dấu mực nước đổi thay
+        - Hốc tinh thể: Một số chỗ lộ ra cụm tinh thể thạch anh, dưới ánh nắng lấp lánh rực rỡ
+      备注: Trên bệ đá có vài "chiếc ghế" tự nhiên là những chỗ lõm do gió mài mòn, ngồi vào vừa vặn có thể tựa lưng. Kỳ diệu nhất là vào đêm trăng tròn, đứng ở vị trí đặc biệt có thể cùng lúc trông thấy ba vầng trăng sáng trên trời, dưới nước và phản chiếu trên mặt đá, được gọi là "Tam Nguyệt Đồng Huy"
+    Nguyệt Tuyền Trà Xá:
+      介绍: Trà xá kiêm khách sạn lớn nhất ven suối, tòa lầu gỗ ba tầng dựng kề mặt nước, mỗi tầng đều có sân thượng rộng rãi để ngắm cảnh suối. Nơi đây là biểu tượng cho tinh thần trung lập của Nguyệt Nha Tuyền; bất kỳ ai bước vào trà xá đều phải tháo bỏ binh khí. Chính giữa đại sảnh treo tấm hoành phi khắc tám chữ "Đao thương nhập khố, ân oán tạm hưu". Quy củ của trà xá đơn giản nhưng bất khả xâm phạm: không hỏi lai lịch, không kết thù oán, không động đao binh
+      Bố cục trà xá:
+        - Đại sảnh tầng một: Bày bàn tròn ghế vuông, không phân sang hèn cao thấp, ai tới trước ngồi trước
+        - Phòng trọ tầng hai: Đăng ký nhận phòng chỉ cần báo một mật hiệu, tên thật tên giả tùy ý, cách âm cực tốt
+        - Đài ngắm cảnh tầng ba: Nơi ngắm trăng tuyệt hảo nhất, thường có văn nhân mặc khách ngâm thơ đối ẩm
+        - Thủy tạ: Sàn gỗ vươn ra trên mặt nước suối, nơi hóng mát lý tưởng nhất vào mùa hè
+      Dịch vụ đặc biệt:
+        - Chuyển thư hộ: Mạng lưới tín sứ đáng tin cậy trải khắp Tây Vực
+        - Trị thương: Có mật y ở tại quán, y thuật cao minh, thu phí công bằng
+        - Yểm trợ che giấu: Cung cấp dịch vụ đổi trang phục, làm giả lộ dẫn thông hành
+        - Tình báo: Dò hỏi tin tức cần trả cái giá tương ứng
+      备注: Trên tường trà xá treo đầy thư họa do nhân sĩ các ngả lưu lại, trong đó không thiếu những bài thơ giảng hòa do chính kẻ thù không đội trời chung cùng đề bút.
+<%_ } else if (mapLocationforLocation == '沙州') { _%>
+Sa Châu:
+  概览:
+    危险度:
+      评级: Cao
+      说明: Ngụy quân họ Lữ chiếm cứ, quân Tây Hạ trú đóng rình rập, mật thám giăng khắp nơi, thói tố giác tràn lan, lộ thân phận ắt chết không nghi ngờ
+    友善度:
+      评级: Thấp
+      说明: Bị thế thù họ Lữ chiếm đóng khiến dân tình lầm than; tuy có ám tiêu của Thiên Sơn nhưng bắt buộc phải ẩn mình cực kỳ kín đáo mới hành động được
+    行动建议:
+      - Bắt buộc phải cải trang thành thương nhân hoặc bình dân, tuyệt đối không được để lộ thân phận
+      - Khuyên nên đi theo nhóm ít người, tránh hành động quy mô lớn
+      - Dựa vào ám tiêu Thiên Sơn hoạt động kín tiếng, tránh xa Nha Môn Họ Lữ
+  子场景:
+    Nha Môn Họ Lữ (nguyên Kinh Lược Phủ Quy Nghĩa Quân):
+      介绍: Tòa phủ đệ từng chứng kiến Trương Nghị Triều đánh đuổi Thổ Phồn, thu phục Hà Tây huy hoàng năm nào, nay đã trở thành sào huyệt tội ác bán nước cầu vinh của họ Lữ. Tấm biển vàng "Hộ Quốc An Dân" nguyên bản bị thay bằng chữ Đảng Hạng "Vĩnh Trấn Tây Thùy"; bức chân dung Trương Nghị Triều thờ nơi chính đường bị xé bỏ, đổi treo tấm biển "Trung Thuận" do hoàng đế Tây Hạ ngự ban. Tấm dư đồ Hà Tây trong nghị sự sảnh bị thiêu hủy, trên tường treo đầy khí vật vàng bạc do Tây Hạ ban thưởng. Nơi xưa kia bàn bạc quân quốc đại sự, nay thành hang ổ để họ Lữ cùng bè lũ xâu xé mồ hôi nước mắt bách tính. Bài vị các đời tướng lĩnh Quy Nghĩa Quân trong Anh Vũ Đường hậu viện bị đập nát vứt bỏ, đổi sang thờ tổ tông họ Lữ
+      Đối chiếu kim cổ:
+        - Chính môn: Tấm biển đá "Quy Nghĩa Quân Tiết Độ Sứ Phủ" nguyên bản bị đục bỏ, khắc lại thành "Lữ Thị Phủ Nha", nét chữ xiêu vẹo như rắn bò
+        - Đại đường: Trên chiếc ghế lớn phủ da hổ nơi Trương Nghị Triều từng thăng trướng nghị sự, nay ngồi chễm chệ tên đầu sỏ họ Lữ béo như lợn
+        - Kho binh khí: Binh giáp tinh nhuệ của Quy Nghĩa Quân bị bán tống bán tháo sạch sẽ, thay bằng trang bị kém chất lượng của tư quân họ Lữ
+        - Phòng văn thư: Hồ sơ quân chính trăm năm bị đốt sạch, nay chất đầy sổ sách tham ô và mật thư tố giác
+      Hành vi tội ác:
+        - Đại đường biến thành công đường tống tiền bức cung, ngày nào cũng có bách tính vô tội bị tra tấn
+        - Hậu đường thành chỗ chia chác tang vật, bè lũ họ Lữ chia nhau tài vật vơ vét được tại đây
+        - Địa lao giam giữ nghĩa sĩ bất khuất, tiếng kêu thảm thiết ngày đêm không dứt
+        - Hằng tháng tuyển chọn thiếu nữ người Hán và tài vật tại đây để tiến cống Tây Hạ
+      备注: Trong phủ âm khí rờn rợn, nghe nói oan hồn những người bị sát hại đêm nào cũng khóc gào. Họ Lữ mời phiên tăng tới làm phép cũng vô ích, trái lại chuyện quái dị càng nhiều thêm. Đau lòng nhất là trên bức tường bình phong trước cửa phủ vẫn lờ mờ thấy dấu vết bốn chữ lớn "Tinh Trung Báo Quốc" do chính tay Trương Nghị Triều viết, nay bị bùn đất che lấp, chẳng khác nào vận mệnh của tòa thành này
+    Khu Chợ Tiêu Điều:
+      介绍: Khu chợ của trọng trấn Con Đường Tơ Lụa từng xe ngựa như nước năm xưa, nay mười tiệm đóng chín, một mảnh tiêu điều. Vài sạp hàng lèo tèo còn ráng gượng mở bán cũng toàn đồ thô xấu. Các trạm thuế do họ Lữ lập ra bóc lột tầng tầng lớp lớp khiến thương giả chùn bước chẳng dám tới. Trên đường rác rưởi ngập ngụa chẳng ai dọn, kẻ ăn mày tràn lan. Thi thoảng có vài tiểu thương gầy trơ xương cũng nơm nớp lo sợ bị tay chân họ Lữ tống tiền. Ban đêm càng tĩnh mịch như cõi chết, chỉ còn chó hoang bới rác tìm ăn giữa đống đổ nát
+      Cảnh tượng suy tàn:
+        - Cửa hiệu: Quá nửa đóng cửa, ván cửa mục nát, có căn đã sụp đổ thành phế tích
+        - Hàng hóa: Chỉ còn lương thực kém chất lượng và vải thô, hàng tinh mỹ đã tuyệt tích từ lâu
+        - Dòng người: Thưa thớt lác đác, đa phần là dân nghèo mặt vàng vọt gầy còm
+        - Đường phố: Đá lát vỡ vụn, nước thải chảy tràn lan, mùi hôi thối xộc lên mũi
+      Dân sinh điêu đứng:
+        - Giá lương thực tăng vọt, một đấu gạo đắt bằng mười đấu ngày xưa
+        - Bè lũ họ Lữ ép mua ép bán, ức hiếp tiểu thương
+        - Kẻ ăn mày thành từng bầy, phần lớn là thương nhân và thợ thủ công phá sản
+        - Thỉnh thoảng có xác chết đói gục bên đường, chẳng ai thu liễm
+      备注: Các tiểu thương già nhớ lại, thời Quy Nghĩa Quân chợ đêm nơi đây đèn đuốc sáng trưng, Hồ thương Hán giả vân tập, đủ mọi kỳ trân dị bảo. Nay đừng nói chợ đêm, ngay cả ban ngày cũng vắng tanh rợn người. Nghe đồn có những kẻ cùng đường bắt đầu làm nghề buôn thịt người, chuyên nhắm vào khách lạ phương xa đi lẻ
+    Nữ Tử Giáo Phường:
+      介绍: Một đại viện được trọng binh canh giữ ở phía tây thành, chuyên giam giữ các thiếu nữ người Hán chuẩn bị dâng hiến cho Tây Hạ. Tường cao vây kín, cửa sắt khóa chặt, ngày đêm có tay chân họ Lữ tuần tra. Trong viện tiếng khóc không ngớt nhưng chẳng lọt ra nổi khỏi tường cao. Giữa mỗi tháng lại có xe tù chở những cô gái được chọn đưa sang Tây Hạ làm nô làm tỳ. Có người thà chết không chịu khuất phục, thi thể liền bị ném ra bãi tha ma. Bên ngoài tường rào thường có cha mẹ đi tìm con gào khóc thảm thiết, song chỉ nhận lại những trận roi vọt xua đuổi
+      Địa ngục trần gian:
+        - Phòng giam: Căn phòng tối tăm ẩm thấp nhốt chen chúc hàng chục người, mùi hôi thối ngột ngạt
+        - Hình cụ: Roi da, sắt nung, kẹp gỗ cùng đủ thứ cực hình ép buộc thiếu nữ khuất phục
+        - Sở giáo tập: Cưỡng bức học ngôn ngữ và lễ nghi Đảng Hạng, kẻ nào trái ý liền chịu đòn roi
+        - Đài tuyển mỹ: Hằng tháng bình phẩm nhan sắc các thiếu nữ để định người tiến cống
+      Tối tăm không thấy mặt trời:
+        - Cai ngục phần đông là lũ ác đồ hung thần ác sát, thường xuyên lăng nhục nữ tù
+        - Cơm ăn thô kham, rất nhiều người suy dinh dưỡng mà chết
+        - Có người toan bỏ trốn bị bắt lại liền xử tử công khai để răn đe
+        - Nữ tù nhỏ tuổi nhất mới chỉ mười ba mười bốn tuổi
+      备注: Nơi đây là nỗi nhục và vết thương lớn nhất của Sa Châu. Biết bao gia đình vì thế mà tan cửa nát nhà. Nghe nói Phái Thiên Sơn từng mấy lần tổ chức giải cứu, nhưng vì canh phòng quá nghiêm mật nên chỉ cứu được rất ít người. Trên tường cao cắm đầy chông sắt và bố trí ám tiêu, lại còn nuôi chó dữ. Đáng căm phẫn nhất là đám người họ Lữ còn chọn những cô gái có nhan sắc khá nhất giữ lại cho riêng mình hưởng lạc
+    Ám Tiêu Thiên Sơn:
+      介绍: Bề ngoài là một tiệm tạp hóa xoàng xĩnh ở phía đông thành, thực chất là điểm liên lạc bí mật của Phái Thiên Sơn tại Sa Châu. Ông chủ là một người trung niên chân thọt, nhìn qua khờ khạo nhưng thực chất cực kỳ cơ cảnh. Ban ngày cửa tiệm buôn bán bình thường mấy thứ kim chỉ lặt vặt, ban đêm liền trở thành cứ điểm thu thập tình báo và cứu giúp nghĩa sĩ. Trong hầm ngầm giấu sẵn mật đạo thông ra ngoài thành. Bàn tính treo trên tường ẩn chứa huyền cơ, vị trí các hạt tính khác nhau đại diện cho những ám hiệu khác nhau
+      Công trình ngụy trang:
+        - Mặt tiền tiệm: Cố ý bày trí cũ kỹ tồi tàn để tránh thu hút chú ý
+        - Kệ hàng: Có thể dịch chuyển nhanh chóng để lộ cửa bí mật xuống hầm ngầm
+        - Quầy thu ngân: Bên trong có ngăn bí mật cất giữ tình báo và bạc nén
+        - Hậu viện: Bề ngoài phơi phóng hàng hóa, thực chất là chỗ đứng canh gác cảnh giới
+      Hoạt động bí mật:
+        - Thu thập động tĩnh của họ Lữ và Tây Hạ, kịp thời truyền về tổng bộ
+        - Tiếp ứng nhân sự Phái Thiên Sơn cần rút lui
+        - Ngầm trợ cấp cho bách tính khốn khổ, thu phục lòng dân
+        - Rải truyền đơn chống họ Lữ để cổ vũ dân tâm
+      备注: Cứ điểm này đã vận hành hơn mười năm, trải qua nhiều đời phụ trách. Chưởng quầy đương nhiệm kỳ thực là cao thủ ngoại môn Phái Thiên Sơn, chân thọt chỉ là giả bộ. Mỗi người làm việc tại đây đều đã sẵn sàng tinh thần hy sinh bất cứ lúc nào
+    Từ Đường Họ Trương:
+      介绍: Từ đường gia tộc Trương Nghị Triều nằm ở phía bắc thành; xưa kia từng hương khói nghi ngút, nay đổ nát điêu tàn. Họ Lữ tuy không dám công khai phá hủy nhưng ngầm phá hoại liên tục. Mái nhà dột nát, tường vách loang lổ, trong sân cỏ dại mọc um tùm. Tượng đắp Trương Nghị Triều bị xô đổ xuống đất gãy làm mấy khúc. Bài vị vương vãi khắp nơi, có tấm đã mục nát. Nhưng vẫn còn những người trung nghĩa lén tới tế bái, thắp nén nhang trong chiếc lư hương sứt mẻ. Mỗi năm tới ngày giỗ Trương Nghị Triều vẫn có người liều chết tới đây khóc kể nỗi oan khuất
+      Hiện trạng đổ nát:
+        - Chính điện: Xà nhà gãy sập, ngói rơi rụng, mưa gió tạt thẳng vào trong
+        - Tượng thờ: Tượng Trương Nghị Triều đầu thân lìa nhau, tượng các vị tiên nhân khác cũng hư hại nặng
+        - Văn bia: Bia đá ghi công trạng họ Trương bị đục đẽo đến mức không còn nhận ra chữ nghĩa
+        - Tế khí: Đỉnh đồng gỉ sét, bàn thờ mục rữa, tan hoang bừa bãi
+      Lòng dân hướng về:
+        - Ngầm có người dọn dẹp quét tước giữ gìn sự sạch sẽ cơ bản
+        - Trong lư hương vỡ nát lúc nào cũng có chân nhang mới
+        - Trên tường thỉnh thoảng xuất hiện khẩu hiệu chống họ Lữ, lập tức bị bôi xóa
+        - Cứ tới ngày giỗ đều có lễ vật bí ẩn xuất hiện
+      备注: Họ Lữ từng phái người ngày đêm giám thị nơi đây để bắt giữ người tới tế bái, nhưng bắt mãi không xuể.
+<%_ } else if (mapLocationforLocation == '瓜州') { _%>
+Qua Châu:
+  概览:
+    危险度:
+      评级: Cao
+      说明: Đại bản doanh của Tây Hạ Cầm Sinh Quân chuyên bắt dân Hán, hàng vạn tinh binh Đảng Hạng rình rập như hổ rình mồi
+    友善度:
+      评级: Thấp
+      说明: Địa ngục trần gian, dân Hán như cừu non chờ giết mổ; đệ tử Phái Thiên Sơn tới đây chẳng khác nào dê vào miệng cọp, mười phần chết chín
+    行动建议:
+      - Cực kỳ nguy hiểm không nên tới; nếu bắt buộc phải đi cần có kế hoạch thật chu mật
+      - Bắt buộc phải thay đổi hoàn toàn thân phận lẫn dung mạo, chuẩn bị nhiều lớp vỏ bọc ngụy trang
+      - Khuyên nên thu thập tình báo và tìm nội ứng trước, tuyệt đối chớ manh động
+  子场景:
+    Đại Doanh Cầm Sinh Quân:
+      介绍: Doanh trại quân sự khổng lồ chiếm trọn nửa tây thành Qua Châu, là trung tâm chỉ huy của Cầm Sinh Quân Đảng Hạng. Tường cao vây quanh, lầu tên san sát, cờ đầu sói đen phần phật tung bay trong gió. Trong doanh chia thành nhiều khu vực theo bộ tộc, lều trại nối dài như biển. Đại trướng trung tâm là nơi nghị sự của Thống lĩnh Cầm Sinh Quân, xung quanh là doanh trướng của các cấp tướng lĩnh. Mỗi ngày tiếng tù và vừa nổi lên, từng đội kỵ binh liền gào thét phóng ra lùng sục bắt bớ dân Hán khắp nơi. Quanh doanh trại đào hào sâu cắm chông nhọn để ngăn tù binh bỏ trốn. Trong không khí đặc quánh mùi phân ngựa, mùi máu tanh và mùi thối rữa
+      Bố cục quân doanh:
+        - Đại trướng trung quân: Nơi ở của Thống lĩnh Cầm Sinh Quân, lợp bằng da hổ, bên trong treo đầu lâu người Hán làm chiến lợi phẩm
+        - Kho binh khí: Cất giữ gông cùm, dây thừng, lồng giam cùng các công cụ bắt nô lệ và đủ loại hình cụ
+        - Chuồng ngựa: Nuôi hàng ngàn con chiến mã Tây Hạ, được huấn luyện chuyên để truy đuổi dân chạy trốn
+        - Bãi luyện binh: Nơi kỵ binh Đảng Hạng thao diễn, thường dùng người sống làm mục tiêu truy bắt tập luyện
+      Hoạt động bắt nô:
+        - Mỗi ngày phái các tiểu đội trăm người đi lùng sục khắp núi non sông suối
+        - Chó săn huấn luyện đặc biệt có thể lần theo mùi hơi người từ mấy ngày trước
+        - Đặt ra chế độ thưởng tiền, bắt được dân Hán tính giá theo tuổi tác và giới tính
+        - Định kỳ tổ chức "Đại hội săn bắn", thi xem ai bắt được nhiều dân Hán nhất
+      备注: Trong đại doanh kỷ luật đẳng cấp nghiêm ngặt, binh lính Cầm Sinh Quân lấy số lượng dân Hán bắt được để tính quân công. Tàn nhẫn nhất là chúng coi việc bắt người như trò tiêu khiển, thường cá cược xem ai bắt sống được con mồi khó nhằn nhất. Đám chiến khuyển nuôi trong doanh nghe nói được cho ăn thịt người, hễ thấy người Hán liền phát điên. Mỗi đêm trăng tròn hằng tháng, Thống lĩnh lại tổ chức "Nhân Tế", thiêu sống những người Hán phản kháng quyết liệt nhất để tế trời
+    Chợ Nô Lệ:
+      介绍: Quảng trường lộ thiên nằm ở đông thị Qua Châu, mỗi ngày giờ Thìn khai thị. Chính giữa quảng trường dựng đài cao để người mua "kiểm hàng". Bốn phía là xe tù lồng sắt giam giữ dân Hán chờ bán. Tiếng hai bên mặc cả ngã giá vang lên rôm rả chẳng khác nào chợ gia súc. Quý tộc Đảng Hạng, thương nhân Tây Vực, thậm chí cả lũ bại loại Trung Nguyên cũng tới đây chọn mua nô lệ. Phẫn nộ nhất là chúng cố tình chia lìa cốt nhục, chuyên tách rời các gia đình để phòng ngừa phản kháng. Kẻ quản lý chợ còn phân hạng "hàng hóa", định giá theo độ tuổi, nhan sắc và kỹ năng
+      Phân loại giao dịch:
+        - Lao động tráng niên: Nam giới thanh tráng niên dùng làm khổ dịch hoặc sung quân, giá rẻ nhất
+        - Thợ lành nghề: Thợ thủ công có tay nghề như thợ rèn, thợ mộc, v.v., giá khá cao
+        - Nữ nô: Thiếu nữ trẻ tuổi, phần lớn bị bán vào nhà quyền quý, số phận bi thảm
+        - Đồng nô: Trẻ em dưới mười tuổi, dễ thuần hóa, nhu cầu mua rất lớn
+      Cảnh tượng khu chợ:
+        - Trong lồng sắt dân Hán áo quần rách rưới, mặt vàng vọt gầy còm
+        - Người mua kiểm tra răng miệng và thể cách "hàng hóa" hệt như xem gia súc
+        - Sau khi chốt giá liền nung sắt đóng dấu ngay tại chỗ, chẳng khác gì đánh dấu súc vật
+        - Tiếng gào khóc, van xin, tiếng roi vọt vang lên không dứt
+      备注: Trong chợ còn lập "khu trưng bày mẫu", nhốt riêng những người dung mạo xinh đẹp hoặc tài nghệ xuất chúng để quyền quý lựa chọn. Bi thảm nhất là những người mẹ trơ mắt nhìn con mình bị bán đi, khóc tới khản đặc cổ họng cũng vô phương cứu vãn. Nghe nói có cả phú thương người Hán cũng nhúng tay vào, mua đồng bào rồi bán lại kiếm lời, lương tâm hoàn toàn mất sạch. Bên cạnh chợ còn có đài hành quyết, nô lệ nào không nghe lời liền bị chém đầu ngay tại chỗ để răn đe
+    Trại Xe Tù:
+      介绍: Bãi đất trống rộng lớn ở phía nam thành, đậu hàng trăm cỗ xe tù lồng sắt. Những cỗ xe tù này là "nhà tù di động" của Cầm Sinh Quân, chuyên dùng áp giải đường dài. Mỗi xe tù nhốt được hai ba chục người, nam nữ già trẻ chen chúc bên nhau, ăn uống vệ sinh đều giải quyết ngay trong không gian chật hẹp ấy. Xe tù hàn bằng những thanh sắt thô to, dẫu tráng hán cũng không phá nổi. Trước khi đoàn xe xuất phát đều tập kết tại đây để chất "hàng". Lính canh cầm trường mâu, sẵn sàng đâm chết kẻ nào toan bỏ trốn
+      Cấu tạo xe tù:
+        - Lồng sắt: Dài một trượng rộng năm thước cao sáu thước, thanh sắt to bằng cánh tay trẻ nhỏ
+        - Bánh xe: Bánh gỗ đặc bọc sắt, chịu được trọng tải lớn và chặng đường dài gập ghềnh
+        - Ổ khóa: Khóa cơ quan đặc chế của Tây Hạ, không có chìa khóa khó lòng mở ra
+        - Vải che: Đôi khi trùm vải phủ lên, chẳng phải để che nắng mưa cho tù nhân mà là để che mắt người ngoài
+      Thảm trạng áp giải:
+        - Tù nhân ngày đêm bị nhốt trong lồng, đại tiểu tiện ngay tại chỗ, mùi hôi thối nồng nặc
+        - Mỗi ngày chỉ phát một bát nước đục và mấy miếng bánh cứng, kẻ chết đói bị ném thẳng ra ngoài
+        - Khi đường xóc nảy, tù nhân chèn ép giẫm đạp lên nhau, thương vong thảm trọng
+        - Nữ tù thường xuyên bị lính canh lăng nhục, sống không bằng chết
+      备注: Chuyến áp giải dài nhất là đi tới Hưng Khánh Phủ, đường xa hơn một tháng, một xe ba mươi người lúc tới nơi chỉ còn sống một nửa. Xác người chết vứt thẳng ven đường cho dã thú cắn xé. Có tù nhân trốn thoát thành công kể lại rằng ban đêm nghe thấy tiếng cầu khẩn tuyệt vọng và lời nguyền rủa vọng ra từ trong xe tù. Kinh khủng nhất là những cỗ xe chuyên nhốt phụ nữ mang thai, nhiều người sảy thai ngay giữa đường xóc nảy, máu chảy lênh láng đầy đất
+    Quảng Trường Đoạn Đầu:
+      介绍: Pháp trường giữa trung tâm thành Qua Châu; vốn là quảng trường chợ búa, nay biến thành nơi người Đảng Hạng thị uy. Chính giữa dựng hơn mười đài chém đầu, dưới đài đào hố sâu để chôn lấp thi thể. Cứ cách vài ngày lại có cuộc hành quyết công khai, ép buộc toàn bộ dân Hán trong thành phải tới xem. Giờ hành hình cố định vào giờ Ngọ, gọi là "Ngọ Thời Vấn Trảm". Trên tường các công trình quanh quảng trường đóng đinh treo đầy đầu người, dày đặc như bích họa địa ngục. Máu tươi thấm vào khe đá lát, cả quảng trường nhuốm một màu đỏ sẫm
+      Cách thức hành quyết:
+        - Trảm thủ: Phổ biến nhất, một đao chém xuống, đầu người lăn lóc
+        - Yêu trảm: Dành cho kẻ "tội ác tày trời", chém ngang lưng để nạn nhân từ từ chết trong đau đớn
+        - Lăng trì: Rất ít dùng, chuyên trị những thủ lĩnh phản kháng
+        - Kiêu thủ: Chém xong treo thủ cấp lên cổng thành thị chúng
+      Không khí kinh hoàng:
+        - Đao phủ đều là tráng hán Đảng Hạng, lấy việc giết người làm thú vui
+        - Dân Hán đứng xem bị ép phải quỳ gối, hơi tỏ vẻ bất phục liền thành kẻ lên thớt tiếp theo
+        - Trước khi hành hình sẽ đọc "tội trạng", phần lớn là cáo buộc vô căn cứ
+      备注: Bên cạnh quảng trường có một tấm "Công Đức Bi" ghi lại "thành tích" của các đao phủ, xếp hạng theo số người đã giết. Tên đao phủ "xuất sắc" nhất mang danh "Thiên Nhân Trảm", vung đao rơi đầu chưa bao giờ cần tới nhát thứ hai. Phẫn nộ nhất là đôi khi chúng cố ý giữ lại kẻ thoi thóp sắp chết để nạn nhân quằn quại đau đớn suốt mấy ngày trời
+    Tây Hạ Lũng Hữu Đô Hộ Phủ:
+      介绍: Trung tâm cai trị cải tạo từ phủ nha Qua Châu cũ, do Phó Thống lĩnh Cầm Sinh Quân kiêm nhiệm Đô hộ. Phủ đệ xa hoa tột bậc, tương phản gay gắt với cảnh tượng bi thảm của dân Hán trong thành. Cổng lớn sơn đỏ bằng máu người Hán, đôi sư tử đá trước cửa bị thay bằng tượng sói chạm khắc của Đảng Hạng. Trong phủ ca múa thâu đêm, đêm nào tiếng sáo tiếng đàn cũng vang tới sáng. Dưới hầm ngầm giam giữ các thiếu nữ người Hán chuyên phục vụ Đô hộ hưởng lạc. Hậu viện còn nuôi mãnh thú cho ăn thịt người; lúc trái ý liền ném một tên nô lệ vào cho thú ăn
+      Cơ cấu cai trị:
+        - Chính đường: Nơi Đô hộ xử lý công vụ, trên tường treo chân dung hoàng đế Tây Hạ
+        - Nghị sự sảnh: Bàn bạc cách bóc lột dân Hán, vạch kế hoạch bắt nô lệ
+        - Phòng hình: Tự lập công đường riêng, dùng cực hình bức cung
+        - Hậu trạch: Chốn ăn chơi hưởng lạc của Đô hộ và bè lũ, ngày đêm ca múa
+      Cai trị tội ác:
+        - Thu thuế đầu người, ai không nộp nổi liền bắt đi làm nô lệ
+        - Thi hành chế độ liên tọa, một người phản kháng cả nhà chịu tội
+        - Cấm dân Hán ra đường ban đêm, kẻ vi phạm giết không tha
+        - Cưỡng ép dân Hán đổi theo phong tục Đảng Hạng, kẻ trái lệnh bị phạt nặng
+      备注: Trò tiêu khiển ưa thích nhất của Đô hộ là "trò chơi phóng sinh": thả dân Hán vào hậu sơn rồi dẫn người ngựa đuổi săn chẳng khác nào săn thú. Trong phủ rượu thịt ê hề, nghe nói chi phí một bữa tiệc đủ cho dân Hán trong thành ăn cả năm. Hằng tháng Đô hộ đều phải tiến cống cho hoàng đế Tây Hạ, trong đó nhất định phải có các thiếu nữ người Hán trẻ đẹp
+    Khu Ổ Chuột Dân Hán:
+      介绍: Khu tụ cư duy nhất còn sót lại của người Hán ở góc đông nam thành; khu phố từng sầm uất năm xưa nay chẳng khác nào hang quỷ. Nhà cửa đổ nát xiêu vẹo chực sập, đường phố nước thải chảy lênh láng. Số dân Hán còn sống sót nơm nớp như chim sợ cành cong, suốt ngày thấp thỏm lo âu. Ban ngày trốn trong nhà không dám bước chân ra cửa, ban đêm càng đóng chặt cửa nẻo. Thỉnh thoảng có người liều mạng lẻn ra tìm thức ăn cũng đi vội về vội. Cả khu vực bao trùm trong tuyệt vọng và sợ hãi, đến con chó cũng chẳng dám sủa
+      Trạng thái sinh tồn:
+        - Nhà cửa: Đa phần đã thành nhà nguy hiểm, gió lùa mưa dột, mùa đông chết cóng là chuyện thường
+        - Thức ăn: Sống qua ngày bằng cách nhặt rác và hái rau dại, thỉnh thoảng có người chết đói ngoài đường
+        - Quần áo: Rách rưới không đủ che thân, vá chằng vá đụp, chống rét chỉ biết ôm nhau co cụm
+        - Thuốc men: Mắc bệnh chỉ biết chờ chết, không một lang trung nào dám bén mảng tới đây
+      Không khí sợ hãi:
+        - Cầm Sinh Quân bất cứ lúc nào cũng có thể kéo tới lùng sục bắt người, ai nấy tự lo thân mình
+        - Hàng xóm láng giềng không dám trò chuyện vì sợ bị tố giác
+        - Trẻ con không dám khóc quấy, hễ cất tiếng khóc liền bị bịt chặt miệng
+        - Ngày nào cũng có người "mất tích", chẳng bao giờ quay trở về nữa
+      备注: Nơi đây từng là khu thương mại phồn hoa nhất Qua Châu, nay lại biến thành địa ngục nhân gian. Cư dân đào mật đạo dưới lòng đất thông với nhau, hễ có động tĩnh liền chui xuống ẩn nấp. Đau lòng nhất là có những kẻ vì muốn sống sót mà bắt đầu bán đứng hàng xóm đổi lấy tiền thưởng. Niềm tin đã chết, nhân tính méo mó
+<%_ } else if (mapLocationforLocation == '白驼山') { _%>
+Bạch Đà Sơn:
+  概览:
+    危险度:
+      评级: Khá cao
+      说明: Thế gia buôn nô lệ phòng ngự nghiêm mật, có ba trăm tử sĩ, độc trùng mãnh thú đầy rẫy, nhiều lần xung đột với Phái Thiên Sơn
+    友善度:
+      评级: Thấp
+      说明: Chuyên nghề buôn bán người Hán làm nô lệ, hoàn toàn đối lập với lý niệm phù nguy tế khốn của Phái Thiên Sơn
+    行动建议:
+      - Bắt buộc phải cải trang thành thương nhân hoặc người mua hàng, tuyệt đối không được để lộ thân phận Phái Thiên Sơn
+      - Khuyên nên kết bạn đồng hành, cần có người dẫn đường thông thạo địa hình
+      - Binh khí phải giấu kín mang theo, chuẩn bị sẵn thuốc giải độc đề phòng độc trùng
+      - Nên mang đủ vàng bạc châu báu, dẫu gặp nguy hiểm cũng có thể dùng tiền tài giữ mạng
+  子场景:
+    Bạch Đà Bảo:
+      介绍: Tòa cổ bảo trăm năm sừng sững trên đỉnh núi hiểm trở, trung tâm quyền lực của Bạch Đà Sơn Trang. Toàn bộ pháo đài xây dựng tựa theo thế núi, tường đá trắng nổi bật chói lọi dưới ánh nắng, nhìn từ xa tựa một con lạc đà trắng nằm phục trên đỉnh núi. Kiến trúc trong bảo bố trí đan xen hài hòa, vừa có mái vòm phong cách Tây Vực vừa có mái hiên cong kiểu Trung Nguyên. Đây là nơi nghị sự và tiếp khách của các đời Trang chủ, đồng thời là trung khu chỉ huy toàn bộ mạng lưới buôn bán nô lệ. Trong bảo canh phòng nghiêm mật, khắp nơi giăng đầy cơ quan, người ngoài khó lòng nhìn thấu toàn cảnh
+      Bố cục kiến trúc:
+        - Lầu chính: Tổng cộng cao bảy tầng, tầng đỉnh là tĩnh thất của Trang chủ, có thể bao quát trăm dặm xung quanh
+        - Nghị sự sảnh: Đại sảnh rộng lớn, trên tường treo đầy bản đồ Tây Vực, đánh dấu dày đặc "nguồn hàng" và "đầu ra"
+        - Phòng sổ sách: Hạch tâm quản lý mối làm ăn buôn nô khổng lồ, sổ sách chất cao như núi, ghi chép từng giao dịch một
+        - Kho võ: Cất giữ lượng lớn binh khí, vừa có trang bị chế thức vừa có đủ loại công cụ bắt nô lệ
+      Hệ thống phòng ngự:
+        - Tường đá dày tới ba thước, đủ sức chống đỡ khí giới công thành
+        - Mật đạo giăng kín, lúc khẩn cấp có thể điều động nhân thủ nhanh chóng
+        - Tháp canh có người trực gác suốt hai mươi bốn canh giờ
+        - Hào thành thực chất là vực sâu vạn trượng, chỉ có cầu treo mới đi qua được
+      备注: Bạch Đà Bảo nhìn qua tưởng bất khả công phá, nhưng thứ đáng sợ thực sự không phải hệ thống phòng ngự mà là mạng lưới quan hệ chằng chịt đan xen. Nghe đồn mật thất trong bảo cất giữ nhược điểm của nhiều nhân vật quyền quý các phương, đó mới là nguyên nhân thực sự giúp Bạch Đà Sơn đứng vững trăm năm. Mỗi đời Trang chủ đều tiếp kiến "quý khách" tại đây để bàn cách chia chác lợi ích
+    Sở Điều Giáo:
+      介绍: Quần thể kiến trúc nằm ở lưng chừng núi, bề ngoài là sân viện bình thường, thực chất là nơi "cải tạo" những người bị bắt cóc thành nô lệ. Nơi đây chia làm nhiều khu vực, áp dụng thủ đoạn khác nhau tùy theo từng loại "hàng hóa". Nói là huấn luyện dạy dỗ, chẳng bằng nói là phá hủy ý chí con người một cách có hệ thống. Bạch Đà Sơn sở dĩ có "danh tiếng" trên thị trường nô lệ chính là nhờ nô lệ xuất xưởng từ đây đều "biết điều nghe lời"
+      Phân khu chức năng:
+        - Viện Sơ Huấn: Người mới tới trước tiên phải "thích nghi" với thân phận nô lệ tại đây, chủ yếu là đe dọa và lập quy củ
+        - Phường Kỹ Năng: Dạy đủ loại kỹ năng như ca múa, nghề thủ công để tăng "giá trị" nô lệ
+        - Sở Trừng Phạt: Thi hành trừng phạt kẻ phản kháng, nhưng thiên về áp chế tâm lý hơn là tra tấn thể xác
+        - Phòng Y Tế: Bảo đảm "hàng hóa" khỏe mạnh, dù sao chết rồi thì chẳng bán được tiền
+      Thủ đoạn điều giáo:
+        - Tước đoạt thân phận: Xóa bỏ tên thật, chỉ gọi nhau bằng mã số
+        - Nhồi nhét quy củ: Bắt học thuộc lòng nô lệ thủ tắc liên tục cho tới khi thành phản xạ có điều kiện
+        - Vừa đấm vừa xoa: Kẻ phục tùng được cho ăn uống, kẻ phản kháng bị cắt nước cắt lương
+        - Giám sát lẫn nhau: Bắt các nô lệ tố giác lẫn nhau để phá vỡ sự đoàn kết
+      备注: Chỗ đáng sợ của Sở Điều Giáo nằm ở tính "chuyên nghiệp" của nó. Quản sự tại đây đều là những tay lão luyện dày dạn kinh nghiệm, biết cách bỏ ra chi phí nhỏ nhất để đạt hiệu quả lớn nhất. Nghe nói từng có người thử giải cứu những nô lệ đã qua điều giáo, nhưng rất nhiều kẻ đã "quen" với cuộc sống này, thậm chí không muốn rời đi
+    Chợ Ngầm Dưới Đất:
+      介绍: Hang động khổng lồ ẩn giấu trong lòng núi, là nơi giao dịch nô lệ ngầm lớn nhất Tây Vực. Chỉ những người mua mang lệnh bài đặc biệt mới được phép bước vào. Trong hang chia làm nhiều khu vực, từ "khu trưng bày" tới "khu giao dịch" rồi "khu nhận hàng", quy trình mạch lạc rõ ràng. Nơi đây không chỉ buôn bán nô lệ mà còn là đầu mối tụ tán đủ loại hàng cấm. Vào những ngày cố định hằng tháng liền khai thị, người mua từ khắp Tây Vực vân tập về đây
+      Bố cục khu chợ:
+        - Khu kiểm chứng: Kiểm tra thân phận và tư cách người mua, đề phòng quan phủ thâm nhập
+        - Hành lang trưng bày: Phân loại trưng bày "hàng hóa" như lao động, thợ thủ công, cơ thiếp, v.v.
+        - Sảnh đấu giá: "Hàng hóa" giá trị cao được bán qua hình thức đấu giá công khai
+        - Góc chợ đen: Khu vực kín đáo giao dịch hàng cấm, chỉ mở cửa cho khách hàng đặc biệt
+      Quy tắc giao dịch:
+        - Chỉ nhận vàng bạc, không nhận tiền đồng
+        - Chốt giao dịch lập tức giao hàng trả tiền, không được đổi ý
+        - Người mua phải giữ bí mật về tung tích "hàng hóa"
+        - Kẻ vi phạm quy tắc bị đưa vào sổ đen, vĩnh viễn không giao dịch nữa
+      备注: Sự tồn tại của chợ ngầm là bí mật công khai, nhưng vì dính líu quá nhiều lợi ích nên quan phủ cũng mắt nhắm mắt mở cho qua. Trong chợ có quy củ nghiêm ngặt, kẻ tự ý ẩu đả sẽ bị ném thẳng xuống vực sâu. Mỉa mai nhất là nơi đây còn lập cả "khu từ thiện", bán rẻ đám nô lệ già yếu bệnh tật với mỹ danh "tích đức hành thiện"
+    Trung Tâm Mạng Lưới Tình Báo:
+      介绍: Bộ phận thần bí nhất của Bạch Đà Sơn, phụ trách thu thập và phân tích tình báo khắp nơi. Nhìn qua tưởng chỉ là tòa tiểu lâu ba tầng bình thường, bên trong lại là một thế giới khác. Tin tức từ khắp Con Đường Tơ Lụa hội tụ về đây, từ động tĩnh thương đội tới chính sách quan phủ, từ ân oán môn phái tới gia sản phú hộ, không chuyện gì không biết. Chính nhờ mạng lưới tình báo hùng mạnh này, Bạch Đà Sơn mới chọn chuẩn xác được "mục tiêu" và né tránh rủi ro
+      Cơ cấu bộ phận:
+        - Tổ thu thập: Phụ trách tiếp nhận tình báo do thám tử khắp nơi gửi về
+        - Tổ phân tích: Chỉnh lý những thông tin rời rạc thành tình báo hữu dụng
+        - Phòng hồ sơ: Lưu trữ tư liệu chi tiết về các nhân vật trọng yếu khắp nơi
+        - Phòng bồ câu đưa thư: Nuôi chim bồ câu đưa thư bảo đảm tin tức truyền đạt nhanh chóng
+      Nguồn tin tức:
+        - Chưởng quầy khách sạn, phu đánh ngựa cùng những người tầng lớp dưới
+        - Quan lại nhỏ trong nha môn bị mua chuộc
+        - Thám tử chuyên nghiệp giả dạng thương nhân buôn chuyến
+        - Thậm chí cả nội gián trong một số môn phái
+      备注: Mạng lưới tình báo chính là tai mắt của Bạch Đà Sơn. Đáng sợ nhất là năng lực "dự đoán" của chúng: thường biết trước nơi nào sắp có chiến loạn, nơi nào sắp gặp thiên tai, để rồi bố trí từ sớm, lúc nào cũng hốt bạc đầy túi.
+    Uyển Thuần Thú:
+      介绍: Nơi Bạch Đà Sơn nuôi dưỡng và huấn luyện các loài mãnh thú độc vật, rộng tới hàng chục mẫu. Nơi đây không chỉ có mãnh thú thông thường mà còn có nhiều loài độc trùng quái thú đặc hữu Tây Vực. Các thuần thú sư nắm giữ bí thuật gia truyền giúp dã thú răm rắp nghe lệnh. Những con thú này vừa dùng để canh giữ phòng ngự, vừa là trợ thủ đắc lực truy bắt nô lệ bỏ trốn. Trong uyển phân khu rõ ràng, các loài thú có độ nguy hiểm khác nhau được nuôi tách biệt
+      Chủng loại động vật:
+        - Bầy chó săn: Hàng chục con chó dữ qua huấn luyện đặc biệt, khứu giác cực kỳ nhạy bén
+        - Sói sa mạc: Thích nghi hoàn cảnh sa mạc, kéo bầy đi săn bao vây con mồi
+        - Hang rắn độc: Đủ loại rắn độc, nọc của một số loài có thể chế thành thuốc mê
+        - Chuồng chim ưng: Chim ưng cắt được huấn luyện bài bản dùng để trinh sát và truyền tin
+      Công dụng đặc biệt:
+        - Truy tìm nô lệ bỏ trốn, rất ít người thoát khỏi cuộc săn đuổi của bầy thú
+        - Canh giữ yếu địa, cảnh giác và đáng tin cậy hơn cả người
+        - Thủ đoạn uy hiếp khiến kẻ bị bắt mất hết ý chí phản kháng
+        - Xử lý thi thể, không để lại chút dấu vết nào
+      备注: Nổi tiếng nhất trong Uyển Thuần Thú là một con cự mãng trắng, nghe nói do Trang chủ đời đầu bắt được. Nó chẳng những thân hình khổng lồ mà còn thông minh dị thường, nghe hiểu tiếng người. Có lời đồn con rắn này đã sống hơn trăm năm, chứng kiến sự hưng suy của Bạch Đà Sơn. Trong uyển vẫn đang thử nghiệm lai tạo giống loài mới, nghe nói đã có vài thành quả đáng sợ
+    Hệ Thống Mật Đạo:
+      介绍: Mạng lưới đường hầm ngầm xuyên suốt toàn bộ Bạch Đà Sơn, là một trong những hạ tầng quan trọng nhất của sơn trang. Hệ thống này qua trăm năm không ngừng mở rộng hoàn thiện, nay đã phức tạp như mạng nhện. Mật đạo không chỉ nối liền các công trình trọng yếu mà còn thông ra nhiều cửa thoát hiểm bí mật bên ngoài núi. Chỉ thành viên cốt cán mới nắm được bản đồ mật đạo hoàn chỉnh, người thường bước vào chẳng khác nào lạc vào mê cung
+      Công năng mật đạo:
+        - Điều động nhanh: Di chuyển nhanh nhân sự và vật tư giữa các cứ điểm
+        - Rút lui khẩn cấp: Nhiều cửa thoát bảo đảm nhân vật then chốt có thể thoát thân
+        - Giam giữ bí mật: Sâu trong một số mật đạo có thiết kế lao ngục ẩn mật
+        - Vận chuyển hàng hóa: Đưa những món "hàng" không thể lộ mặt đi qua mật đạo
+      Thiết kế đặc biệt:
+        - Cơ quan trùng trùng: Không biết đúng lộ tuyến sẽ kích hoạt đủ loại cạm bẫy
+        - Đổi lối định kỳ: Một số đoạn đường hầm được bịt kín hoặc thay đổi định kỳ
+        - Dự trữ khẩn cấp: Tại các nút giao trọng yếu tích trữ vũ khí, lương thực nước uống
+        - Thiết bị tự hủy: Lúc nguy cấp có thể đánh sập một phần đường hầm để cản địch
+      备注: Hệ thống mật đạo là đường sinh mệnh của Bạch Đà Sơn. Trang chủ đương nhiệm hằng năm đều đích thân đi tuần tra mật đạo để bảo đảm hệ thống vận hành bình thường; cửa ra của một số mật đạo ngay cả Trang chủ cũng chẳng biết nằm ở đâu
+<%_ } else if (mapLocationforLocation == '迪坎儿村') { _%>
+Thôn Địch Khảm Nhi:
+  概览:
+    危险度:
+      评级: Khá thấp
+      说明: Ngôi làng nghèo đói tột cùng chẳng có sức uy hiếp, chỉ cần đề phòng dịch bệnh truyền nhiễm; hoàn cảnh khắc nghiệt nhưng lòng người không xấu
+    友善度:
+      评级: Cao
+      说明: Phái Thiên Sơn ngầm tiếp tế cho dân làng nghèo khổ, dân làng đối với việc này vô cùng cảm kích đội ơn
+    行动建议:
+      - Có thể tới bằng thân phận thật, thậm chí mặc trang phục Phái Thiên Sơn để nhận được sự tin tưởng
+      - Mang theo lương thực thuốc men tiếp tế dân làng, không cần lúc nào cũng đeo binh khí
+  子场景:
+    Cây Hồ Dương Chết Khô:
+      介绍: Xác cây hồ dương ngàn năm đầu thôn, sừng sững trên vùng hoang nguyên tựa tấm bia mộ khổng lồ. Thân cây đã rỗng tuếch hoàn toàn, gió thổi qua phát ra tiếng gào rít thê lương. Vỏ cây bong tróc để lộ lớp gỗ xám trắng, giống như bộ xương bị lột sạch da thịt. Cành khô vặn vẹo vươn lên trời cao, phảng phất cánh tay của kẻ sắp chết. Rễ cây ngoi lên từ mảnh đất nứt nẻ, tựa xương trắng thò ra từ phần mộ. Dưới ánh tà dương, bóng cây khô phủ trùm quá nửa ngôi làng, khiến thôn lạc vốn đã chết lặng càng thêm vài phần quỷ khí
+      Cảnh tượng suy tàn:
+        - Thân cây: Trong hốc rỗng khổng lồ chất đầy lá mục và xương xác động vật, bốc mùi hôi thối
+        - Cành khô: Cành gãy vương vãi khắp nơi, có cành treo lủng lẳng chực rơi xuống bất cứ lúc nào
+        - Vỏ cây: Bong từng mảng lớn lộ ra gỗ mục bị mối mọt đục khoét, giăng đầy mạng nhện và trứng sâu
+        - Xung quanh: Trên bãi đất hoang không ngọn cỏ mọc lại rải rác dải vải rách dùng để tế tự và mảnh gốm vỡ
+      Không khí thê lương:
+        - Đàn quạ chiều nào cũng tụ tập, tiếng kêu thảm thiết như chuông báo tử
+        - Khi gió thổi qua, tiếng cành khô cọ vào nhau tựa tiếng xương cốt va chạm
+        - Thỉnh thoảng có chó hoang bới tìm thịt thối dưới gốc cây
+        - Dân làng đi ngang qua đều bước vội chẳng dám ngoái nhìn lâu
+      备注: Dưới gốc cây thường lộ ra xương trắng, chẳng rõ là dân làng chết đói hay thi thể bị dã thú tha về. Lũ trẻ bị dặn dò tuyệt đối không được lại gần, nhưng lúc đói quá vẫn lén chui vào hốc cây tìm trứng chim lót dạ
+    Xóm Làng Đổ Nát:
+      介绍: Ngôi làng trăm nóc nhà năm xưa nay tựa như làng ma. Phần lớn nhà cửa đã sụp đổ thành phế tích, giữa tường đổ vách nát cỏ dại mọc um tùm, rắn chuột hoành hành. Hơn chục hộ còn trụ lại sống trong những căn nhà đất nện xiêu vẹo, tường nứt toác phải lấy giẻ rách và bùn đất trét tạm. Mái nhà thủng lỗ chỗ, ngày mưa nước dột như thác đổ. Cửa sổ cửa cái mục nát từ lâu, đóng chết bằng ván gỗ. Sau khi tường rào sập xuống, đồ đạc lộ ra ngoài bị gió nắng bào mòn thành gỗ mục. Trên đường ngói vỡ vương vãi khắp nơi, thỉnh thoảng thấy cả xương trắng
+      Cảnh tượng hoang vu:
+        - Phế tích: Trong những ngôi nhà đổ sập mọc đầy gai góc, biến thành hang ổ của dã thú
+        - Đường phố: Con đường lát đá xưa đã bị cát đất vùi lấp, chỉ còn vài phiến đá nhô lên mặt đất
+        - Giếng nước: Quá nửa đã khô cạn, nước giếng đục ngầu bốc mùi hôi thối, nổi lềnh bềnh xác chuột chết
+        - Nhà hoang: Từ những căn nhà không người ở vọng ra âm thanh kỳ quái, nghi có hồn ma lảng vảng
+      Cuộc sống bi thảm:
+        - Người già co ro nơi góc tối, ánh mắt đờ đẫn như xác sống biết đi
+        - Phụ nữ tiều tụy hốc hác, giành giật đánh nhau vì một nắm rau dại
+        - Trẻ nhỏ gầy trơ xương, bới tìm thức ăn trong đống rác
+        - Ban đêm tĩnh lặng như chết, thỉnh thoảng có tiếng trẻ sơ sinh khóc lên liền bị bịt miệng ngay
+      备注: Cứ cách một thời gian lại có nhà đổ sập, chuyện đè chết đè bị thương xảy ra như cơm bữa. Mùa đông khắc nghiệt nhất, thường có người chết cóng trong nhà rách, thi thể phải đợi tới mùa xuân mới được phát hiện. Dân làng nói nơi đây đã bị thần minh ruồng bỏ, sống còn khổ sở hơn chết
+    Từ Đường Hoang Phế:
+      介绍: Từ đường tiên tổ Lâu Lan nằm giữa trung tâm thôn đã đổ nát thê thảm từ lâu. Mái nhà sập quá nửa, lộ ra rường cột mục nát. Tường vách bong tróc loang lổ, lờ mờ thấy vài nét bích họa phai màu. Khám thờ nghiêng ngả, bài vị tổ tiên đổ ngả nghiêng, có tấm đã mục thành bột vụn. Mặt đất đầy phân chim cứt chuột, mùi hôi thối xộc mũi. Chiếc lư hương năm xưa gỉ sét loang lổ, bàn thờ mục rữa gãy rời. Nơi đây vốn là chỗ dựa tinh thần của dân làng, nay lại hóa thành đống phế tích
+      Chi tiết đổ nát:
+        - Mái nhà: Lỗ thủng lớn thông thẳng lên trời, nước mưa dội thẳng xuống đọng thành vũng nước
+        - Tường vách: Trong kẽ nứt mọc đầy cỏ khô, chân tường bị khoét rỗng lung lay sắp đổ
+        - Tượng thần: Tượng bùn nặn mất đầu gãy tay, diện mạo biến dạng khiến người kinh sợ
+        - Đồ tế tự: Đồ đồng gỉ sét ăn mòn, đồ gốm vỡ nát đầy đất chẳng ai dọn
+      备注: Các bậc cao niên vẫn kiên trì tới đây tế bái vào mỗi mùng một hằng tháng, nhưng đồ cúng chỉ là mấy ngọn cỏ khô và một bát nước đục. Họ quỳ trên mặt đất đầy uế tạp, hướng về những tấm bài vị sứt mẻ mà khóc kể nỗi khổ ải của ngôi làng.
+    Xưởng Vẽ Bản Đồ Giả:
+      介绍: Một hang hầm nửa chìm dưới đất ở phía đông thôn, là nơi bí mật để dân làng chế tác bản đồ kho báu giả. Nói là xưởng chứ kỳ thực chỉ có mấy chiếc bàn rách và vài dụng cụ thô sơ. Mấy người khéo tay trong làng luân phiên làm việc tại đây, dùng da cừu, vải rách, thậm chí vỏ cây để vẽ đủ loại bản đồ "cổ xưa". Để tấm bản đồ giả trông như thật, họ nghĩ ra cách dùng nước trà nhuộm cũ, dùng khói nhang hun vàng cùng đủ mẹo vặt dân gian. Tuy là kế sinh nhai lừa người nhưng trong đó cũng ẩn chứa sự am hiểu của dân làng về lịch sử Lâu Lan
+      Kỹ nghệ chế tác:
+        - Xử lý vật liệu: Làm cũ nguyên liệu mới, bắt chước chất liệu cổ vật
+        - Kỹ thuật vẽ: Trộn lẫn thông tin thật giả, bảy phần giả ba phần thật là khó phân biệt nhất
+        - Hệ thống ám hiệu: Giấu ký hiệu riêng vào trong bản đồ giả, người trong làng nhìn là nhận ra
+        - Bịa đặt câu chuyện: Mỗi tấm bản đồ đều đi kèm một truyền thuyết tầm bảo cảm động lòng người
+      Cách thức tiêu thụ:
+        - Không chủ động chào mời, giả bộ vô tình để lộ ra
+        - Điều chỉnh giá cả và câu chuyện tùy theo thân phận người mua
+        - Tuyệt đối không thừa nhận là giả, nhưng cũng chẳng bảo đảm là thật
+        - Nhận tiền xong liền chuồn, sau đó phủi sạch không nhận trách nhiệm
+      备注: Đây là bước đường cùng bất đắc dĩ của dân làng, lương tâm không đành nhưng cái bụng đói chẳng chờ đợi ai. Có ông lão từng nói: "Chúng ta bán không phải bản đồ giả, mà là hy vọng. Để lũ người tham lam kia chạy lòng vòng ngoài sa mạc vẫn còn hơn để chúng kéo tới hại chúng ta." Thỉnh thoảng cũng có người mua thực sự tìm được chút cổ vật, càng khiến độ tin cậy của bản đồ giả tăng thêm
+    Bãi Tha Ma Xác Chết Đói:
+      介绍: Bãi tha ma ở phía nam thôn; vốn là nghĩa trang chung của dân làng, nay biến thành nơi vứt xác. Không có bia mộ, chỉ có thi thể và xương trắng chất đống bừa bãi. Chó hoang và kền kền là khách quen nơi này, ngày ngày xé xác cắn thịt thối rữa. Mùi hôi thối bay khắp cả làng nhưng dân làng đã chai sạn. Thi thể mới chết ném thẳng lên trên xác cũ, chồng chất tầng tầng lớp lớp tựa địa ngục. Sau cơn mưa lại có đầu lâu trồi lên từ lớp đất bùn
+      Cảnh tượng kinh hoàng:
+        - Đống xác chết: Thi thể nam nữ già trẻ lẫn lộn vào nhau, có người vẫn giữ nguyên tư thế giãy giụa trước lúc chết
+        - Dã thú: Những con chó hoang béo mập đứng rình ngay bên cạnh, chờ đợi "bữa ăn" mới
+        - Xương trắng: Xương bị gặm sạch nằm vương vãi khắp nơi, có khúc vẫn còn dính thịt thối
+        - Nước thối: Dịch thối rữa từ thi thể chảy tụ thành vũng nước đen ngòm sủi bọt
+      Không khí tuyệt vọng:
+        - Người thân đi vứt xác nét mặt vô cảm, tựa như chỉ đang vứt bỏ rác rưởi
+        - Đôi khi người sống đói khát cùng cực cũng mò tới đây tìm thứ ăn được
+        - Lũ trẻ chơi đùa ngay giữa đống xương cốt, sớm đã coi làm chuyện thường
+        - Tương truyền nửa đêm có thể nghe thấy tiếng khóc than và lời nguyền rủa của người chết
+      备注: Dân làng bảo chết được ở đây vẫn còn coi là may mắn, ít ra còn có chỗ nằm lại. Những kẻ bỏ mạng ngoài hoang dã đến mảnh xương cũng chẳng tìm thấy. Đáng sợ nhất là từng có kẻ trong cơn đói khát tột độ đã nảy sinh tà niệm với thi thể mới chết, nhưng chẳng ai dám nói toạc ra
+<%_ } else if (mapLocationforLocation == '高昌') { _%>
+Thành Cao Xương:
+  概览:
+    危险度:
+      评级: Khá thấp
+      说明: Thánh thành văn hóa nên các thế lực không dám khinh suất phá hoại, bầu không khí khoan dung tôn giáo thuận lợi cho việc hoạt động, tương đối hòa bình ổn định
+    友善度:
+      评级: Trung bình
+      说明: Vương đình Hồi Hột tương đối cởi mở, giữ thái độ trung lập với các thế lực, song vẫn cần thận trọng.
+    行动建议:
+      - Có thể cải trang thành học giả hoặc thương nhân buôn chuyến, mượn danh nghĩa giao lưu văn hóa làm vỏ bọc
+      - Có thể đeo binh khí bình thường nhưng đừng phô trương, tránh gây thị phi
+  子场景:
+    Cao Xương Bắc Đình Tự:
+      介绍: Ngôi chùa Phật giáo hùng vĩ nhất Cao Xương, tọa lạc trên vùng đất cao phía bắc kinh đô, rộng tới trăm mẫu. Chính điện thờ pho tượng Phật nằm tạc bằng đá cao tới bảy trượng, bảo tướng trang nghiêm khiến người chấn động. Tàng Kinh Lâu trong chùa lưu giữ vạn quyển kinh thư, gồm nhiều bản văn tự như chữ Hán, chữ Hồi Hột, chữ Phạn. Hằng ngày chuông sớm trống chiều vang vọng khắp thành, hương hỏa cực thịnh. Kiến trúc tự viện dung hợp phong cách Trung Nguyên, Tây Vực và Thiên Trúc; mái hiên cong vút hòa quyện cùng mái vòm đỉnh tháp. Tăng chúng cả ngàn người, vừa có tăng lữ bản địa vừa có người cầu pháp từ phương xa tới
+      Đặc sắc kiến trúc:
+        - Đại Hùng Bảo Điện: Ba tầng mái chồng diêm, không gian bên trong cao rộng chứa được ngàn người cùng lúc lễ Phật
+        - Tàng Kinh Lâu: Tháp lầu bát giác năm tầng, mỗi tầng phân loại cất giữ kinh quyển theo văn tự và nội dung
+        - Hành lang khắc đá: Hành lang bao quanh chính điện chạm khắc đầy điển tích kinh Phật, tinh xảo tuyệt luân
+        - Thiền Tu Viện: Viện lạc độc lập dành cho cao tăng bế quan tu hành, khung cảnh thanh u
+      Hoạt động tôn giáo:
+        - Mỗi mùng một và rằm tổ chức đại pháp hội, tín chúng vân tập
+        - Định kỳ mở hội biện luận kinh nghĩa, cao tăng các phái cùng đàm đạo Phật pháp
+        - Cung cấp dịch vụ y tế và giáo dục cho dân chúng
+        - Thu nhận nạn dân chiến loạn, cung cấp nơi trú ẩn tạm thời
+      备注: Bức bích họa Vạn Phật trong chùa là báu vật nghệ thuật Tây Vực, khắc họa cuộc đời Đức Phật cùng các truyện Bản Sinh. Những năm gần đây tuy có nguy cơ chiến loạn nhưng các thế lực đều ngầm liệt ngôi chùa này vào khu vực trung lập. Tương truyền vào đêm khuya thanh vắng, tượng Phật đá sẽ tỏa ánh kim quang dịu nhẹ bảo hộ toàn thành
+    Vương Đình Hồi Hột:
+      介绍: Cung thành nằm tại trung tâm kinh đô, là nơi ở của Quốc vương Hồi Hột và trung tâm chính trị. Tường cung đắp bằng đất vàng nện đặc biệt, kiên cố dị thường. Chính điện tráng lệ huy hoàng, kết hợp giữa truyền thống Đột Quyết và phong cách kiến trúc Hán Đường. Trong ngự hoa viên trồng đủ kỳ hoa dị thảo từ khắp nơi, bốn mùa hoa nở không ngớt. Quần thể hậu cung bố trí hài hòa, là nơi cư ngụ của các thành viên vương tộc. Nghị Sự Điện là chỗ bàn bạc quốc sự, thường có sứ tiết các tộc qua lại. Tuy là trọng địa vương đình nhưng đối đãi bình đẳng với sứ giả các giáo phái, thể hiện chính sách cởi mở của Hồi Hột
+      Bố cục cung điện:
+        - Kim Trướng Đại Điện: Chính điện tiếp kiến sứ thần và cử hành thịnh điển, màn trướng dát vàng có thể tháo lắp là nét đặc trưng của truyền thống du mục
+        - Nghị Sự Sảnh: Nơi xử lý chính sự thường nhật, trên tường treo bản đồ Con Đường Tơ Lụa
+        - Nội Uyển: Khu vực cư trú của vương tộc, phòng bị nghiêm mật, có mật đạo ngầm thông ra ngoài thành
+        - Chuồng ngựa: Nuôi dưỡng danh mã Tây Vực, bao gồm cả giống Hãn Huyết Bảo Mã quý hiếm
+      Đặc trưng văn hóa:
+        - Trong cung thông dụng tiếng Hồi Hột, nhưng đại thần phần đông thông thạo tiếng Hán, tiếng Đột Quyết
+        - Bảo tồn tập tục du mục, định kỳ tổ chức thi đua ngựa và bắn cung ngay trong cung
+        - Vương thất ủng hộ nhiều tôn giáo, trong cung đặt cả Phật đường, đạo quán và tế đàn Ma Ni giáo
+        - Sưu tầm lượng lớn trân phẩm nghệ thuật Trung Nguyên và Tây Vực
+      备注: Quốc vương Hồi Hột đương nhiệm nổi tiếng khoan dung, chủ trương "dĩ thương lập quốc, dĩ văn hóa nhân". Vương đình tuy lộng lẫy nguy nga nhưng không sa hoa phóng túng mà chú trọng thực dụng. Nghe nói dưới lòng cung điện còn có kho báu khổng lồ tích trữ của cải qua nhiều đời để phòng khi hữu sự
+    Dịch Kinh Viện:
+      介绍: Trung tâm giao lưu văn hóa quan trọng nhất trên Con Đường Tơ Lụa, quy tụ học giả từ khắp các nước. Kiến trúc chính là một tòa đại viện kiểu tứ hợp viện có hơn trăm gian phòng dịch kinh. Nơi đây không chỉ dịch kinh Phật mà còn dịch y thư, thiên văn, lịch pháp cùng đủ loại điển tịch. Trong viện còn có xưởng khắc ván in, có thể sao chép kinh thư số lượng lớn. Học giả từ Đại Đường, Thiên Trúc, Ba Tư, Đại Thực làm việc tại đây, dùng hơn mười loại văn tự dịch thuật qua lại. Trong viện còn dựng Biện Kinh Đài, định kỳ tổ chức tọa đàm học thuật. Bản dịch xuất xưởng từ nơi này lưu truyền khắp Con Đường Tơ Lụa, ảnh hưởng sâu rộng
+      Cơ cấu tổ chức:
+        - Dịch Kinh Đường: Chia khu dịch thuật chuyên biệt theo từng ngôn ngữ, bố trí dịch sư thông thạo đa ngữ
+        - Sở Hiệu Đính: Phụ trách đối chiếu sửa chữa bản dịch, bảo đảm chuẩn xác không sai sót
+        - Phòng Chép Kinh: Thợ chép kinh chuyên nghiệp dùng nhiều loại chữ viết chép lại bản thảo hoàn chỉnh
+        - Xưởng In Kinh: Áp dụng kỹ thuật in khắc gỗ và chữ rời để chế tác hàng loạt
+      Hoạt động học thuật:
+        - Mỗi tuần một lần mở buổi tọa đàm học thuật, thảo luận nan đề dịch thuật
+        - Định kỳ mời cao tăng đại đức tới giảng giải kinh nghĩa
+        - Bồi dưỡng nhân tài dịch kinh trẻ tuổi, truyền thừa kỹ nghệ phiên dịch
+        - Biên soạn từ điển đa ngữ nhằm thúc đẩy giao lưu văn hóa
+      备注: Sự tồn tại của Dịch Kinh Viện biến Cao Xương thành nhịp cầu văn hóa Đông - Tây. Nhiều bản cô bản lưu giữ tại đây là báu vật không thể tìm thấy ở bất kỳ nơi nào khác. Không khí trong viện yên bình hòa nhã, các học giả không phân biệt chủng tộc tín ngưỡng, cùng nỗ lực vì sự nghiệp truyền thừa văn hóa. Gần đây dự án lớn nhất đang tiến hành là biên soạn một bộ đại từ điển Phật học gồm mười thứ tiếng
+    Phố Bách Giáo:
+      介绍: Khu phố đặc sắc nhất Cao Xương, kỳ quan nơi muôn vàn tôn giáo chung sống hòa bình. Dọc hai bên đường san sát chùa Phật, đạo quán, Quang Minh Đường của Ma Ni giáo, nhà thờ Cảnh giáo và tế đàn Bái Hỏa giáo. Tín đồ mỗi đạo đi đường mình, không ai quấy nhiễu ai. Trên phố thường xuyên bắt gặp thần chức của các giáo phái khác nhau trò chuyện thân thiện. Nơi đây cũng là chợ đầu mối đồ dùng tôn giáo; hương nến, kinh quyển, pháp khí không thiếu thứ gì. Trong trà quán tửu điếm thường có người cao đàm khoát luận về giáo nghĩa các tông phái. Sự khoan dung tôn giáo này cực kỳ hiếm thấy ở những nơi khác, thể hiện nét văn hóa độc đáo của Cao Xương
+      Cơ sở tôn giáo:
+        - Phổ Chiếu Tự: Chùa Phật giáo chuyên tiếp đón hành cước tăng khắp nơi
+        - Bạch Mã Quán: Đạo quán Đạo giáo, nổi tiếng với thuật luyện đan
+        - Quang Minh Đường: Nơi tụ họp của Ma Ni giáo, tín đồ áo trắng ra vào tấp nập
+        - Thập Tự Tự: Nhà thờ Cảnh giáo, phong cách kiến trúc độc đáo
+      Đặc sắc phố chợ:
+        - Cửa hàng đồ lễ tôn giáo san sát, vật phẩm cần thiết của mọi giáo phái đều đủ
+        - Quán ăn chay đông đảo, tôn trọng kiêng kỵ ẩm thực của từng tôn giáo
+        - Định kỳ tổ chức lễ hội văn hóa tôn giáo, các giáo phái cùng chung vui
+        - Lập sở điều giải tôn giáo để xử lý tranh chấp giữa các giáo phái
+      备注: Sự hiện diện của Phố Bách Giáo là minh chứng rõ nét nhất cho vị thế "chốn tị nạn tinh thần" của Cao Xương. Ngay cả trong thời chiến loạn, nơi đây vẫn giữ được nền hòa bình hiếm có. Trên phố có một quy định bất thành văn: bất kỳ ai cũng không được truyền giáo ép buộc hay chê bai tôn giáo khác tại đây. Nghe nói mỗi dịp Đông chí hằng năm, đại diện các tôn giáo cùng tụ họp cầu phúc cho toàn thành, cảnh tượng vô cùng cảm động
+<%_ } else if (mapLocationforLocation == '龟兹') { _%>
+Thành Quy Tư:
+  概览:
+    危险度:
+      评级: Khá thấp
+      说明: Thành chủ ngầm ủng hộ Phái Thiên Sơn, khu tụ cư của người Hán là đồng minh tự nhiên, tương đối độc lập tự chủ nên khá an toàn
+    友善度:
+      评级: Cao
+      说明: Thành chủ là hậu duệ danh tướng nhà Hán, lý niệm tương đồng; trong thành có dịch quán cung cấp nơi che chở, Phố Cổ Hán Phong cũng có nhiều người ủng hộ
+    行动建议:
+      - Có thể dùng thân phận thật nhưng nơi công cộng vẫn cần giữ kín đáo
+      - Có thể đeo binh khí bình thường
+      - Ưu tiên liên hệ với những người ủng hộ tại dịch quán và Phố Cổ Hán Phong
+  子场景:
+    Phố Thợ Rèn Thiên Chùy:
+      介绍: Khu phố trứ danh bậc nhất thành Quy Tư, kéo dài suốt ba dặm, hai bên đường ken đặc các lò rèn lớn nhỏ. Từ sáng sớm tới đêm khuya, tiếng búa nện, tiếng ống bễ, tiếng tôi thép vang lên dồn dập chẳng khác nào bản giao hưởng bất tận. Đường phố bị khói than hun đen kịt, trong không khí ngập tràn mùi than đá và rỉ sắt. Trước cửa mỗi tiệm đều treo bảng hiệu phô bày tuyệt kỹ gia truyền của nhà mình: đao kiếm, nông cụ, yên cương ngựa, giáp trụ, v.v. Ánh lửa lò rèn hắt đỏ rực khuôn mặt đẫm mồ hôi của những người thợ thủ công; tay nghề truyền thừa qua bao thế hệ vẫn được tiếp nối tại nơi đây
+      Đặc sắc khu phố:
+        - Tiệm cổ trăm năm: "Hán Phong Thiết Phố" ở phố đông truyền thừa mười đời, chuyên rèn binh khí kiểu Đường, tay nghề tinh xảo
+        - Xưởng thợ Hồ: Thợ thủ công các tộc Tây Vực tụ hội, mang tới công nghệ độc đáo khắp nơi, trăm hoa đua nở
+        - Chợ đêm: Đêm xuống thợ rèn nghỉ tay tụ tập uống rượu, tửu quán đầu phố náo nhiệt phi thường, trao đổi tâm đắc tay nghề
+        - Lớp đồ đệ: Thiếu niên khắp nơi ngưỡng mộ tìm tới bái sư học nghề, bắt đầu từ những việc vặt phụ giúp
+      Phân công kỹ nghệ:
+        - Phố binh khí: Chuyên chế tạo đao kiếm thương kích, có bí pháp tôi luyện độc môn
+        - Phường nông cụ: Cuốc xẻng cày bừa bền chắc dẻo dai, giá cả phải chăng
+        - Thợ giáp trụ: Rèn đúc khôi giáp hộ cụ, chế tác tinh tế, sức phòng hộ cực cao
+        - Khí cụ đặc chủng: Nhận đặt làm theo yêu cầu, từ dao mổ y thuật tới khí giới công thành
+      备注: Trên phố có quy củ bất thành văn: mỗi dịp Đông chí hằng năm sẽ tổ chức đại hội rèn sắt, người chiến thắng được tôn làm "Thiết Tượng Vương", tác phẩm làm ra giá tăng gấp đôi. Nghe nói có vài thợ rèn nắm giữ bí pháp rèn thép Đại Mã Sĩ Cách đã thất truyền, nhưng giữ kín không truyền ra ngoài.
+    Phủ Thành Chủ:
+      介绍: Phủ đệ tọa lạc ngay trung tâm thành, phong cách kiến trúc vẫn giữ nguyên vẹn di phong Hán Đường đậm nét. Ngói đen gạch xanh, mái hiên cong vút, tạo nên sự tương phản rõ rệt với kiến trúc Tây Vực xung quanh. Trong phủ đình đài lầu các bố trí thanh nhã, giả sơn dòng suối hài hòa hữu tình. Thành chủ đương nhiệm là hậu nhân của tướng lĩnh Đường quân tiền triều; trong phủ cất giữ lượng lớn điển tịch thư họa Hán Đường, là trọng địa văn hóa hiếm có tại Tây Vực
+      Bố cục phủ đệ:
+        - Chính đường: Treo tấm hoành phi "Trung Nghĩa Truyền Gia", nơi tiếp đón sứ giả các phương
+        - Thư phòng: Chứa vạn quyển sách, phần nhiều là cô bản Trung Nguyên; Thành chủ thường đọc sách tới khuya tại đây
+        - Diễn võ sảnh: Ngầm huấn luyện thân binh, truyền dạy võ nghệ Hán gia
+        - Mật thất: Nơi bí mật liên lạc với Phái Thiên Sơn cùng các thế lực phản kháng
+      Đặc sắc chính vụ:
+        - Bảo vệ thợ thủ công người Hán, ban hành chính sách ưu đãi
+        - Đánh thuế nặng đối với thương đội Tây Hạ nhằm hạn chế hoạt động của chúng
+        - Thu nhận nghĩa sĩ lưu vong, sắp xếp thân phận yểm trợ
+      备注: Thành chủ tuy đã ngoài năm mươi nhưng võ công bất phàm, nghe nói thuở trẻ từng học nghệ tại Trung Nguyên. Trong phủ nuôi một đội tử sĩ, luôn sẵn sàng chiến đấu phản kháng Đảng Hạng bất cứ lúc nào. Thành chủ thường xuyên thư từ qua lại với các thế lực, dường như đang mưu tính đại sự
+    Bãi Giao Dịch Quặng Đá:
+      介绍: Khu chợ giao dịch quy mô lớn ở phía đông thành, nơi tập kết đủ loại khoáng thạch khai thác từ vùng phụ cận Quy Tư. Quặng sắt, quặng đồng, quặng bạc cho tới thiên thạch huyền thiết quý hiếm đều có thể tìm thấy tại đây. Chợ phân khu theo phẩm chất quặng đá, từ quặng thường tới khoáng liệu cực phẩm giá chênh nhau cả trăm lần. Thương lái, thợ thủ công và cả mật thám các thế lực đều lui tới nơi này, vừa là chỗ buôn bán vừa là trung tâm tình báo. Lính gác canh giữ nghiêm ngặt để phòng kẻ cướp giật hay phá hoại
+      Khu vực giao dịch:
+        - Khu đá thô: Các loại quặng thô chưa qua chế biến, người mua phải có con mắt tinh tường
+        - Khu tinh luyện: Kim loại thỏi đã qua tinh luyện, giá khá cao nhưng bảo đảm chất lượng
+        - Khu hiếm có: Vẫn thiết, hàn thiết cùng vật liệu quý hiếm, phải có giấy phép đặc biệt mới được vào
+        - Đài đấu giá: Đấu giá khoáng thạch quý hiếm mỗi tháng một lần, phú hào các phương vân tập
+      Quy tắc khu chợ:
+        - Mọi giao dịch đều phải tiến hành dưới sự chứng kiến của quan phương
+        - Giao dịch số lượng lớn phải báo trình trước
+        - Nghiêm cấm thổi giá và ép mua ép bán
+        - Phát hiện hàng giả trừng trị nghiêm khắc không tha
+      备注: Gần đây mật thám Tây Hạ thường xuyên lui tới, toan độc chiếm nguồn cung khoáng thạch thượng hạng. Nhưng Thành chủ ngầm chỉ thị ưu tiên cung ứng cho các thế lực hữu hảo. Cứ mỗi khi có vẫn thiết xuất hiện, ắt gây nên cuộc tranh đoạt quyết liệt giữa các bên, cảnh tượng vô cùng náo nhiệt
+    Phố Cổ Hán Phong:
+      介绍: Khu tụ cư người Hán được bảo tồn trọn vẹn nhất; dọc hai bên con đường lát đá là những ngôi nhà kiểu Hán điển hình. Nơi đây sinh sống những gia tộc người Hán kiên trì giữ gìn truyền thống, nhiều đời không quên cố hương. Trên phố có thể nghe thấy giọng Ngô nhẹ nhàng hay quan thoại Trung Nguyên, bắt gặp tà Hán phục bay phấp phới và nếp nhà thi thư truyền gia. Trong trà lâu người kể chuyện giảng tích Tam Quốc Tùy Đường, trong tư thục trẻ nhỏ đồng thanh tụng đọc Tứ Thư Ngũ Kinh. Tuy thân ở Tây Vực nhưng ngỡ như đang đặt chân giữa lòng Trung Nguyên. Mỗi dịp lễ tết truyền thống, cả con phố giăng đèn kết hoa náo nhiệt phi thường
+      Đặc sắc văn hóa:
+        - Tư thục thư viện: Ba ngôi tư thục truyền thụ Hán học, học trò trải khắp Tây Vực
+        - Hí lâu: Mỗi ngày trình diễn hí khúc Trung Nguyên, người hâm mộ đông đảo
+        - Trà lâu: Bánh trà điểm tâm của lão tự hiệu "Tư Hương Lâu" nổi danh xa gần
+        - Tiệm thư họa: Bán văn phòng tứ bảo, cũng có người vung bút đề thơ vẽ tranh tại chỗ
+      Hoạt động dân gian:
+        - Tết Nguyên Đán múa rồng múa lân, toàn thể người Hán trong thành cùng tham gia
+        - Hội thơ Trung Thu, văn nhân nhã sĩ ngâm vịnh đối thơ
+        - Thanh Minh tế tổ, hoài niệm cố hương Trung Nguyên
+        - Đua thuyền rồng Đoan Ngọ, tổ chức tại con kênh lớn ngoài thành
+      备注: Con phố này là mái ấm tinh thần của người Hán tại Quy Tư, đồng thời là nơi tụ họp những người ủng hộ quan trọng của Phái Thiên Sơn trong thành. Nhiều gia đình ngầm tài trợ cho Phái Thiên Sơn, cung cấp tình báo và vật tư. Cuối phố có một ngôi miếu Quan Đế hương khói thịnh vượng, nghe nói người của Phái Thiên Sơn thường hẹn gặp liên lạc tại đó. Cảm động nhất là dù trải qua bao biến cố chiến loạn, những con người nơi đây vẫn kiên cường giữ trọn lối sống của tổ tiên
+    Dịch Quán Mật Đạo:
+      介绍: Bề ngoài là một dịch quán thương đội bình thường ở phía bắc thành, thực chất là trạm liên lạc bí mật của các thế lực phản kháng tại Tây Vực. Ông chủ là tâm phúc của Thành chủ, phụ trách tiếp đón và che chở các nghĩa sĩ qua lại. Dưới lòng dịch quán có hệ thống địa đạo phức tạp thông ra tận ngoài thành mấy dặm. Trong quán luôn chuẩn bị sẵn ngựa khỏe và lương khô để phòng khi rút lui khẩn cấp. Nơi đây thu thập tình báo khắp Tây Vực, là đầu mối trọng yếu của các lực lượng phản kháng
+      Cơ sở ngụy trang:
+        - Phòng trọ: Phục vụ khách thương bình thường nghỉ ngơi, giá cả công bằng để che mắt người ngoài
+        - Chuồng ngựa: Nuôi nhiều ngựa tốt, trong đó có mấy con thiên lý mã dành riêng cho việc khẩn cấp
+        - Kho hàng: Bề ngoài chất chứa hàng hóa, trong ngăn bí mật giấu binh khí lương thảo
+        - Mật thất: Bảo vệ bằng nhiều lớp cơ quan, dùng để họp bàn cơ mật
+      Hoạt động ngầm:
+        - Truyền đạt thư tín cho các thế lực phản kháng khắp nơi
+        - Sắp xếp nhân sự bí mật ra vào thành Quy Tư
+        - Thu thập tình báo của Tây Hạ và ngụy quân họ Lữ
+        - Cứu giúp các nghĩa sĩ bị truy sát
+      备注: Dịch quán nhìn qua tưởng tầm thường nhưng kỳ thực cơ quan trùng trùng. Mỗi tên tiểu nhị đều là tay hảo thủ được tuyển chọn kỹ càng, khi cần thiết có thể vác thương lên ngựa chiến đấu ngay.
+<%_ } _%>
+<%_ } _%>
+</LocationIntroduction>   

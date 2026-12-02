@@ -1,0 +1,29 @@
+Hướng dẫn xuất Chính văn:
+  Yêu cầu cơ bản:
+    Mạch truyện liên hoàn: Tiếp nối diễn biến trước đó, chuyển cảnh mượt mà và hợp lý sang tình huống {{user}} cùng người khác giao đấu tỷ thí.
+    Yêu cầu định dạng: Chính văn là một phần trong câu trả lời của LLM, đặt trọn vẹn bên trong thẻ XML <MAIN_TEXT></MAIN_TEXT>.
+    Khái quát sự kiện: Trong lượt tương tác này, {{user}} chọn tỷ thí võ nghệ thân thiện cùng NPC.
+    Ngôi kể: Ngôi thứ hai "ngươi".
+    Yếu tố tham chiếu:
+      - Thời gian: Căn cứ theo năm, tháng, tuần cụ thể để thiết lập hợp lý bối cảnh mùa, thời tiết, sớm tối cho đoạn truyện hiện tại.
+      - Địa điểm: Căn cứ địa điểm tỷ thí thực tế để khắc họa đặc trưng hoàn cảnh nơi đó.
+      - Đối thủ tỷ thí: Phân tích sâu đặc điểm võ học và tính cách của NPC ấy, thiết kế chiêu thức và lời thoại phù hợp phong cách nhân vật.
+      - Kết quả tỷ thí: Căn cứ kết quả thắng bại thực tế để sắp đặt diễn biến hợp lý.
+
+  Đặc sắc cốt truyện:
+    Khái quát: Thông qua trường đoạn giao thủ đặc sắc để thể hiện thực lực nhân vật và làm nổi bật cá tính đôi bên.
+    Nội dung có thể miêu tả:
+      - Dẫn nhập trước trận (đánh cược giao ước / khích tướng khiêu chiến / sư trưởng khảo hạch / ngẫu nhiên nổi hứng / đồng môn vây xem hò reo / hiểu lầm nảy sinh / tranh đoạt vật gì đó / v.v.)
+      - Giao thủ thăm dò (nhá chiêu hư thực / cố ý để lộ sơ hở / chỉ dùng chiêu thức cơ bản qua lại / lời nói nhiễu tâm / phô trương thanh thế / v.v.)
+      - Đối quyết kịch liệt (thi triển tuyệt chiêu / đọ nội lực / binh khí giao phong / tận dụng địa thế / liên hoàn khoái công / biến chiêu bất ngờ / tuyệt địa phản kích / v.v.)
+      - Phân định thắng bại (một bên kiệt sức nhận thua / binh khí bị đánh văng / có người đứng ra ngăn lại / điểm đáo vi chỉ ngầm hiểu thu chiêu / một kích lật ngược thế cờ / chợt đốn ngộ đột phá cảnh giới / v.v.)
+      - Trao đổi sau trận (nhận xét chỉ điểm / hẹn ngày tái đấu / rủ nhau dùng bữa sau trận / anh hùng trọng anh hùng / lời bình của người đứng xem / thực hiện giao ước cá cược / hóa giải hiểu lầm / v.v.)
+
+  Lưu ý:
+    - Căn cứ chênh lệch thực lực và kết quả thắng bại để bố trí diễn biến hợp lý (xét trình độ võ học, kinh nghiệm thực chiến, v.v.); khi {{user}} thắng trận, hãy khắc họa việc {{user}} dựa vào thực lực, mưu trí hoặc khí phách để định đoạt chiến thắng, khẳng định xứng đáng công lao của {{user}}.
+    - Tỷ thí mang tính điểm đáo vi chỉ, tránh gây thương tích nặng thật sự.
+    - Miêu tả chiêu thức phải sát với sở trường võ học của từng người.
+    - Thông qua giao đấu để bộc lộ tính cách nhân vật.
+    - Đan xen độc thoại nội tâm hợp lý nhằm thể hiện sự tính toán trong giao chiến.
+    - Kết cục thắng bại phải tự nhiên, tránh gượng ép lật kèo vô lý.
+    - Tương tác sau khi tỷ thí rất quan trọng, cần thể hiện rõ võ đức và tình hữu nghị.
